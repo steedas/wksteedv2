@@ -1,0 +1,28 @@
+baseURL = 'https://wksteed.net/'
+languageCode = 'en-us'
+title = 'Will Steedman'
+theme  = "gallery"
+
+[params]
+  defaultTheme = "light"
+  description = "Engineering Portfolio Website"
+  title = "My Website"
+  [params.author]
+    email = "steedmanwill@gmail.com"
+    name = "Will Steedman"
+  [params.socialIcons]
+    #facebook = "https://www.facebook.com/"
+    #instagram = "https://www.instagram.com/"
+    github = "https://github.com/steedas"
+    youtube = "https://www.youtube.com/@willsteedman133"
+    email = "mailto:steedmanwill@gmail.com"
+    #website = "https://example.com"
+    #mastodon = "https://example.com"
+    #pixelfed = "https://example.com"
+    #mixcloud = "https://example.com"
+    #flickr = "https://www.flickr.com"
+    #500px = "https://500px"
+  [params.gallery]
+    #boxSpacing = 10
+    #targetRowHeight = 288
+    #targetRowHeightTolerance = 0.25

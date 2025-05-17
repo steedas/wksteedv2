@@ -1,0 +1,566 @@
+<!doctype html>
+<html class="light" lang="en-us">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Designing a 3D Printed Robot Arm to Clean My Room - Will Steedman</title>
+  <link rel="canonical" href="http://localhost:1313/goosev1/" />
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+  <link rel="icon" type="image/png" href="/images/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
+  <meta name="description" content="Engineering Portfolio Website" />
+  
+  
+    <meta name="robots" content="index, follow" />
+  
+  <meta property="og:url" content="http://localhost:1313/goosev1/" />
+  <meta property="og:site_name" content="Will Steedman">
+  <meta property="og:title" content="Designing a 3D Printed Robot Arm to Clean My Room">
+  <meta property="og:description" content="I always have a messy desk. To fix this, I designed, assembled and coded an open-source, four degree-of-freedom, half-meter workspace, 2kg payload, 3D-printed robot arm that can pick up objects and wipe countertops.
+Experience, Learning &amp; Skills Final CAD for Goose V1
+Experience &amp; Skills I followed Shigley’s Engineering Design Process through many iterations of mechanical, electrical and software design.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:published_time" content="2023-12-29T00:00:00+00:00" />
+    <meta property="article:modified_time" content="2023-12-29T00:00:00+00:00" />
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <meta property="og:image" content="http://localhost:1313/goosev1/featured_hu_869db57b833f3513.JPG" />
+  
+  <link rel="stylesheet" href="/css/main.min.92e0a0d578b4d8b16ce3629d46208a56e4432e1310c6d90e600b0bbe31068a90.css" />
+  
+  
+  <script src="/js/main.208ca893864b22c3bdb15940925f1ffeb07d60e812fbc26e2cec9c71b540172d.js" defer></script></head>
+
+  <body>
+    <header>
+  
+    <a class="btn btn-square" href="/" title="Welcome!">
+      <svg width="24" height="24" data-slot="icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path clip-rule="evenodd" fill-rule="evenodd" d="M11.03 3.97a.75.75 0 0 1 0 1.06l-6.22 6.22H21a.75.75 0 0 1 0 1.5H4.81l6.22 6.22a.75.75 0 1 1-1.06 1.06l-7.5-7.5a.75.75 0 0 1 0-1.06l7.5-7.5a.75.75 0 0 1 1.06 0Z"></path>
+      </svg>
+    </a>
+  
+  
+    <ul>
+      <li>
+        <button class="btn btn-square" id="menu-toggle" aria-expanded="false" type="button" title="Menu">
+          <svg class="icon-menu" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path clip-rule="evenodd" fill-rule="evenodd" d="M3 6.75A.75.75 0 0 1 3.75 6h16.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 6.75ZM3 12a.75.75 0 0 1 .75-.75h16.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 12Zm0 5.25a.75.75 0 0 1 .75-.75h16.5a.75.75 0 0 1 0 1.5H3.75a.75.75 0 0 1-.75-.75Z"></path>
+          </svg>
+          <svg class="icon-close hidden" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path clip-rule="evenodd" fill-rule="evenodd" d="M5.47 5.47a.75.75 0 0 1 1.06 0L12 10.94l5.47-5.47a.75.75 0 1 1 1.06 1.06L13.06 12l5.47 5.47a.75.75 0 1 1-1.06 1.06L12 13.06l-5.47 5.47a.75.75 0 0 1-1.06-1.06L10.94 12 5.47 6.53a.75.75 0 0 1 0-1.06Z"></path>
+          </svg>
+        </button>
+      </li>
+    </ul>
+  
+</header>
+
+  <menu class="hidden" id="menu">
+    
+      <li itemscope itemtype="http://www.schema.org/SiteNavigationElement">
+        <a aria-current="false" href="/" itemprop="url">
+          <span itemprop="name">Home</span>
+        </a>
+      </li>
+    
+      <li itemscope itemtype="http://www.schema.org/SiteNavigationElement">
+        <a aria-current="false" href="/aboutme/" itemprop="url">
+          <span itemprop="name">About Me</span>
+        </a>
+      </li>
+    
+  </menu>
+
+
+
+    <main>
+      
+  
+  <hgroup>
+    <h1>Designing a 3D Printed Robot Arm to Clean My Room</h1>
+    
+  </hgroup>
+
+
+  
+    <section class="prose">
+      <p>I always have a messy desk. To fix this, I designed, assembled and coded an open-source, <strong>four degree-of-freedom</strong>, <strong>half-meter workspace</strong>, <strong>2kg payload, 3D-printed</strong> robot arm that can pick up objects and wipe countertops.</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/Ubg6Q48UfvI?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<h2 id="experience-learning--skills">Experience, Learning &amp; Skills</h2>
+<p><img src="photos/CADIso.png" alt="CADIso">
+<em>Final CAD for Goose V1</em></p>
+<h3 id="experience--skills">Experience &amp; Skills</h3>
+<ul>
+<li>
+<p>I followed <a href="https://ia903102.us.archive.org/33/items/MechanicalEngineeringDesign9th/Mechanical%20Engineering%20Design%209th.pdf">Shigley&rsquo;s Engineering Design Process</a> through many iterations of <strong>mechanical, electrical and software design</strong>.</p>
+</li>
+<li>
+<p>I developed skills in <strong>full-assembly mechanical design</strong> in <strong>Solidworks</strong>, how to modularize and parameterize parts, electronic <strong>circuit design and debugging</strong>, interfacing electronic hardware with microcontrollers, and <strong>elementary robotic control (FKin and IKin)</strong>.</p>
+</li>
+</ul>
+<h3 id="learning">Learning</h3>
+<ul>
+<li>
+<p><strong>Be dumb enough to start but smart enough to learn</strong> - I didn&rsquo;t think too hard about starting a larger project like this one or else I would have scared myself off from actually doing it. I found that it is best to embrace the unknown and adapt quickly to design problems as they present themselves.</p>
+</li>
+<li>
+<p><strong>Design parts to fail (CAD+physically)</strong> - I probably iterated on the wrist design for the project 20 times. Each time I began a new Solidworks part, imported my motors and other accessories, and re-designed from scratch. This was agonizingly inefficient. The trick I found is to <em>fix high-level geometry ASAP and paramaterize sketches around that geometry</em>. This way, you can work within one part and only change sketch dimensions as opposed to changing whole parts. The other part of this story is <em>modularizing parts to facilitate easy part exchanges</em>. When a super large, hard-to-reach part breaks it can set you back a long time to re-manufacture and assemble. By designing discrete, exchangable and spatio-dynamically thoughtful parts you save a lot of time and headache.</p>
+</li>
+</ul>
+<h2 id="motivation">Motivation</h2>
+<p>I think robot arms are beautiful paradoxes; complicated in most engineering aspects, but perform tasks like picking up objects that are ostensibly so simple. This project was motivated to explore and learn from these engineering complexities and attempt to execute some simple tasks like picking up objects and following trajectories.</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/HXJOnWBbcwM?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<p><em>Above is a video of one fascination I had was the mechanical complexity of spherical wrists. Designiners have to be creative to find a way to trasmit rotation from revolute actuators typically located at the elbows to mutually perpendicular wrist joints.</em></p>
+<h2 id="technical-details">Technical Details</h2>
+<h3 id="mechanical">Mechanical</h3>
+<p>Mechanical design took about 6 months to dial in. I iterated around 15 times towards more optimal (but certainly not perfect) design features. I determined that belts were advantageous to introduce because they allowed me to position heavy motors near the end of joints to offset the weight of other linkages.</p>
+<p><img src="photos/BeltSlide.png" alt="BeltSlide"></p>
+<p>Since I didn&rsquo;t have any closed-loop control on my motors (I chose open-loop because it was cheaper) I had to introduce some other strategy to guarantee that my linkages were in the right spot relative to their end-stops. I used limit switches (buttons) to achieve this.</p>
+<p><img src="photos/LimitSwitches.png" alt="LimitSwitches"></p>
+<p>I decided on using a linear rail rack-and-pinion gripper system. I took inspiration from <a href="https://www.anninrobotics.com/post/new-servo-gripper-for-the-ar4">Chris Annin&rsquo;s design</a>. It works well and it has some tactility because the servo can detect when it is beginning to stall. The solution isn&rsquo;t super repsonsive, though, and could be improved by adding a legit force sensor on the prong.</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/fDsLJ5_tpG0?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<p>For scale, here is Goose V1 compared to some more legitimate robots from KUKA&rsquo;s fleet, with a human for scale.</p>
+<p><img src="photos/SizeComparison.png" alt="SizeComp"></p>
+<h3 id="electrical">Electrical</h3>
+<p>The electronics architecture was governed by the sensor and actuator selection from the mechanical design. I needed two 36V, 480W power supplies connected in parallel to actuate the four NEMA stepper motors (3x NEMA 23, 1x NEMA 17) and their drivers. This power supply setup has enough power to independently power some microwaves or small ovens.</p>
+<p><img src="photos/Electrical.jpg" alt="ElecOverview"></p>
+<p>Stepper motor drivers are signal translators. They take in high-level pulse input signals from a microcontroller (in my case, a Teensy 4.1) and translate these signals into stepped-up, high-fidelity square-wave pulses that the motor can use to move. They also act like a safe-guard and prevent any voltage spikes from damaging the motors. Evidently, they are pretty important for motor performance.</p>
+<p><img src="photos/sinewave.png" alt="SineWave">
+<em>As the microcontroller inputs square wave pulses (top), the stepper driver outputs stepped up sinusoids. You can adjust the resolution of the output to be smoother if your application needs. As your resolution (the amount of microsteps/step) increases, the output pulses resemble smooth sinusoids more and more. The trade off of having high resolution is that you experience reduced torque.</em></p>
+<p>After blowing up several <a href="https://www.pololu.com/product/1182">A4988 drivers</a> (which I had a lot of trouble working with reliably), I bought the bullet and got some more expensive StepperOnline <a href="https://www.omc-stepperonline.com/en-ca/digital-stepper-driver-1-8-5-6a-20-50vdc-for-nema-23-24-34-stepper-motor-dm556t">DM556T</a> and <a href="https://www.omc-stepperonline.com/en-ca/digital-stepper-driver-1-0-4-2a-20-50vdc-for-nema-17-23-24-stepper-motor-dm542t">DM542T</a> drivers that accomodated my voltage and current specs. I enclosed all the electronics in a case for compactness. I learned that my cable management skills need work!</p>
+<p><img src="photos/ElectronicsBOX.jpg" alt="Enclosure"></p>
+<p>The last notable electronics optimization was the microcontroller itself. I originally was using an old Arduino ATMega board but discovered that the Teensy 4.1 had way more appealing features. Mostly, its 600MHz clock speed and 1024K SRAM appealed to me because it would make algorithm computation super fast, leading to smoother arm kinematics.</p>
+<p><img src="photos/TeensyVSArduinoMega.jpg" alt="Teensy"></p>
+<p><em>The Teensy 4.1 performs 330.57 times better than a standard Arduino Mega when tested on a CoreMark CPU Benchmark</em></p>
+<h3 id="software">Software</h3>
+<p>I started by developing a homing algorithm so I could command each joint to its physical limit. This invovled moving each linkage in the direction of its limit switch until pressing its position.</p>
+<p><div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/i__zOyVYYi0?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/6EwU8ZQPivY?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+</p>
+<p>My mathematical model for this project was quite crude. I made a lot of simplications in order to make the computations simpler and faster. First, I didn&rsquo;t care about the orientation of the end effector, only its position. Second, I approximated the three linkage robot as an open-chain dual linkage. I made this approximation because it left with me two variables to solve for instead of three.</p>
+<p><img src="photos/KinematicModel.png" alt="KinModel"></p>
+<p>Using this model, FKin became trivial because it was simply a matter of plugging in Theta1 and Theta2 into the two nonlinear equations in the diagram.</p>
+<p>I solved for my IKin solution by solving for Theta1 in terms of Theta2 and iterating through all possible values of Theta1 to find one that has the least mathematical error.</p>
+<p>My model and solution are computationally inefficient and geometrically inaccurate. They were good enough for the purposes of this project but in the future, I hope to work more on manipulator control. I had some errors in my linkage angles, which I believe are most likely a consequence of poor belt geometry, belt slipping and rotor slipping under load.</p>
+<p><img src="photos/Error.jpg" alt="Error"></p>
+<p>I learned a lot from this project! I have been reading <a href="https://books.google.ca/books/about/Robot_Modeling_and_Control.html?id=cPhvxwEACAAJ&amp;redir_esc=y">Robot Modelling and Control by Spong</a> and hope to apply the ideas in a future project.</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/ScoGvFjFqGs?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<hr>
+
+    </section>
+  
+  <section class="gallery">
+  <div id="gallery" style="visibility: hidden; height: 1px; overflow: hidden">
+    
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+    
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/goosev1/featured.JPG" data-pswp-src="/goosev1/featured_hu_869db57b833f3513.JPG" data-pswp-width="1600" data-pswp-height="1067" data-pswp-target="featured.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 400">
+        <figure style="background-color: #b2b0b0; aspect-ratio: 600 / 400">
+          <img class="lazyload" width="600" height="400" data-src="/goosev1/featured_hu_eb0cecd0de10d4a7.JPG" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/goosev1/featured.JPG" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/goosev1/photos/BeltSlide.png" data-pswp-src="/goosev1/photos/BeltSlide_hu_370048a94219fb56.png" data-pswp-width="1280" data-pswp-height="720" data-pswp-target="photos/beltslide.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 338">
+        <figure style="background-color: #f7f7f9; aspect-ratio: 600 / 338">
+          <img class="lazyload" width="600" height="338" data-src="/goosev1/photos/BeltSlide_hu_c82bcb5d17915bca.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/goosev1/photos/BeltSlide.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/goosev1/photos/CADIso.png" data-pswp-src="/goosev1/photos/CADIso_hu_11be34d3f8e45fb3.png" data-pswp-width="1073" data-pswp-height="742" data-pswp-target="photos/cadiso.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 415">
+        <figure style="background-color: #f9f9f9; aspect-ratio: 600 / 415">
+          <img class="lazyload" width="600" height="415" data-src="/goosev1/photos/CADIso_hu_fb35bb4887b8f20b.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/goosev1/photos/CADIso.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/goosev1/photos/coremark_barchart_t41_small.png" data-pswp-src="/goosev1/photos/coremark_barchart_t41_small_hu_4b4bff18fdd1941c.png" data-pswp-width="280" data-pswp-height="240" data-pswp-target="photos/coremark_barchart_t41_small.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 280 / 240">
+        <figure style="background-color: #fbfbfb; aspect-ratio: 280 / 240">
+          <img class="lazyload" width="280" height="240" data-src="/goosev1/photos/coremark_barchart_t41_small_hu_767ff9f6a8e2c232.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/goosev1/photos/coremark_barchart_t41_small.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/goosev1/photos/Electrical.jpg" data-pswp-src="/goosev1/photos/Electrical_hu_6057868ea65b6035.jpg" data-pswp-width="1024" data-pswp-height="682" data-pswp-target="photos/electrical.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 400">
+        <figure style="background-color: #f6f6f7; aspect-ratio: 600 / 400">
+          <img class="lazyload" width="600" height="400" data-src="/goosev1/photos/Electrical_hu_e82802a30fbbcab1.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/goosev1/photos/Electrical.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/goosev1/photos/ElectronicsBOX.jpg" data-pswp-src="/goosev1/photos/ElectronicsBOX_hu_e52bde7a4e0eab6d.jpg" data-pswp-width="1600" data-pswp-height="1143" data-pswp-target="photos/electronicsbox.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 429">
+        <figure style="background-color: #e2e2e1; aspect-ratio: 600 / 429">
+          <img class="lazyload" width="600" height="429" data-src="/goosev1/photos/ElectronicsBOX_hu_e0daeec954db6472.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/goosev1/photos/ElectronicsBOX.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/goosev1/photos/Error.jpg" data-pswp-src="/goosev1/photos/Error_hu_b58220820508c3ba.jpg" data-pswp-width="1280" data-pswp-height="720" data-pswp-target="photos/error.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 338">
+        <figure style="background-color: #fefefe; aspect-ratio: 600 / 338">
+          <img class="lazyload" width="600" height="338" data-src="/goosev1/photos/Error_hu_c53705769924eb3a.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/goosev1/photos/Error.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/goosev1/photos/KinematicModel.png" data-pswp-src="/goosev1/photos/KinematicModel_hu_fcc6103786a3e919.png" data-pswp-width="1280" data-pswp-height="720" data-pswp-target="photos/kinematicmodel.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 338">
+        <figure style="background-color: #fefefe; aspect-ratio: 600 / 338">
+          <img class="lazyload" width="600" height="338" data-src="/goosev1/photos/KinematicModel_hu_a6686c060bca90f0.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/goosev1/photos/KinematicModel.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/goosev1/photos/LimitSwitches.png" data-pswp-src="/goosev1/photos/LimitSwitches_hu_a03b87b40914996e.png" data-pswp-width="1280" data-pswp-height="720" data-pswp-target="photos/limitswitches.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 338">
+        <figure style="background-color: #f7f8f9; aspect-ratio: 600 / 338">
+          <img class="lazyload" width="600" height="338" data-src="/goosev1/photos/LimitSwitches_hu_2939917b823cdeee.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/goosev1/photos/LimitSwitches.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/goosev1/photos/sinewave.png" data-pswp-src="/goosev1/photos/sinewave_hu_f7ee2c192bb46c19.png" data-pswp-width="1024" data-pswp-height="428" data-pswp-target="photos/sinewave.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 251">
+        <figure style="background-color: #f8f8f8; aspect-ratio: 600 / 251">
+          <img class="lazyload" width="600" height="251" data-src="/goosev1/photos/sinewave_hu_e036d9c09b3b39e4.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/goosev1/photos/sinewave.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/goosev1/photos/SizeComparison.png" data-pswp-src="/goosev1/photos/SizeComparison_hu_4457430c1527148f.png" data-pswp-width="1262" data-pswp-height="736" data-pswp-target="photos/sizecomparison.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 350">
+        <figure style="background-color: #fbf8f7; aspect-ratio: 600 / 350">
+          <img class="lazyload" width="600" height="350" data-src="/goosev1/photos/SizeComparison_hu_5795839366c72165.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/goosev1/photos/SizeComparison.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/goosev1/photos/TeensyVSArduinoMega.jpg" data-pswp-src="/goosev1/photos/TeensyVSArduinoMega_hu_7a397cc84bf7dc85.jpg" data-pswp-width="1600" data-pswp-height="900" data-pswp-target="photos/teensyvsarduinomega.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 338">
+        <figure style="background-color: #f4f5f5; aspect-ratio: 600 / 338">
+          <img class="lazyload" width="600" height="338" data-src="/goosev1/photos/TeensyVSArduinoMega_hu_3dda155ff9129d32.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/goosev1/photos/TeensyVSArduinoMega.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+  </div>
+</section>
+
+  
+
+
+
+    </main>
+    <footer>
+  
+  <section class="social-icons">
+    
+    
+    
+    
+    
+    
+      <a target="_blank" rel="noopener" title="GitHub" href="https://github.com/steedas">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path>
+        </svg>
+      </a>
+    
+    
+    
+      <a target="_blank" rel="noopener" title="YouTube" href="https://www.youtube.com/@willsteedman133">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill-rule="evenodd" d="M19.812 5.418c.861.23 1.538.907 1.768 1.768C21.998 8.746 22 12 22 12s0 3.255-.418 4.814a2.504 2.504 0 0 1-1.768 1.768c-1.56.419-7.814.419-7.814.419s-6.255 0-7.814-.419a2.505 2.505 0 0 1-1.768-1.768C2 15.255 2 12 2 12s0-3.255.417-4.814a2.507 2.507 0 0 1 1.768-1.768C5.744 5 11.998 5 11.998 5s6.255 0 7.814.418ZM15.194 12 10 15V9l5.194 3Z" clip-rule="evenodd"></path>
+        </svg>
+      </a>
+    
+    
+    
+      <a title="E-Mail" href="mailto:steedmanwill@gmail.com">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M2.5 3A1.5 1.5 0 0 0 1 4.5v.793c.026.009.051.02.076.032L7.674 8.51c.206.1.446.1.652 0l6.598-3.185A.755.755 0 0 1 15 5.293V4.5A1.5 1.5 0 0 0 13.5 3h-11Z"></path>
+          <path d="M15 6.954 8.978 9.86a2.25 2.25 0 0 1-1.956 0L1 6.954V11.5A1.5 1.5 0 0 0 2.5 13h11a1.5 1.5 0 0 0 1.5-1.5V6.954Z"></path>
+        </svg>
+      </a>
+    
+    
+    
+    
+  </section>
+
+
+  <section>
+    
+    
+  </section>
+</footer>
+
+  </body>
+</html>
