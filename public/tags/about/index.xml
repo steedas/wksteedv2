@@ -2,51 +2,51 @@
 <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>About on Will Steedman</title>
-    <link>http://localhost:45403/tags/about/</link>
+    <link>http://localhost:37405/tags/about/</link>
     <description>Recent content in About on Will Steedman</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <managingEditor>steedmanwill@gmail.com (Will Steedman)</managingEditor>
     <webMaster>steedmanwill@gmail.com (Will Steedman)</webMaster>
-    <lastBuildDate>Fri, 23 Aug 2024 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:45403/tags/about/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 23 Aug 2024 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:37405/tags/about/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Characterizing VR Headset Performance with Cobots</title>
-      <link>http://localhost:45403/vrhandtracking/</link>
+      <link>http://localhost:37405/vrhandtracking/</link>
       <pubDate>Fri, 23 Aug 2024 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
-      <guid>http://localhost:45403/vrhandtracking/</guid>
-        <media:content url="http://localhost:45403/vrhandtracking/featured_hu_d04ace63201ebcb7.png" type="image/jpeg"/>
+      <guid>http://localhost:37405/vrhandtracking/</guid>
+        <media:content url="http://localhost:37405/vrhandtracking/featured_hu_d04ace63201ebcb7.png" type="image/jpeg"/>
         <description>
-          &lt;img src=&quot;http://localhost:45403/vrhandtracking/featured_hu_d04ace63201ebcb7.png&quot; /&gt;
+          &lt;img src=&quot;http://localhost:37405/vrhandtracking/featured_hu_d04ace63201ebcb7.png&quot; /&gt;
           &lt;p&gt;&lt;no value&gt;&lt;/p&gt;
         </description></item>
     <item>
       <title>Preparing Snow Cones Using a Robot Arm</title>
-      <link>http://localhost:45403/snowcone/</link>
+      <link>http://localhost:37405/snowcone/</link>
       <pubDate>Wed, 07 Aug 2024 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
-      <guid>http://localhost:45403/snowcone/</guid>
-        <media:content url="http://localhost:45403/snowcone/featured_hu_5f528c748a3daacf.png" type="image/jpeg"/>
+      <guid>http://localhost:37405/snowcone/</guid>
+        <media:content url="http://localhost:37405/snowcone/featured_hu_5f528c748a3daacf.png" type="image/jpeg"/>
         <description>
-          &lt;img src=&quot;http://localhost:45403/snowcone/featured_hu_5f528c748a3daacf.png&quot; /&gt;
+          &lt;img src=&quot;http://localhost:37405/snowcone/featured_hu_5f528c748a3daacf.png&quot; /&gt;
           &lt;p&gt;During my time at Ingenuity Labs, I helped create a cell capable of making a snow cone for guests at the RAIS 2024 conference&lt;/p&gt;
         </description></item>
     <item>
       <title>Fail-Proofing Mechanisms for Wheeled Robots</title>
-      <link>http://localhost:45403/vexoverunder/</link>
+      <link>http://localhost:37405/vexoverunder/</link>
       <pubDate>Sat, 11 May 2024 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
-      <guid>http://localhost:45403/vexoverunder/</guid>
-        <media:content url="http://localhost:45403/vexoverunder/featured3_hu_bfd33888bcdd5889.jpg" type="image/jpeg"/>
+      <guid>http://localhost:37405/vexoverunder/</guid>
+        <media:content url="http://localhost:37405/vexoverunder/featured3_hu_bfd33888bcdd5889.jpg" type="image/jpeg"/>
         <description>
-          &lt;img src=&quot;http://localhost:45403/vexoverunder/featured3_hu_bfd33888bcdd5889.jpg&quot; /&gt;
+          &lt;img src=&quot;http://localhost:37405/vexoverunder/featured3_hu_bfd33888bcdd5889.jpg&quot; /&gt;
           &lt;p&gt;Welcome to my blog!&lt;/p&gt;
         </description></item>
     <item>
       <title>Making Race Car Parts Strong Using Simulation</title>
-      <link>http://localhost:45403/bajahubs/</link>
+      <link>http://localhost:37405/bajahubs/</link>
       <pubDate>Mon, 22 May 2023 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
-      <guid>http://localhost:45403/bajahubs/</guid>
-        <media:content url="http://localhost:45403/bajahubs/featured_hu_d251a5447cb1a129.png" type="image/jpeg"/>
+      <guid>http://localhost:37405/bajahubs/</guid>
+        <media:content url="http://localhost:37405/bajahubs/featured_hu_d251a5447cb1a129.png" type="image/jpeg"/>
         <description>
-          &lt;img src=&quot;http://localhost:45403/bajahubs/featured_hu_d251a5447cb1a129.png&quot; /&gt;
+          &lt;img src=&quot;http://localhost:37405/bajahubs/featured_hu_d251a5447cb1a129.png&quot; /&gt;
           &lt;p&gt;As part of the vehicle dynamics subteam for the Queen&#39;s University BAJA SAE Team, I optimized past hub designs using finite element analysis (FEA) to reduce weight by **7%** in spite of having **material 3.75x weaker** than previous years.
 ![Racecar](photos/IMG_2021.jpg) _Queen&#39;s &#39;22-&#39;23 BAJA Race Car at competition at OktoBajafest in Clarkson, NY_
 ## Experience, Learning &amp; Skills

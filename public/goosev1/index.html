@@ -1,10 +1,10 @@
 <!doctype html>
 <html class="light" lang="en-us">
-  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=45403&amp;path=livereload" data-no-instant defer></script>
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=37405&amp;path=livereload" data-no-instant defer></script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Designing a 3D Printed Robot Arm to Clean My Room - Will Steedman</title>
-  <link rel="canonical" href="http://localhost:45403/goosev1/" />
+  <link rel="canonical" href="http://localhost:37405/goosev1/" />
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
   <link rel="icon" type="image/png" href="/images/favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
@@ -13,7 +13,7 @@
   
     <meta name="robots" content="index, follow" />
   
-  <meta property="og:url" content="http://localhost:45403/goosev1/" />
+  <meta property="og:url" content="http://localhost:37405/goosev1/" />
   <meta property="og:site_name" content="Will Steedman">
   <meta property="og:title" content="Designing a 3D Printed Robot Arm to Clean My Room">
   <meta property="og:description" content="I always have a messy desk. To fix this, I designed, assembled and coded an open-source, four degree-of-freedom, half-meter workspace, 2kg payload, 3D-printed robot arm that can pick up objects and wipe countertops.
@@ -49,7 +49,7 @@ Experience &amp; Skills I followed Shigley’s Engineering Design Process throug
   
 
 
-  <meta property="og:image" content="http://localhost:45403/goosev1/featured_hu_869db57b833f3513.JPG" />
+  <meta property="og:image" content="http://localhost:37405/goosev1/featured_hu_869db57b833f3513.JPG" />
   
   <link rel="stylesheet" href="/css/main.min.92e0a0d578b4d8b16ce3629d46208a56e4432e1310c6d90e600b0bbe31068a90.css" />
   
@@ -108,90 +108,6 @@ Experience &amp; Skills I followed Shigley’s Engineering Design Process throug
   </hgroup>
 
 
-  
-    <section class="prose">
-      <p>I always have a messy desk. To fix this, I designed, assembled and coded an open-source, <strong>four degree-of-freedom</strong>, <strong>half-meter workspace</strong>, <strong>2kg payload, 3D-printed</strong> robot arm that can pick up objects and wipe countertops.</p>
-<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
-      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/Ubg6Q48UfvI?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
-    </div>
-
-<h2 id="experience-learning--skills">Experience, Learning &amp; Skills</h2>
-<p><img src="photos/CADIso.png" alt="CADIso">
-<em>Final CAD for Goose V1</em></p>
-<h3 id="experience--skills">Experience &amp; Skills</h3>
-<ul>
-<li>
-<p>I followed <a href="https://ia903102.us.archive.org/33/items/MechanicalEngineeringDesign9th/Mechanical%20Engineering%20Design%209th.pdf">Shigley&rsquo;s Engineering Design Process</a> through many iterations of <strong>mechanical, electrical and software design</strong>.</p>
-</li>
-<li>
-<p>I developed skills in <strong>full-assembly mechanical design</strong> in <strong>Solidworks</strong>, how to modularize and parameterize parts, electronic <strong>circuit design and debugging</strong>, interfacing electronic hardware with microcontrollers, and <strong>elementary robotic control (FKin and IKin)</strong>.</p>
-</li>
-</ul>
-<h3 id="learning">Learning</h3>
-<ul>
-<li>
-<p><strong>Be dumb enough to start but smart enough to learn</strong> - I didn&rsquo;t think too hard about starting a larger project like this one or else I would have scared myself off from actually doing it. I found that it is best to embrace the unknown and adapt quickly to design problems as they present themselves.</p>
-</li>
-<li>
-<p><strong>Design parts to fail (CAD+physically)</strong> - I probably iterated on the wrist design for the project 20 times. Each time I began a new Solidworks part, imported my motors and other accessories, and re-designed from scratch. This was agonizingly inefficient. The trick I found is to <em>fix high-level geometry ASAP and paramaterize sketches around that geometry</em>. This way, you can work within one part and only change sketch dimensions as opposed to changing whole parts. The other part of this story is <em>modularizing parts to facilitate easy part exchanges</em>. When a super large, hard-to-reach part breaks it can set you back a long time to re-manufacture and assemble. By designing discrete, exchangable and spatio-dynamically thoughtful parts you save a lot of time and headache.</p>
-</li>
-</ul>
-<h2 id="motivation">Motivation</h2>
-<p>I think robot arms are beautiful paradoxes; complicated in most engineering aspects, but perform tasks like picking up objects that are ostensibly so simple. This project was motivated to explore and learn from these engineering complexities and attempt to execute some simple tasks like picking up objects and following trajectories.</p>
-<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
-      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/HXJOnWBbcwM?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
-    </div>
-
-<p><em>Above is a video of one fascination I had was the mechanical complexity of spherical wrists. Designiners have to be creative to find a way to trasmit rotation from revolute actuators typically located at the elbows to mutually perpendicular wrist joints.</em></p>
-<h2 id="technical-details">Technical Details</h2>
-<h3 id="mechanical">Mechanical</h3>
-<p>Mechanical design took about 6 months to dial in. I iterated around 15 times towards more optimal (but certainly not perfect) design features. I determined that belts were advantageous to introduce because they allowed me to position heavy motors near the end of joints to offset the weight of other linkages.</p>
-<p><img src="photos/BeltSlide.png" alt="BeltSlide"></p>
-<p>Since I didn&rsquo;t have any closed-loop control on my motors (I chose open-loop because it was cheaper) I had to introduce some other strategy to guarantee that my linkages were in the right spot relative to their end-stops. I used limit switches (buttons) to achieve this.</p>
-<p><img src="photos/LimitSwitches.png" alt="LimitSwitches"></p>
-<p>I decided on using a linear rail rack-and-pinion gripper system. I took inspiration from <a href="https://www.anninrobotics.com/post/new-servo-gripper-for-the-ar4">Chris Annin&rsquo;s design</a>. It works well and it has some tactility because the servo can detect when it is beginning to stall. The solution isn&rsquo;t super repsonsive, though, and could be improved by adding a legit force sensor on the prong.</p>
-<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
-      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/fDsLJ5_tpG0?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
-    </div>
-
-<p>For scale, here is Goose V1 compared to some more legitimate robots from KUKA&rsquo;s fleet, with a human for scale.</p>
-<p><img src="photos/SizeComparison.png" alt="SizeComp"></p>
-<h3 id="electrical">Electrical</h3>
-<p>The electronics architecture was governed by the sensor and actuator selection from the mechanical design. I needed two 36V, 480W power supplies connected in parallel to actuate the four NEMA stepper motors (3x NEMA 23, 1x NEMA 17) and their drivers. This power supply setup has enough power to independently power some microwaves or small ovens.</p>
-<p><img src="photos/Electrical.jpg" alt="ElecOverview"></p>
-<p>Stepper motor drivers are signal translators. They take in high-level pulse input signals from a microcontroller (in my case, a Teensy 4.1) and translate these signals into stepped-up, high-fidelity square-wave pulses that the motor can use to move. They also act like a safe-guard and prevent any voltage spikes from damaging the motors. Evidently, they are pretty important for motor performance.</p>
-<p><img src="photos/sinewave.png" alt="SineWave">
-<em>As the microcontroller inputs square wave pulses (top), the stepper driver outputs stepped up sinusoids. You can adjust the resolution of the output to be smoother if your application needs. As your resolution (the amount of microsteps/step) increases, the output pulses resemble smooth sinusoids more and more. The trade off of having high resolution is that you experience reduced torque.</em></p>
-<p>After blowing up several <a href="https://www.pololu.com/product/1182">A4988 drivers</a> (which I had a lot of trouble working with reliably), I bought the bullet and got some more expensive StepperOnline <a href="https://www.omc-stepperonline.com/en-ca/digital-stepper-driver-1-8-5-6a-20-50vdc-for-nema-23-24-34-stepper-motor-dm556t">DM556T</a> and <a href="https://www.omc-stepperonline.com/en-ca/digital-stepper-driver-1-0-4-2a-20-50vdc-for-nema-17-23-24-stepper-motor-dm542t">DM542T</a> drivers that accomodated my voltage and current specs. I enclosed all the electronics in a case for compactness. I learned that my cable management skills need work!</p>
-<p><img src="photos/ElectronicsBOX.jpg" alt="Enclosure"></p>
-<p>The last notable electronics optimization was the microcontroller itself. I originally was using an old Arduino ATMega board but discovered that the Teensy 4.1 had way more appealing features. Mostly, its 600MHz clock speed and 1024K SRAM appealed to me because it would make algorithm computation super fast, leading to smoother arm kinematics.</p>
-<p><img src="photos/TeensyVSArduinoMega.jpg" alt="Teensy"></p>
-<p><em>The Teensy 4.1 performs 330.57 times better than a standard Arduino Mega when tested on a CoreMark CPU Benchmark</em></p>
-<h3 id="software">Software</h3>
-<p>I started by developing a homing algorithm so I could command each joint to its physical limit. This invovled moving each linkage in the direction of its limit switch until pressing its position.</p>
-<p><div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
-      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/i__zOyVYYi0?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
-    </div>
-
-<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
-      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/6EwU8ZQPivY?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
-    </div>
-</p>
-<p>My mathematical model for this project was quite crude. I made a lot of simplications in order to make the computations simpler and faster. First, I didn&rsquo;t care about the orientation of the end effector, only its position. Second, I approximated the three linkage robot as an open-chain dual linkage. I made this approximation because it left with me two variables to solve for instead of three.</p>
-<p><img src="photos/KinematicModel.png" alt="KinModel"></p>
-<p>Using this model, FKin became trivial because it was simply a matter of plugging in Theta1 and Theta2 into the two nonlinear equations in the diagram.</p>
-<p>I solved for my IKin solution by solving for Theta1 in terms of Theta2 and iterating through all possible values of Theta1 to find one that has the least mathematical error.</p>
-<p>My model and solution are computationally inefficient and geometrically inaccurate. They were good enough for the purposes of this project but in the future, I hope to work more on manipulator control. I had some errors in my linkage angles, which I believe are most likely a consequence of poor belt geometry, belt slipping and rotor slipping under load.</p>
-<p><img src="photos/Error.jpg" alt="Error"></p>
-<p>I learned a lot from this project! I have been reading <a href="https://books.google.ca/books/about/Robot_Modeling_and_Control.html?id=cPhvxwEACAAJ&amp;redir_esc=y">Robot Modelling and Control by Spong</a> and hope to apply the ideas in a future project.</p>
-<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
-      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/ScoGvFjFqGs?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
-    </div>
-
-<hr>
-
-    </section>
-  
   <section class="gallery">
   <div id="gallery" style="visibility: hidden; height: 1px; overflow: hidden">
     
@@ -516,6 +432,90 @@ Experience &amp; Skills I followed Shigley’s Engineering Design Process throug
   
 
 
+  
+    <section class="prose">
+      <p>I always have a messy desk. To fix this, I designed, assembled and coded an open-source, <strong>four degree-of-freedom</strong>, <strong>half-meter workspace</strong>, <strong>2kg payload, 3D-printed</strong> robot arm that can pick up objects and wipe countertops.</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/Ubg6Q48UfvI?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<h2 id="experience-learning--skills">Experience, Learning &amp; Skills</h2>
+<p><img src="photos/CADIso.png" alt="CADIso">
+<em>Final CAD for Goose V1</em></p>
+<h3 id="experience--skills">Experience &amp; Skills</h3>
+<ul>
+<li>
+<p>I followed <a href="https://ia903102.us.archive.org/33/items/MechanicalEngineeringDesign9th/Mechanical%20Engineering%20Design%209th.pdf">Shigley&rsquo;s Engineering Design Process</a> through many iterations of <strong>mechanical, electrical and software design</strong>.</p>
+</li>
+<li>
+<p>I developed skills in <strong>full-assembly mechanical design</strong> in <strong>Solidworks</strong>, how to modularize and parameterize parts, electronic <strong>circuit design and debugging</strong>, interfacing electronic hardware with microcontrollers, and <strong>elementary robotic control (FKin and IKin)</strong>.</p>
+</li>
+</ul>
+<h3 id="learning">Learning</h3>
+<ul>
+<li>
+<p><strong>Be dumb enough to start but smart enough to learn</strong> - I didn&rsquo;t think too hard about starting a larger project like this one or else I would have scared myself off from actually doing it. I found that it is best to embrace the unknown and adapt quickly to design problems as they present themselves.</p>
+</li>
+<li>
+<p><strong>Design parts to fail (CAD+physically)</strong> - I probably iterated on the wrist design for the project 20 times. Each time I began a new Solidworks part, imported my motors and other accessories, and re-designed from scratch. This was agonizingly inefficient. The trick I found is to <em>fix high-level geometry ASAP and paramaterize sketches around that geometry</em>. This way, you can work within one part and only change sketch dimensions as opposed to changing whole parts. The other part of this story is <em>modularizing parts to facilitate easy part exchanges</em>. When a super large, hard-to-reach part breaks it can set you back a long time to re-manufacture and assemble. By designing discrete, exchangable and spatio-dynamically thoughtful parts you save a lot of time and headache.</p>
+</li>
+</ul>
+<h2 id="motivation">Motivation</h2>
+<p>I think robot arms are beautiful paradoxes; complicated in most engineering aspects, but perform tasks like picking up objects that are ostensibly so simple. This project was motivated to explore and learn from these engineering complexities and attempt to execute some simple tasks like picking up objects and following trajectories.</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/HXJOnWBbcwM?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<p><em>Above is a video of one fascination I had was the mechanical complexity of spherical wrists. Designiners have to be creative to find a way to trasmit rotation from revolute actuators typically located at the elbows to mutually perpendicular wrist joints.</em></p>
+<h2 id="technical-details">Technical Details</h2>
+<h3 id="mechanical">Mechanical</h3>
+<p>Mechanical design took about 6 months to dial in. I iterated around 15 times towards more optimal (but certainly not perfect) design features. I determined that belts were advantageous to introduce because they allowed me to position heavy motors near the end of joints to offset the weight of other linkages.</p>
+<p><img src="photos/BeltSlide.png" alt="BeltSlide"></p>
+<p>Since I didn&rsquo;t have any closed-loop control on my motors (I chose open-loop because it was cheaper) I had to introduce some other strategy to guarantee that my linkages were in the right spot relative to their end-stops. I used limit switches (buttons) to achieve this.</p>
+<p><img src="photos/LimitSwitches.png" alt="LimitSwitches"></p>
+<p>I decided on using a linear rail rack-and-pinion gripper system. I took inspiration from <a href="https://www.anninrobotics.com/post/new-servo-gripper-for-the-ar4">Chris Annin&rsquo;s design</a>. It works well and it has some tactility because the servo can detect when it is beginning to stall. The solution isn&rsquo;t super repsonsive, though, and could be improved by adding a legit force sensor on the prong.</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/fDsLJ5_tpG0?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<p>For scale, here is Goose V1 compared to some more legitimate robots from KUKA&rsquo;s fleet, with a human for scale.</p>
+<p><img src="photos/SizeComparison.png" alt="SizeComp"></p>
+<h3 id="electrical">Electrical</h3>
+<p>The electronics architecture was governed by the sensor and actuator selection from the mechanical design. I needed two 36V, 480W power supplies connected in parallel to actuate the four NEMA stepper motors (3x NEMA 23, 1x NEMA 17) and their drivers. This power supply setup has enough power to independently power some microwaves or small ovens.</p>
+<p><img src="photos/Electrical.jpg" alt="ElecOverview"></p>
+<p>Stepper motor drivers are signal translators. They take in high-level pulse input signals from a microcontroller (in my case, a Teensy 4.1) and translate these signals into stepped-up, high-fidelity square-wave pulses that the motor can use to move. They also act like a safe-guard and prevent any voltage spikes from damaging the motors. Evidently, they are pretty important for motor performance.</p>
+<p><img src="photos/sinewave.png" alt="SineWave">
+<em>As the microcontroller inputs square wave pulses (top), the stepper driver outputs stepped up sinusoids. You can adjust the resolution of the output to be smoother if your application needs. As your resolution (the amount of microsteps/step) increases, the output pulses resemble smooth sinusoids more and more. The trade off of having high resolution is that you experience reduced torque.</em></p>
+<p>After blowing up several <a href="https://www.pololu.com/product/1182">A4988 drivers</a> (which I had a lot of trouble working with reliably), I bought the bullet and got some more expensive StepperOnline <a href="https://www.omc-stepperonline.com/en-ca/digital-stepper-driver-1-8-5-6a-20-50vdc-for-nema-23-24-34-stepper-motor-dm556t">DM556T</a> and <a href="https://www.omc-stepperonline.com/en-ca/digital-stepper-driver-1-0-4-2a-20-50vdc-for-nema-17-23-24-stepper-motor-dm542t">DM542T</a> drivers that accomodated my voltage and current specs. I enclosed all the electronics in a case for compactness. I learned that my cable management skills need work!</p>
+<p><img src="photos/ElectronicsBOX.jpg" alt="Enclosure"></p>
+<p>The last notable electronics optimization was the microcontroller itself. I originally was using an old Arduino ATMega board but discovered that the Teensy 4.1 had way more appealing features. Mostly, its 600MHz clock speed and 1024K SRAM appealed to me because it would make algorithm computation super fast, leading to smoother arm kinematics.</p>
+<p><img src="photos/TeensyVSArduinoMega.jpg" alt="Teensy"></p>
+<p><em>The Teensy 4.1 performs 330.57 times better than a standard Arduino Mega when tested on a CoreMark CPU Benchmark</em></p>
+<h3 id="software">Software</h3>
+<p>I started by developing a homing algorithm so I could command each joint to its physical limit. This invovled moving each linkage in the direction of its limit switch until pressing its position.</p>
+<p><div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/i__zOyVYYi0?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/6EwU8ZQPivY?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+</p>
+<p>My mathematical model for this project was quite crude. I made a lot of simplications in order to make the computations simpler and faster. First, I didn&rsquo;t care about the orientation of the end effector, only its position. Second, I approximated the three linkage robot as an open-chain dual linkage. I made this approximation because it left with me two variables to solve for instead of three.</p>
+<p><img src="photos/KinematicModel.png" alt="KinModel"></p>
+<p>Using this model, FKin became trivial because it was simply a matter of plugging in Theta1 and Theta2 into the two nonlinear equations in the diagram.</p>
+<p>I solved for my IKin solution by solving for Theta1 in terms of Theta2 and iterating through all possible values of Theta1 to find one that has the least mathematical error.</p>
+<p>My model and solution are computationally inefficient and geometrically inaccurate. They were good enough for the purposes of this project but in the future, I hope to work more on manipulator control. I had some errors in my linkage angles, which I believe are most likely a consequence of poor belt geometry, belt slipping and rotor slipping under load.</p>
+<p><img src="photos/Error.jpg" alt="Error"></p>
+<p>I learned a lot from this project! I have been reading <a href="https://books.google.ca/books/about/Robot_Modeling_and_Control.html?id=cPhvxwEACAAJ&amp;redir_esc=y">Robot Modelling and Control by Spong</a> and hope to apply the ideas in a future project.</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/ScoGvFjFqGs?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<hr>
+
+    </section>
+  
 
     </main>
     <footer>
