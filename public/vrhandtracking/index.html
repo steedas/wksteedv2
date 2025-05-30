@@ -1,10 +1,10 @@
 <!doctype html>
 <html class="light" lang="en-us">
-  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=37405&amp;path=livereload" data-no-instant defer></script>
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Characterizing VR Headset Performance with Cobots - Will Steedman</title>
-  <link rel="canonical" href="http://localhost:37405/vrhandtracking/" />
+  <link rel="canonical" href="http://localhost:1313/vrhandtracking/" />
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
   <link rel="icon" type="image/png" href="/images/favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
@@ -13,7 +13,7 @@
   
     <meta name="robots" content="index, follow" />
   
-  <meta property="og:url" content="http://localhost:37405/vrhandtracking/" />
+  <meta property="og:url" content="http://localhost:1313/vrhandtracking/" />
   <meta property="og:site_name" content="Will Steedman">
   <meta property="og:title" content="Characterizing VR Headset Performance with Cobots">
   <meta property="og:description" content="Using a KUKA cobot as a tool for designing repeatable hand-tracking experiments">
@@ -35,9 +35,9 @@
   
 
 
-  <meta property="og:image" content="http://localhost:37405/vrhandtracking/featured_hu_c1c9a63fe92d5b35.png" />
+  <meta property="og:image" content="http://localhost:1313/vrhandtracking/featured_hu_c1c9a63fe92d5b35.png" />
   
-  <link rel="stylesheet" href="/css/main.min.92e0a0d578b4d8b16ce3629d46208a56e4432e1310c6d90e600b0bbe31068a90.css" />
+  <link rel="stylesheet" href="/css/main.min.9e91070d43ec10361d718128298ba6d6288aaf998391fee0bb24102fcbb76d24.css" />
   
   
   <script src="/js/main.208ca893864b22c3bdb15940925f1ffeb07d60e812fbc26e2cec9c71b540172d.js" defer></script></head>
@@ -94,6 +94,21 @@
   </hgroup>
 
 
+  
+    <section class="prose">
+      <p><img src="photos/F1.jpg" alt="Setup"></p>
+<p>I interned at Ingenuity Labs (Queen&rsquo;s University) in the summer of 2024 under the supervision of Dr. Matt Pan (MITHRIL), working on human-robot interaction and virtual reality with Ph.D candidate Eric Godden. We spent the summer testing the hand-tracking accuracy of various virtual reality headsets. We used a 7 DOF robot arm (KUKA LBR iiwa R7) with an anthropomorphically realistic open-source 3D hand model to mimic a human hand, and moved the arm through various motions to track the headset performance of Meta Quest Pro and 3 models. Our paper was published to IEEE VR 2025 (France). It is <a href="https://ieeexplore.ieee.org/document/10916819/figures#figures">available here</a>.</p>
+<p>Our system to track the ground truth of the hand&rsquo;s position relies on a motion-capture system that tracks reflective markers&rsquo; position relative to multiple cameras. This system provides sub-millimeter accuracy. We embedded markers into a 3D-printed hand, as well as adding markers on the VR headset. Since we knew the position of the hand and the VR headset, we could track the position of the hand relative to the VR headset in a ground truth frame. This transformation (VR-hand using Mocap) was compared to the VR headset&rsquo;s internal measurement of where the hands were, providing a comparison that we could use to estimate the accuracy of the VR headset&rsquo;s hand tracking.
+<img src="photos/F2.jpg" alt="F2"></p>
+<p>We tested the hand tracking in many different postions. To keep the testing consistent between trials for the two different headsets we studied, we used a highly repeatable robot that could go to the same positions over and over again. This way the trials between headsets were exactly the same and some uncertainty in testing conditions could be eliminated.</p>
+<p><img src="photos/F3.jpg" alt="F3"></p>
+<p>Our results show that the Quest Pro has slightly better hand tracking performance. The heat map below shows how accurate the two headsets were over a volume range; blue squares representing lower euclidian error and red squares representing higher euclidean error. There are more nuances to the results though, so if you are more interested in exactly what this means the paper explains the results well.</p>
+<p><img src="photos/F4.jpg" alt="F4"></p>
+<p>We also learned that Meta uses predictive algorithms to &ldquo;guess&rdquo; where the hand is going to be based on its current trajectory.The below figure on the right shows that it is slow to react at the start of a motion, but as it gathers more data on the hand trajectory, it begins to guess as to where the hand is going to be and catches up to the hand.</p>
+<p><img src="photos/F5.jpg" alt="F5"></p>
+
+    </section>
+  
   <section class="gallery">
   <div id="gallery" style="visibility: hidden; height: 1px; overflow: hidden">
     
@@ -323,21 +338,6 @@
   </section>
 
 
-  
-    <section class="prose">
-      <p><img src="photos/F1.jpg" alt="Setup"></p>
-<p>I interned at Ingenuity Labs (Queen&rsquo;s University) in the summer of 2024 under the supervision of Dr. Matt Pan (MITHRIL), working on human-robot interaction and virtual reality with Ph.D candidate Eric Godden. We spent the summer testing the hand-tracking accuracy of various virtual reality headsets. We used a 7 DOF robot arm (KUKA LBR iiwa R7) with an anthropomorphically realistic open-source 3D hand model to mimic a human hand, and moved the arm through various motions to track the headset performance of Meta Quest Pro and 3 models. Our paper was published to IEEE VR 2025 (France). It is <a href="https://ieeexplore.ieee.org/document/10916819/figures#figures">available here</a>.</p>
-<p>Our system to track the ground truth of the hand&rsquo;s position relies on a motion-capture system that tracks reflective markers&rsquo; position relative to multiple cameras. This system provides sub-millimeter accuracy. We embedded markers into a 3D-printed hand, as well as adding markers on the VR headset. Since we knew the position of the hand and the VR headset, we could track the position of the hand relative to the VR headset in a ground truth frame. This transformation (VR-hand using Mocap) was compared to the VR headset&rsquo;s internal measurement of where the hands were, providing a comparison that we could use to estimate the accuracy of the VR headset&rsquo;s hand tracking.
-<img src="photos/F2.jpg" alt="F2"></p>
-<p>We tested the hand tracking in many different postions. To keep the testing consistent between trials for the two different headsets we studied, we used a highly repeatable robot that could go to the same positions over and over again. This way the trials between headsets were exactly the same and some uncertainty in testing conditions could be eliminated.</p>
-<p><img src="photos/F3.jpg" alt="F3"></p>
-<p>Our results show that the Quest Pro has slightly better hand tracking performance. The heat map below shows how accurate the two headsets were over a volume range; blue squares representing lower euclidian error and red squares representing higher euclidean error. There are more nuances to the results though, so if you are more interested in exactly what this means the paper explains the results well.</p>
-<p><img src="photos/F4.jpg" alt="F4"></p>
-<p>We also learned that Meta uses predictive algorithms to &ldquo;guess&rdquo; where the hand is going to be based on its current trajectory.The below figure on the right shows that it is slow to react at the start of a motion, but as it gathers more data on the hand trajectory, it begins to guess as to where the hand is going to be and catches up to the hand.</p>
-<p><img src="photos/F5.jpg" alt="F5"></p>
-
-    </section>
-  
 
     </main>
     <footer>
