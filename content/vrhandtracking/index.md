@@ -1,13 +1,17 @@
 ---
-title: "Characterizing VR Headset Performance with Cobots"
+title: "Ingenuity Labs: Characterizing VR Headset Performance with Cobots"
 date: 2024-08-23
 summary: "Using a KUKA cobot as a tool for designing repeatable hand-tracking experiments"
+description: "Using a KUKA cobot as a tool for designing repeatable hand-tracking experiments"
 tags: ["welcome", "new", "about", "first"]
 ---
 
-![Setup](photos/F1.jpg)
+{{<youtube 2NqtY9_W_Hs>}}
+*Eric's Research Summary Video presented at IEEE VR 2025*
 
-I interned at Ingenuity Labs (Queen's University) in the summer of 2024 under the supervision of Dr. Matt Pan (MITHRIL), working on human-robot interaction and virtual reality with Ph.D candidate Eric Godden. We spent the summer testing the hand-tracking accuracy of various virtual reality headsets. We used a 7 DOF robot arm (KUKA LBR iiwa R7) with an anthropomorphically realistic open-source 3D hand model to mimic a human hand, and moved the arm through various motions to track the headset performance of Meta Quest Pro and 3 models. Our paper was published to IEEE VR 2025 (France). It is [available here](https://ieeexplore.ieee.org/document/10916819/figures#figures).
+I interned at Ingenuity Labs (Queen's University) in the summer of 2024 under the supervision of Dr. Matt Pan (MITHRIL), working on human-robot interaction and virtual reality with Ph.D candidate Eric Godden. We spent the summer testing the hand-tracking accuracy of various commercially available virtual reality headsets. We used a 7 DOF robot arm (KUKA LBR iiwa R7) with an anthropomorphically realistic open-source 3D hand model to mimic a human hand, and moved the arm through various motions to track the headset performance of Meta Quest Pro and 3 models. Our paper was published to IEEE VR 2025 (France). It is [available here](https://ieeexplore.ieee.org/document/10916819/figures#figures).
+
+![F1](photos/F1.jpg)
 
 Our system to track the ground truth of the hand's position relies on a motion-capture system that tracks reflective markers' position relative to multiple cameras. This system provides sub-millimeter accuracy. We embedded markers into a 3D-printed hand, as well as adding markers on the VR headset. Since we knew the position of the hand and the VR headset, we could track the position of the hand relative to the VR headset in a ground truth frame. This transformation (VR-hand using Mocap) was compared to the VR headset's internal measurement of where the hands were, providing a comparison that we could use to estimate the accuracy of the VR headset's hand tracking.
 ![F2](photos/F2.jpg)

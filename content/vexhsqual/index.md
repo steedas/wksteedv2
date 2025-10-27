@@ -1,7 +1,8 @@
 ---
-title: "Striving for Consistency with VEXU 2025 Qualification Robots"
+title: "VEX Robotics Qualification 2025: Striving for Consistency"
 date: 2025-03-23
 summary: "Using a KUKA cobot as a tool for designing repeatable hand-tracking experiments"
+description: "Striving for consistency with robot mechanical design"
 tags: ["welcome", "new", "about", "first"]
 ---
 

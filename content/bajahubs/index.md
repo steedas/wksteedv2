@@ -1,5 +1,5 @@
 ---
-title: "Making Race Car Parts Strong Using Simulation"
+title: "Queen's Baja: Making Race Car Parts Strong Using Simulation"
 date: 2023-05-22
 description: "As part of the vehicle dynamics subteam for the Queen's University BAJA SAE Team, I optimized past hub designs using finite element analysis (FEA) to reduce weight by **7%** in spite of having **material 3.75x weaker** than previous years.
 
