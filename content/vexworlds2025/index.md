@@ -2,11 +2,11 @@
 title: "VEX Robotics Worlds 2025: Managing Complexity in Mechanical Design"
 date: 2025-05-23
 summary: "Using a KUKA cobot as a tool for designing repeatable hand-tracking experiments"
-description: "Striving for consistency with robot mechanical design"
+description: "Building complicated robots fast"
 tags: ["welcome", "new", "about", "first"]
 ---
 
-This post explains the second half of my year directing the mechanical design of the Queen's Vex Robotics Team. At QVEX, we compete in the VEX U Robotics Competition, where we travel to different universities around the world to play in a 2v2 robotics game that changes every year. This years game was called High Stakes; the main challenges were to score rings on stakes (each ring is worth points) and climb your robot up a 3ft tall ladder (the higher you go the more points you get). This year we built __four robots, won 11 awards at 6 tournaments around North America, developed off-META mechanical systems that have never been pulled off before in VEX's history and were named the VEX AI Skills World Champions.__
+This post explains the second half of my year directing the mechanical design of the Queen's VEX Robotics Team. At QVEX, we compete in the VEX U Robotics Competition, where we travel to different universities around the world to play in a 2v2 robotics game that changes every year. This years game was called High Stakes; the main challenges were to score rings on stakes (each ring is worth points) and climb your robot up a 3ft tall ladder (the higher you go the more points you get). In 8 months we built __four robots, won 12 awards at 6 tournaments around North America, developed off-META mechanical systems that have never been pulled off before in VEX's history and were named the VEX AI Skills World Champions.__
 
 ### What We Built:
 
@@ -24,7 +24,11 @@ It is customary to make a reveal video for your robots, so here is ours:
 
 {{<youtube gwJQ0-WaGBs>}}
 
-Here is a diagram of the robot in CAD. We use OnShape for its VCS and collaboration features.
+Here is an example match we played at the world championships. We ended up being disqualified from this match for interfering with the other team's climb but it showcases what our robots can do.
+
+{{<youtube G5b_peQi3Zk>}}
+
+Here is a diagram of the 24" robot in CAD. We use OnShape for its VCS and collaboration features.
 
 ![Mecha](photos/Diagramof24.jpg)
 
@@ -40,6 +44,10 @@ We did a significant amount of testing to make our robots reliable; here are som
 
 {{<youtube iHV70E8YGTM>}}
 *Swerve Debugging*
+
+{{<youtube 3ybUwoIi1vw>}}
+*Full Scoring Test*
+
 
 ### How we made it:
 
@@ -66,7 +74,27 @@ I learned a lot about CNCing -- making GCode from 3D Models, setting zero positi
 
 ### What we learned:
 
+My main three takeaways from this season are that ideas are more important than execution in prototyping/design, proper hardware and material selection is key and that you need good CAD habits to do well.
+
+Ideas are king when trying to solve a problem. It really sucks when you spend 3 weeks on the wrong design just to realize that there was a simpler and more effective way. We tried to spend more time brainstorming this year to get the right idea. And if not enough info was known to make a decision, some really quick prototypes can be all you need to make the right choice.
+
+Knowing when to use what material is a super big skill in mechanical design. I would always just 3D print stuff when I started doing mechanical design, but I learned a lot from others about how we can use other materials to make things stronger and lighter, or for cheaper. Also, I learned that friction is an opp and that bearings and idlers must be used to exterminate it.
+
+I made hundreds of parts this year and I would rarely properly dimension them. I figured it was quicker to just re-do a sketch than to fully define it. When you produce so many parts, however, and you mess it all up really bad, it becomes impossible to re-do everything from scratch. I have learned the importance of properly defining my sketches and will never go back to the dark side(I hope).
+
 ### What we accomplished:
+
+This year we won 12 awards in total, including being named the Canadian Skills Champions and the VEX AI World Skills Champions.
+
+![Award1](photos/Awards.png)
+
+I am proud of our team for all of their hard work in designing and testing our robots -- out of 100 teams, we were recognized with the World Championship Build Award for having robots that were "exceptionally well-constructed with high durability, attention to detail, and reliability".
+
+![Award2](photos/fullphoto.png)
+*Our qualification robots and their results* 
+
+![Sun](photos/IMG_3081.jpg)
+*Sunrise in Kingston after late-night building*
 
 
 

@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
   <link rel="icon" type="image/png" href="/images/favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
-  <meta name="description" content="Striving for consistency with robot mechanical design" />
+  <meta name="description" content="Building complicated robots fast" />
   
   
     <meta name="robots" content="index, follow" />
@@ -16,11 +16,15 @@
   <meta property="og:url" content="http://localhost:1313/vexworlds2025/" />
   <meta property="og:site_name" content="Will Steedman">
   <meta property="og:title" content="VEX Robotics Worlds 2025: Managing Complexity in Mechanical Design">
-  <meta property="og:description" content="Striving for consistency with robot mechanical design">
+  <meta property="og:description" content="Building complicated robots fast">
   <meta property="og:locale" content="en_us">
   <meta property="og:type" content="article">
     <meta property="article:published_time" content="2025-05-23T00:00:00+00:00" />
     <meta property="article:modified_time" content="2025-05-23T00:00:00+00:00" />
+
+  
+
+  
 
   
 
@@ -93,14 +97,14 @@
   <hgroup>
     <h1>VEX Robotics Worlds 2025: Managing Complexity in Mechanical Design</h1>
     
-      <p>Striving for consistency with robot mechanical design</p>
+      <p>Building complicated robots fast</p>
     
   </hgroup>
 
 
   
     <section class="prose">
-      <p>This post explains the second half of my year directing the mechanical design of the Queen&rsquo;s Vex Robotics Team. At QVEX, we compete in the VEX U Robotics Competition, where we travel to different universities around the world to play in a 2v2 robotics game that changes every year. This years game was called High Stakes; the main challenges were to score rings on stakes (each ring is worth points) and climb your robot up a 3ft tall ladder (the higher you go the more points you get). This year we built <strong>four robots, won 11 awards at 6 tournaments around North America, developed off-META mechanical systems that have never been pulled off before in VEX&rsquo;s history and were named the VEX AI Skills World Champions.</strong></p>
+      <p>This post explains the second half of my year directing the mechanical design of the Queen&rsquo;s VEX Robotics Team. At QVEX, we compete in the VEX U Robotics Competition, where we travel to different universities around the world to play in a 2v2 robotics game that changes every year. This years game was called High Stakes; the main challenges were to score rings on stakes (each ring is worth points) and climb your robot up a 3ft tall ladder (the higher you go the more points you get). In 8 months we built <strong>four robots, won 12 awards at 6 tournaments around North America, developed off-META mechanical systems that have never been pulled off before in VEX&rsquo;s history and were named the VEX AI Skills World Champions.</strong></p>
 <h3 id="what-we-built">What We Built:</h3>
 <p>From February to May we built two robots; one is a differential-swerve PTO (power take off) robot that can climb up the center ladder. The other is a conventional tank drive built for speed. The point of these robots is to intake rings off of the ground and score them on stakes. They also operate autonomously in the 30 second autonomous period at the start of the match &ndash; we use complex localization algorithms so the robots know where they are on the field. We feature custom PCB design to gather data from our onboard LiDARS, IMUs and cameras to help localize us on the field. This video from Pits N&rsquo; Parts explains our robots in detail.</p>
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
@@ -117,7 +121,12 @@
       <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/gwJQ0-WaGBs?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
     </div>
 
-<p>Here is a diagram of the robot in CAD. We use OnShape for its VCS and collaboration features.</p>
+<p>Here is an example match we played at the world championships. We ended up being disqualified from this match for interfering with the other team&rsquo;s climb but it showcases what our robots can do.</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/G5b_peQi3Zk?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<p>Here is a diagram of the 24&quot; robot in CAD. We use OnShape for its VCS and collaboration features.</p>
 <p><img src="photos/Diagramof24.jpg" alt="Mecha"></p>
 <p>As you can see, there are a lot of features. It was important to manage the complexity by staying organized and on the same page as everyone on the team.</p>
 <p>We did a significant amount of testing to make our robots reliable; here are some examples</p>
@@ -136,6 +145,11 @@
     </div>
 
 <em>Swerve Debugging</em></p>
+<p><div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/3ybUwoIi1vw?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<em>Full Scoring Test</em></p>
 <h3 id="how-we-made-it">How we made it:</h3>
 <p>We are limited by the VEX U Rules to certain sensors, actuators and materials. We are required to use VEX motors (which are small DC motors with an encoder), most VEX Sensors (although we can use some of our own, like LiDARs) and are restricted to some materials. Our construction is a mix of 3D-printed PLA+ components and CNC-machined polycarbonate and 6061 aluminum.</p>
 <p>This year the team got a CNC machine for the first time. This allowed us to expand our design capabilities and rapidly produce high strength parts.</p>
@@ -152,13 +166,44 @@
 <p>I learned a lot about CNCing &ndash; making GCode from 3D Models, setting zero positions and proper offsets, the importance of managing waste with a vacuum, and so on. I also learned how not to set feeds and speeds&hellip;</p>
 <p><img src="photos/feedfail.png" alt="Bad"></p>
 <h3 id="what-we-learned">What we learned:</h3>
+<p>My main three takeaways from this season are that ideas are more important than execution in prototyping/design, proper hardware and material selection is key and that you need good CAD habits to do well.</p>
+<p>Ideas are king when trying to solve a problem. It really sucks when you spend 3 weeks on the wrong design just to realize that there was a simpler and more effective way. We tried to spend more time brainstorming this year to get the right idea. And if not enough info was known to make a decision, some really quick prototypes can be all you need to make the right choice.</p>
+<p>Knowing when to use what material is a super big skill in mechanical design. I would always just 3D print stuff when I started doing mechanical design, but I learned a lot from others about how we can use other materials to make things stronger and lighter, or for cheaper. Also, I learned that friction is an opp and that bearings and idlers must be used to exterminate it.</p>
+<p>I made hundreds of parts this year and I would rarely properly dimension them. I figured it was quicker to just re-do a sketch than to fully define it. When you produce so many parts, however, and you mess it all up really bad, it becomes impossible to re-do everything from scratch. I have learned the importance of properly defining my sketches and will never go back to the dark side(I hope).</p>
 <h3 id="what-we-accomplished">What we accomplished:</h3>
+<p>This year we won 12 awards in total, including being named the Canadian Skills Champions and the VEX AI World Skills Champions.</p>
+<p><img src="photos/Awards.png" alt="Award1"></p>
+<p>I am proud of our team for all of their hard work in designing and testing our robots &ndash; out of 100 teams, we were recognized with the World Championship Build Award for having robots that were &ldquo;exceptionally well-constructed with high durability, attention to detail, and reliability&rdquo;.</p>
+<p><img src="photos/fullphoto.png" alt="Award2">
+<em>Our qualification robots and their results</em></p>
+<p><img src="photos/IMG_3081.jpg" alt="Sun">
+<em>Sunrise in Kingston after late-night building</em></p>
 
     </section>
   
   <section class="gallery">
   <div id="gallery" style="visibility: hidden; height: 1px; overflow: hidden">
     
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
     
       
       
@@ -252,6 +297,22 @@
       
       
       
+      <a class="gallery-item" href="/vexworlds2025/photos/Awards.png" data-pswp-src="/vexworlds2025/photos/Awards_hu_20110e8324a3e2e3.png" data-pswp-width="1600" data-pswp-height="1200" data-pswp-target="photos/awards.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 450">
+        <figure style="background-color: #eae9e6; aspect-ratio: 600 / 450">
+          <img class="lazyload" width="600" height="450" data-src="/vexworlds2025/photos/Awards_hu_aa38b02e99eafce1.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/vexworlds2025/photos/Awards.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
       <a class="gallery-item" href="/vexworlds2025/photos/CNC.png" data-pswp-src="/vexworlds2025/photos/CNC_hu_924e427ad88f0774.png" data-pswp-width="1600" data-pswp-height="900" data-pswp-target="photos/cnc.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 338">
         <figure style="background-color: #b2ad9f; aspect-ratio: 600 / 338">
           <img class="lazyload" width="600" height="338" data-src="/vexworlds2025/photos/CNC_hu_e13366de9e2985a5.png" alt="" />
@@ -316,11 +377,11 @@
       
       
       
-      <a class="gallery-item" href="/vexworlds2025/photos/IMG_3084.jpg" data-pswp-src="/vexworlds2025/photos/IMG_3084_hu_20e9668e35261191.jpg" data-pswp-width="1200" data-pswp-height="1600" data-pswp-target="photos/img_3084.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 450 / 600">
-        <figure style="background-color: #434647; aspect-ratio: 450 / 600">
-          <img class="lazyload" width="450" height="600" data-src="/vexworlds2025/photos/IMG_3084_hu_5a6180e59b787f04.jpg" alt="" />
+      <a class="gallery-item" href="/vexworlds2025/photos/fullphoto.png" data-pswp-src="/vexworlds2025/photos/fullphoto_hu_be7bd7824d506782.png" data-pswp-width="846" data-pswp-height="549" data-pswp-target="photos/fullphoto.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 389">
+        <figure style="background-color: #452f3d; aspect-ratio: 600 / 389">
+          <img class="lazyload" width="600" height="389" data-src="/vexworlds2025/photos/fullphoto_hu_70fb76115886a374.png" alt="" />
         </figure>
-        <meta itemprop="contentUrl" content="/vexworlds2025/photos/IMG_3084.jpg" />
+        <meta itemprop="contentUrl" content="/vexworlds2025/photos/fullphoto.png" />
         
           <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
             <meta itemprop="name" content="Will Steedman" />
@@ -332,11 +393,27 @@
       
       
       
-      <a class="gallery-item" href="/vexworlds2025/photos/IMG_3085.JPG" data-pswp-src="/vexworlds2025/photos/IMG_3085_hu_810e82af229e9f2c.JPG" data-pswp-width="320" data-pswp-height="240" data-pswp-target="photos/img_3085.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 320 / 240">
-        <figure style="background-color: #b7b6b1; aspect-ratio: 320 / 240">
-          <img class="lazyload" width="320" height="240" data-src="/vexworlds2025/photos/IMG_3085_hu_643e43bba9f60e11.JPG" alt="" />
+      <a class="gallery-item" href="/vexworlds2025/photos/IMG_3081.jpg" data-pswp-src="/vexworlds2025/photos/IMG_3081_hu_7a8353e69a0f45a.jpg" data-pswp-width="1600" data-pswp-height="1200" data-pswp-target="photos/img_3081.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 450">
+        <figure style="background-color: #b192a1; aspect-ratio: 600 / 450">
+          <img class="lazyload" width="600" height="450" data-src="/vexworlds2025/photos/IMG_3081_hu_e942c3edc6334df1.jpg" alt="" />
         </figure>
-        <meta itemprop="contentUrl" content="/vexworlds2025/photos/IMG_3085.JPG" />
+        <meta itemprop="contentUrl" content="/vexworlds2025/photos/IMG_3081.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/vexworlds2025/photos/IMG_3084.jpg" data-pswp-src="/vexworlds2025/photos/IMG_3084_hu_20e9668e35261191.jpg" data-pswp-width="1200" data-pswp-height="1600" data-pswp-target="photos/img_3084.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 450 / 600">
+        <figure style="background-color: #434647; aspect-ratio: 450 / 600">
+          <img class="lazyload" width="450" height="600" data-src="/vexworlds2025/photos/IMG_3084_hu_5a6180e59b787f04.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/vexworlds2025/photos/IMG_3084.jpg" />
         
           <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
             <meta itemprop="name" content="Will Steedman" />

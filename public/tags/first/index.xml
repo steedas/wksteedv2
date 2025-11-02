@@ -8,16 +8,26 @@
     <language>en-us</language>
     <managingEditor>steedmanwill@gmail.com (Will Steedman)</managingEditor>
     <webMaster>steedmanwill@gmail.com (Will Steedman)</webMaster>
-    <lastBuildDate>Mon, 23 Jun 2025 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:1313/tags/first/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Tue, 23 Sep 2025 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:1313/tags/first/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Turreting Treat-Launching Catapult and Custom PCB for my Hungry Dog</title>
+      <link>http://localhost:1313/greenielauncher/</link>
+      <pubDate>Tue, 23 Sep 2025 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
+      <guid>http://localhost:1313/greenielauncher/</guid>
+        <media:content url="http://localhost:1313/greenielauncher/featured_hu_aade58c0462f84c2.jpg" type="image/jpeg"/>
+        <description>
+          &lt;img src=&quot;http://localhost:1313/greenielauncher/featured_hu_aade58c0462f84c2.jpg&quot; /&gt;
+          &lt;p&gt;Work in progress&lt;/p&gt;
+        </description></item>
     <item>
       <title>Sensorimotor Exploration Lab: Hand Writing Robot for Experimentation and Physical Rehab</title>
       <link>http://localhost:1313/senmolab/</link>
       <pubDate>Mon, 23 Jun 2025 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
       <guid>http://localhost:1313/senmolab/</guid>
-        <media:content url="http://localhost:1313/senmolab/photos/Judges_hu_f27b3b00c373f01c.jpg" type="image/jpeg"/>
+        <media:content url="http://localhost:1313/senmolab/featured_hu_bd57dfdfa2e280e4.png" type="image/jpeg"/>
         <description>
-          &lt;img src=&quot;http://localhost:1313/senmolab/photos/Judges_hu_f27b3b00c373f01c.jpg&quot; /&gt;
-          &lt;p&gt;Striving for consistency with robot mechanical design&lt;/p&gt;
+          &lt;img src=&quot;http://localhost:1313/senmolab/featured_hu_bd57dfdfa2e280e4.png&quot; /&gt;
+          &lt;p&gt;Work in progress &lt;/p&gt;
         </description></item>
     <item>
       <title>VEX Robotics Worlds 2025: Managing Complexity in Mechanical Design</title>
