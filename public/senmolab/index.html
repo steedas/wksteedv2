@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
   <link rel="icon" type="image/png" href="/images/favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
-  <meta name="description" content="Work in progress" />
+  <meta name="description" content="Overcoming challenges to make a robotic scribe" />
   
   
     <meta name="robots" content="index, follow" />
@@ -16,11 +16,21 @@
   <meta property="og:url" content="http://localhost:1313/senmolab/" />
   <meta property="og:site_name" content="Will Steedman">
   <meta property="og:title" content="Sensorimotor Exploration Lab: Hand Writing Robot for Experimentation and Physical Rehab">
-  <meta property="og:description" content="Work in progress">
+  <meta property="og:description" content="Overcoming challenges to make a robotic scribe">
   <meta property="og:locale" content="en_us">
   <meta property="og:type" content="article">
     <meta property="article:published_time" content="2025-06-23T00:00:00+00:00" />
     <meta property="article:modified_time" content="2025-06-23T00:00:00+00:00" />
+
+  
+
+  
+
+  
+
+  
+
+  
 
   
 
@@ -81,20 +91,106 @@
   <hgroup>
     <h1>Sensorimotor Exploration Lab: Hand Writing Robot for Experimentation and Physical Rehab</h1>
     
-      <p>Work in progress</p>
+      <p>Overcoming challenges to make a robotic scribe</p>
     
   </hgroup>
 
 
   
     <section class="prose">
-      <p>Come back soon!</p>
+      <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/CnpOr5WF1XY?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<p>I was lucky enough to work part time at the <a href="https://neuromech.notion.site/Sensorimotor-Exploration-Lab-487a7fd544e8452195702c07fffce5ff">Sensorimotor Exploration Lab</a> during my junior year. They have a <a href="https://www.kinovarobotics.com/product/gen3-robots">Kinova Gen 3 Ultralightweight Arm</a> and gave me the opportunity to work on a project to make the robot write words. The project was for a research experiment designed to answer the question: what is the most effective method to learn to write new words? Participants were given 4 different modes of learning to write new words; seeing a word statically, seeing a word be written out, seeing a word and then writing it, and being guided through the motion by a robot (my part). The results we found showed that seeing a word then writing it gave the best memory performance in a follow up test 30 minutes later. Being guided by a robot gave the second best results, seeing the word be written was third, and seeing a static word was fourth. The conclusion from this experiment is that the physical act of writing words enhances learning, and that employing motor skills to complete physical acts also enhances learning.</p>
+<p><div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/Gn7v29KyFVk?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<em>The end effector is designed for you to grasp on to a whiteboard marker and be guided through a handwriting motion</em></p>
+<h3 id="technical-challenges">Technical Challenges</h3>
+<h3 id="1-manipulator-controls">1. Manipulator Controls</h3>
+<p>My project was to fix the issues with a previous group of engineer&rsquo;s capstone project to get the robot writing. The problem with their implementation was that the robot appeared jittery when writing. This made the written results look bad and was unsuitable for any experiments. In this video you can kind of see the end effector vibrating when moving up and down.</p>
+<p><div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/zFra_0bFb3U?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<em>Prior team&rsquo;s work to get a demo going</em></p>
+<p>I tracked down the problem to the inverse kinematics algorithm that was being used. It was a real-time implementation apart of Kinova&rsquo;s built in cpp API. Kinova&rsquo;s built in IK solver has been known to give jerky outputs because its not desiged to be a high-performance, numerically optimal IK controller. It uses the robot&rsquo;s built in CPU for its computes and is good for fast, approximate IK lookups &ndash; but when used for realtime trajectory processing it creates discontinuities/noise.</p>
+<p><img src="photos/Noise.png" alt="Noise">
+<em>When we tracked the robot&rsquo;s trajectory using its encoders, we saw well out-of-bound and noisy kinematic profiles</em></p>
+<p>The challenge then became writing a continuous inverse-kinematic algorithm that could be used for trajectory generation when given cartesian coordinates.</p>
+<p>I had a kinematics library available to me from my prof Matt Pan&rsquo;s time at Disney Research, so I had some options at my disposal. I used the pseudo-inverse Jacobian method to generate smooth trajectories before runtime. The way it works is basically by taking current joint angles, performing forward kinematics to get current position, calculating the difference between the current position and the target position, and using the Jacobian to convert the cartesian difference into joint space difference and applying that joint space difference to the robot&rsquo;s current joints. This procedure is repeated three to four times until the euclidian error between the algorithm&rsquo;s solved position and target position is small.</p>
+<p>In simple terms, this algorithm keeps taking educated guesses as to where it should move, mathematically moves there, until it evetually ends up in the right spot.</p>
+<p><img src="photos/BD.png" alt="BlockDiagram">
+<em>X is subtracted from Xd until e is neglibile, then we know q has converged!</em></p>
+<p>I implemented this method over my holiday break and so I couldn&rsquo;t physically verify my code. Thank god for simulation, though. My strategy was to compare the inverse kinematic results from MATLAB Simulink&rsquo;s built-in-tool to my C++ based implementation. If, for the same joint inputs I was getting the same cartesian outputs, it means that my IK was working!</p>
+<p>I was able to get a CAD model of the Kinova arm I was using. I found a tutorial for how to export the model from Solidworks into MATLAB Simulink <a href="https://www.youtube.com/watch?v=xpA8TKEMpMk">here</a>.</p>
+<p>MATLAB takes your physical CAD model and converts it into a use-able simulator. It generates the transforms between linkages automatically using your Solidworks mates and allows you to input joint angles and output cartesian coordinates.</p>
+<p><img src="photos/mode.png" alt="KinematicModel">
+<em>Kinematic Model that MATLAB automatically makes using Solidworks mates</em></p>
+<p><img src="photos/IO.png" alt="IO">
+<em>In red on the left I input joint positions (degrees) to the kinematic model (blue) and I get cartesian coordinates (green) on the right</em></p>
+<p><img src="photos/simulinkview.png" alt="SimulinkView">
+<em>Aside from doing the inverse kinematics for you, Simulink also gives you a 3D representation of the manipulator pose. It was really cool to see the model moving around for different joint inputs.</em></p>
+<h3 id="2-end-effector">2. End Effector</h3>
+<h3 id="learnings--takeaways">Learnings &amp; Takeaways</h3>
 
     </section>
   
   <section class="gallery">
   <div id="gallery" style="visibility: hidden; height: 1px; overflow: hidden">
     
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
     
       
       
@@ -117,6 +213,86 @@
           <img class="lazyload" width="600" height="356" data-src="/senmolab/featured_hu_43ca2221f196db2d.png" alt="" />
         </figure>
         <meta itemprop="contentUrl" content="/senmolab/featured.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/senmolab/photos/BD.png" data-pswp-src="/senmolab/photos/BD_hu_a31ddbe928274109.png" data-pswp-width="693" data-pswp-height="262" data-pswp-target="photos/bd.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 227">
+        <figure style="background-color: #fdfdfd; aspect-ratio: 600 / 227">
+          <img class="lazyload" width="600" height="227" data-src="/senmolab/photos/BD_hu_c60aac759af181d7.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/senmolab/photos/BD.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/senmolab/photos/IO.png" data-pswp-src="/senmolab/photos/IO_hu_89e117ff0af6f1e5.png" data-pswp-width="1416" data-pswp-height="585" data-pswp-target="photos/io.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 248">
+        <figure style="background-color: #f2f2f2; aspect-ratio: 600 / 248">
+          <img class="lazyload" width="600" height="248" data-src="/senmolab/photos/IO_hu_f9932204eea0bb1d.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/senmolab/photos/IO.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/senmolab/photos/mode.png" data-pswp-src="/senmolab/photos/mode_hu_dcc7a58523058c40.png" data-pswp-width="1600" data-pswp-height="676" data-pswp-target="photos/mode.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 254">
+        <figure style="background-color: #fcfcfc; aspect-ratio: 600 / 254">
+          <img class="lazyload" width="600" height="254" data-src="/senmolab/photos/mode_hu_e90081b79709cc24.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/senmolab/photos/mode.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/senmolab/photos/Noise.png" data-pswp-src="/senmolab/photos/Noise_hu_598ac01436edf395.png" data-pswp-width="969" data-pswp-height="633" data-pswp-target="photos/noise.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 392">
+        <figure style="background-color: #fcfcfb; aspect-ratio: 600 / 392">
+          <img class="lazyload" width="600" height="392" data-src="/senmolab/photos/Noise_hu_6f11f494fffc064b.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/senmolab/photos/Noise.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/senmolab/photos/simulinkview.png" data-pswp-src="/senmolab/photos/simulinkview_hu_9e9d3265a4a7733c.png" data-pswp-width="1600" data-pswp-height="523" data-pswp-target="photos/simulinkview.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 196">
+        <figure style="background-color: #d2d2d2; aspect-ratio: 600 / 196">
+          <img class="lazyload" width="600" height="196" data-src="/senmolab/photos/simulinkview_hu_c470efb81a9917cc.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/senmolab/photos/simulinkview.png" />
         
           <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
             <meta itemprop="name" content="Will Steedman" />
