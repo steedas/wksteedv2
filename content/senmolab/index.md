@@ -50,11 +50,33 @@ MATLAB takes your physical CAD model and converts it into a use-able simulator. 
 ![SimulinkView](photos/simulinkview.png)
 *Aside from doing the inverse kinematics for you, Simulink also gives you a 3D representation of the manipulator pose. It was really cool to see the model moving around for different joint inputs.*
 
+After a bit of messing around with home positions of joint angles in simulation, I was able to feed poses into my inverse kinematics algorithm, get joint angles back, and feed those joint angles into MATLAB Simulink, and get the original pose that I fed in back. This meant that my inverse kinematics was working!
+
+I then began working on a fully fledged trajectory generator given an array of cartesian positions. The trajectories I got were from a CODAMotion camera sensor, which provide 400Hz timestamped cartesian positions of a camera-tracked object. The function starts by taking in a csv of the trajectory points, transforming them so they start in the same spot, adding elevation changes so the manipulator moves down/up until it touches/leaves the surface, performing IK (this algo also accounts for singularities and discontinuities due to non-invertible Jacobians or position error non-convergence in finite number of iterations), adding a speed factor (linear interpolation) to slow down the trajectory (since Coda goes at 400Hz but Kinova runs at 1kHz so Kinova would try and run through points 2.5x faster), ensuring joint are within accel. and velocity limits using differentiation and adjusting the syntax to command joints to Kinova.
+
+![FI](photos/FI.png)
+
+Since I added velocity and acceleration limiting I was confident that I could asynchronously command the positions at each new timestep (1ms) to the robot and not have it lag behind. I basically had to trust Kinova's onboard controller to go to the position I commanded it to and allow for its internal actuator controls to get it there in 1ms. Even it it lagged behind it wasn't by much and we got good results.
+
+{{<youtube i1HVQ1QI8N4>}}
+
+The last piece of the puzzle was making the code accessible to people who don't have a coding background. I use made a lot of parameters accessible from a json file that allow the user to choose what trajectories they want to run, at what speed, etc...
 
 
 ### 2. End Effector
 
+I wanted to improve the end effector to be more ergnonomic and maintain proper contact with the whiteboard/table. To do this I designed an end effector in Solidworks. The pen can move along its axis and is spring loaded. This way, the robot can be controlled to press into the table and consistently press out ink.
+
+![EE](photos/EERender.JPG)
+
+
 ### Learnings & Takeaways
+
+I learned a lot about cobots, trajectory control and working in academia during my time at the Sensorimotor Exploration Lab. I owe many thanks to Dr. Manson and Dr. Pan for the opportunity and to Obi for being easy to work with. Looking forward to the future!!
+
+![MainDrag](photos/IMG_2814.jpg)
+*Union and University and the Kin building where I worked (right)*
+
 
 
 

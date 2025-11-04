@@ -34,6 +34,12 @@
 
   
 
+  
+
+  
+
+  
+
 
   <meta property="og:image" content="http://localhost:1313/senmolab/featured_hu_940872abcce23e3.png" />
   
@@ -133,14 +139,58 @@
 <em>In red on the left I input joint positions (degrees) to the kinematic model (blue) and I get cartesian coordinates (green) on the right</em></p>
 <p><img src="photos/simulinkview.png" alt="SimulinkView">
 <em>Aside from doing the inverse kinematics for you, Simulink also gives you a 3D representation of the manipulator pose. It was really cool to see the model moving around for different joint inputs.</em></p>
+<p>After a bit of messing around with home positions of joint angles in simulation, I was able to feed poses into my inverse kinematics algorithm, get joint angles back, and feed those joint angles into MATLAB Simulink, and get the original pose that I fed in back. This meant that my inverse kinematics was working!</p>
+<p>I then began working on a fully fledged trajectory generator given an array of cartesian positions. The trajectories I got were from a CODAMotion camera sensor, which provide 400Hz timestamped cartesian positions of a camera-tracked object. The function starts by taking in a csv of the trajectory points, transforming them so they start in the same spot, adding elevation changes so the manipulator moves down/up until it touches/leaves the surface, performing IK (this algo also accounts for singularities and discontinuities due to non-invertible Jacobians or position error non-convergence in finite number of iterations), adding a speed factor (linear interpolation) to slow down the trajectory (since Coda goes at 400Hz but Kinova runs at 1kHz so Kinova would try and run through points 2.5x faster), ensuring joint are within accel. and velocity limits using differentiation and adjusting the syntax to command joints to Kinova.</p>
+<p><img src="photos/FI.png" alt="FI"></p>
+<p>Since I added velocity and acceleration limiting I was confident that I could asynchronously command the positions at each new timestep (1ms) to the robot and not have it lag behind. I basically had to trust Kinova&rsquo;s onboard controller to go to the position I commanded it to and allow for its internal actuator controls to get it there in 1ms. Even it it lagged behind it wasn&rsquo;t by much and we got good results.</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/i1HVQ1QI8N4?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<p>The last piece of the puzzle was making the code accessible to people who don&rsquo;t have a coding background. I use made a lot of parameters accessible from a json file that allow the user to choose what trajectories they want to run, at what speed, etc&hellip;</p>
 <h3 id="2-end-effector">2. End Effector</h3>
+<p>I wanted to improve the end effector to be more ergnonomic and maintain proper contact with the whiteboard/table. To do this I designed an end effector in Solidworks. The pen can move along its axis and is spring loaded. This way, the robot can be controlled to press into the table and consistently press out ink.</p>
+<p><img src="photos/EERender.JPG" alt="EE"></p>
 <h3 id="learnings--takeaways">Learnings &amp; Takeaways</h3>
+<p>I learned a lot about cobots, trajectory control and working in academia during my time at the Sensorimotor Exploration Lab. I owe many thanks to Dr. Manson and Dr. Pan for the opportunity and to Obi for being easy to work with. Looking forward to the future!!</p>
+<p><img src="photos/IMG_2814.jpg" alt="MainDrag">
+<em>Union and University and the Kin building where I worked (right)</em></p>
 
     </section>
   
   <section class="gallery">
   <div id="gallery" style="visibility: hidden; height: 1px; overflow: hidden">
     
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
     
       
       
@@ -229,6 +279,54 @@
           <img class="lazyload" width="600" height="227" data-src="/senmolab/photos/BD_hu_c60aac759af181d7.png" alt="" />
         </figure>
         <meta itemprop="contentUrl" content="/senmolab/photos/BD.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/senmolab/photos/EERender.JPG" data-pswp-src="/senmolab/photos/EERender_hu_967ac37e1f99659.JPG" data-pswp-width="842" data-pswp-height="474" data-pswp-target="photos/eerender.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 338">
+        <figure style="background-color: #d6d2c7; aspect-ratio: 600 / 338">
+          <img class="lazyload" width="600" height="338" data-src="/senmolab/photos/EERender_hu_d2776aa9f1c58904.JPG" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/senmolab/photos/EERender.JPG" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/senmolab/photos/FI.png" data-pswp-src="/senmolab/photos/FI_hu_7cad02a172d3f7ee.png" data-pswp-width="1301" data-pswp-height="524" data-pswp-target="photos/fi.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 242">
+        <figure style="background-color: #222323; aspect-ratio: 600 / 242">
+          <img class="lazyload" width="600" height="242" data-src="/senmolab/photos/FI_hu_921012510646b7b5.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/senmolab/photos/FI.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/senmolab/photos/IMG_2814.jpg" data-pswp-src="/senmolab/photos/IMG_2814_hu_4657373e9e0d95ec.jpg" data-pswp-width="1600" data-pswp-height="1200" data-pswp-target="photos/img_2814.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 450">
+        <figure style="background-color: #abc1d8; aspect-ratio: 600 / 450">
+          <img class="lazyload" width="600" height="450" data-src="/senmolab/photos/IMG_2814_hu_3e03ef2b9ed91d40.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/senmolab/photos/IMG_2814.jpg" />
         
           <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
             <meta itemprop="name" content="Will Steedman" />
