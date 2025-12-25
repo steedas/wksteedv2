@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
   <link rel="icon" type="image/png" href="/images/favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
-  <meta name="description" content="Work in progress" />
+  <meta name="description" content="Making my dog less fat" />
   
   
     <meta name="robots" content="index, follow" />
@@ -16,11 +16,51 @@
   <meta property="og:url" content="http://localhost:1313/greenielauncher/" />
   <meta property="og:site_name" content="Will Steedman">
   <meta property="og:title" content="Turreting Treat-Launching Catapult for my Dog">
-  <meta property="og:description" content="Work in progress">
+  <meta property="og:description" content="Making my dog less fat">
   <meta property="og:locale" content="en_us">
   <meta property="og:type" content="article">
     <meta property="article:published_time" content="2025-09-23T00:00:00+00:00" />
     <meta property="article:modified_time" content="2025-09-23T00:00:00+00:00" />
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
 
   
 
@@ -81,24 +121,319 @@
   <hgroup>
     <h1>Turreting Treat-Launching Catapult for my Dog</h1>
     
-      <p>Work in progress</p>
+      <p>Making my dog less fat</p>
     
   </hgroup>
 
 
   
     <section class="prose">
-      <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <p>My family&rsquo;s dog Griff gets a lot of treats at home. Our rule has always been one treat per day, but a lot of the time we mis-communicate who feeds him and he ends up getting multiple treats per day. Now he is getting fat! To solve this problem, I made an automated treat launcher with his favorite treat (Greenie) that allows him to have only one treat per day. Now, my family doesn&rsquo;t give him any treats and he can ask for a treat himself by pressing a button. Here&rsquo;s a demo:</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/CxUBoZYL9HA?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<h3 id="what-it-does">What it Does:</h3>
+<p>On startup the machine calibrates the elevator that holds all the treats by hitting a limit switch at the bottom of the elevator. Then, the encoder on the stepper motor starts tracking the position of the elevator. It moves up until a Greenie breaks a line break sensor at the top of the elevator. At that point, we know that a Greenie is in position to be dispened.</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/LTdcjn4bBwg?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<p>Once a Greenie is in position, a 24 hour timer begins and once elapsed, the launcher starts playing music to indicate it is ready to dispense. At this point, Griff usually comes along and presses the button to get his treat. When he presses, the catapult spins around to the &ldquo;collect Greenie&rdquo; position, the Greenie is pushed out by two servo arms and into the catapult, and the catapult spins back around and fires. After firing, the next Greenie moves into position, the 24 hour timer starts again and the cycle continues.</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/sPZNsEPUvTw?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<p>I also added features to improve the user experience. For example, we can detect jams and throw alarms when they happen. Here I manually force a jam by keeping the elevator lid closed.</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/2C3_tMqJAJs?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<p>We can also detect when the elevator is empty by reading from the line break sensor when the elevator is at the top of its travel. If the line isn&rsquo;t broken then there isn&rsquo;t anything in the elevator, and we can throw an alarm saying to replenish the elevator with more treats.</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/MGHQCgo8dyE?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<h3 id="mechanical-design">Mechanical Design</h3>
+<p>I did my mechanical design in Onshape. There are two main systems; the elevator and the catapulting differential turret.</p>
+<p><img src="images/isov2.png" alt="Total"></p>
+<p>The elevator system is supposed to store all of the Greenies. I can fit enough for 9 dispenses. It is a pretty simple design; a closed-loop stepper motor geared up one to three to a lead screw. On the lead screw a plaform attached to two linear guide rails moves up and down. There is a limit switch at the bottom, a line break sensor at the top, and two servos with arms on them that push the Greenies out of the elevator. Everything is enclosed and airtight to prevent the Greenies from going bad.</p>
+<p><img src="images/elevatorsys.png" alt="Elsysiso"></p>
+<p><img src="images/elevator2.png" alt="Elsys2"></p>
+<p>The turret system is a differential swerve style system. If the two input motors spin in the same direction, the entire planetary gearbox system moves. If they move in opposite directions, the coupling bevel gear moves and the catapult will change angles. The reason I used this complicated system instead of attaching an additional motor on the turret was because it was more challenging to do and seemed more fun.</p>
+<p><img src="images/turretisov2.png" alt="Turret1"></p>
+<p>The blue arrow shows the torque path when the two motors are spinning in opposite directions</p>
+<p><img src="images/turret.png" alt="Turret2"></p>
+<p>When the motors are spinning in opposite directions:</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/LhbVTZMAxRo?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<p>View of the gearbox:</p>
+<p><img src="images/turretiso2.png" alt="Turret3"></p>
+<h3 id="electrical-design">Electrical Design</h3>
+<p>I did my electrical design in KiCad and made a small board to making the power wiring slightly neater. Having this breakout board also allowed me to use surface mounted terminal blocks so I could simply screw in the wire leads. I used two A4988 drivers for the Nema 14 turret motors and a Toshiba TB67s128ftg driver for the Nema 17 elevator motor.</p>
+<p><img src="images/PCB.png" alt="PCB1"></p>
+<p>Here is the schematic. Not very organized but does the job.</p>
+<p><img src="images/Schematic.png" alt="PCB2"></p>
+<p>Here is a first test I did:</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/5mwuqQCdTC8?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<h3 id="process-and-problems">Process and Problems</h3>
+<p>I started with some early prototypes of the harder mechanism; the differential turreting catapult. I got the turret to work first:</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/6dX1f42RNsM?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<p>Then I worked on integrating the catapult.</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/NWTeunsZUlI?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<p>Afterwards, I started designing the elevator around the catapult. This way, I already knew the dimensions of the catapult exactly and could be pretty confident that there wasn&rsquo;t going to be any unexpected interferences later.</p>
+<p>Once the elevator was designed, I started building the whole thing, starting with the elevator and then working my way back to the turret.</p>
+<p><img src="images/IMG_3319.jpg" alt="Start"></p>
+<p>Elevator built and PCB mounted:</p>
+<p><img src="images/IMG_3327.jpg" alt="ElevPCB"></p>
+<p>Front polycarbonate installed:</p>
+<p><img src="images/IMG_3330.jpg" alt="ElevPoly"></p>
+<p>Turret frame started:</p>
+<p><img src="images/IMG_3334.jpg" alt="TurretFrame"></p>
+<p>Bearings for Turret and Belts Installed:</p>
+<p><img src="images/IMG_3339.jpg" alt="Bearings"></p>
+<p>Test fit for catapult:</p>
+<p><img src="images/IMG_3365.jpg" alt="Catapult Test Fit"></p>
+<p>Once everything was together, I had to test it with my biggest torsional springs. I was able to get about 20ft of airtime with a  Greenie:</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
       <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/l9aKkRV8KyM?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
     </div>
 
-<p>Come back soon.</p>
+<p>Some problems I encountered that I thought were kind of interesting:</p>
+<h3 id="problem-1-boolean-logic-precedence-in-arduino">Problem 1: Boolean logic precedence in Arduino</h3>
+<p>I fell victim to a classic boolean logic mistake that prevented a &ldquo;block greenie&rdquo; button that was supposed to stop greenies from being dispensed from working.</p>
+<p>When polling for a button press (in the idle state), the program checks to see if it should allow a dispense using this line:</p>
+<p>if(treatTimeIsUp()||firstCycleBypass||oneCycleBypass&amp;&amp;!blockFeed){
+dispense = true;
+break;
+}</p>
+<p>The problem with this, according to Chat, is that ! and &amp;&amp; are higher on the precedence scale than ||. I thought this was pretty unusual because &amp;&amp; and || are the two foundational operators of boolean logic and should <em>intuitively</em> be treated equivalently. I guess not, though, according to C++.</p>
+<p><img src="images/blockfeedbug.png" alt="Blockfeed"></p>
+<h3 id="problem-2-how-do-you-deal-with-bent-greenies">Problem 2: How do you deal with bent Greenies?</h3>
+<p>I had a lot of trouble with jams at the beginning. A lot of the Greenies I got came really bent. Since they were bent, their effective height was much larger than what the elevator would expect them to be and the would get caught on this lip. I have prevented a good amount of the jams by chamfering this ledge, but I also enforced a sizing policy that only Greenies that fit within this template size that I made should be loaded.</p>
+<p>Greenies would get stuck on the lip in the green box:</p>
+<p><img src="images/stuck.png" alt="stuck"></p>
+<p><img src="images/bent.png" alt="bent"></p>
+<h3 id="conclusion">Conclusion</h3>
+<p>I wasn&rsquo;t able to detail all of the challenges that I had with the project here, but I was fortunate to have enough time to solve all of the biggest ones. I spent so much time on it that my year-end summary with ChatGPT was literally just this project. This was a fun learning experience and I&rsquo;m looking forward to the next one!</p>
+<p><img src="images/GLGPT.png" alt="Catapult Test Fit"></p>
 
     </section>
   
   <section class="gallery">
   <div id="gallery" style="visibility: hidden; height: 1px; overflow: hidden">
     
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
     
       
       
@@ -121,6 +456,326 @@
           <img class="lazyload" width="600" height="452" data-src="/greenielauncher/featured_hu_ec96fb7d1bff608d.jpg" alt="" />
         </figure>
         <meta itemprop="contentUrl" content="/greenielauncher/featured.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/greenielauncher/images/bent.png" data-pswp-src="/greenielauncher/images/bent_hu_7176a35e6715c640.png" data-pswp-width="676" data-pswp-height="310" data-pswp-target="images/bent.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 275">
+        <figure style="background-color: #dbccbf; aspect-ratio: 600 / 275">
+          <img class="lazyload" width="600" height="275" data-src="/greenielauncher/images/bent_hu_a75a2e289c1d41d5.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/greenielauncher/images/bent.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/greenielauncher/images/blockfeedbug.png" data-pswp-src="/greenielauncher/images/blockfeedbug_hu_e2c05be13709ad75.png" data-pswp-width="631" data-pswp-height="716" data-pswp-target="images/blockfeedbug.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 529 / 600">
+        <figure style="background-color: #fbfbfb; aspect-ratio: 529 / 600">
+          <img class="lazyload" width="529" height="600" data-src="/greenielauncher/images/blockfeedbug_hu_4a5b0bee1bbc083.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/greenielauncher/images/blockfeedbug.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/greenielauncher/images/elevator2.png" data-pswp-src="/greenielauncher/images/elevator2_hu_d467ccf9f04376f2.png" data-pswp-width="1261" data-pswp-height="720" data-pswp-target="images/elevator2.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 343">
+        <figure style="background-color: #f5f6f8; aspect-ratio: 600 / 343">
+          <img class="lazyload" width="600" height="343" data-src="/greenielauncher/images/elevator2_hu_36a0b03c4a1713d5.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/greenielauncher/images/elevator2.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/greenielauncher/images/elevatorsys.png" data-pswp-src="/greenielauncher/images/elevatorsys_hu_297e914a9cf8fb41.png" data-pswp-width="1072" data-pswp-height="734" data-pswp-target="images/elevatorsys.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 411">
+        <figure style="background-color: #fcfcfc; aspect-ratio: 600 / 411">
+          <img class="lazyload" width="600" height="411" data-src="/greenielauncher/images/elevatorsys_hu_dabac9931611e0c8.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/greenielauncher/images/elevatorsys.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/greenielauncher/images/GLGPT.png" data-pswp-src="/greenielauncher/images/GLGPT_hu_c1b8e7e8bb28a3b6.png" data-pswp-width="645" data-pswp-height="795" data-pswp-target="images/glgpt.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 487 / 600">
+        <figure style="background-color: #43261b; aspect-ratio: 487 / 600">
+          <img class="lazyload" width="487" height="600" data-src="/greenielauncher/images/GLGPT_hu_c5fc9bfed6ad53fb.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/greenielauncher/images/GLGPT.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/greenielauncher/images/IMG_3319.jpg" data-pswp-src="/greenielauncher/images/IMG_3319_hu_28fc5d1bf96f4ef2.jpg" data-pswp-width="1600" data-pswp-height="1200" data-pswp-target="images/img_3319.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 450">
+        <figure style="background-color: #4d3e2f; aspect-ratio: 600 / 450">
+          <img class="lazyload" width="600" height="450" data-src="/greenielauncher/images/IMG_3319_hu_cd8aad877893169a.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/greenielauncher/images/IMG_3319.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/greenielauncher/images/IMG_3327.jpg" data-pswp-src="/greenielauncher/images/IMG_3327_hu_e95f2e60139474df.jpg" data-pswp-width="1600" data-pswp-height="1200" data-pswp-target="images/img_3327.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 450">
+        <figure style="background-color: #52483b; aspect-ratio: 600 / 450">
+          <img class="lazyload" width="600" height="450" data-src="/greenielauncher/images/IMG_3327_hu_4243d4e82b9666.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/greenielauncher/images/IMG_3327.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/greenielauncher/images/IMG_3330.jpg" data-pswp-src="/greenielauncher/images/IMG_3330_hu_c6ac78aacb195d58.jpg" data-pswp-width="1600" data-pswp-height="1200" data-pswp-target="images/img_3330.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 450">
+        <figure style="background-color: #534e46; aspect-ratio: 600 / 450">
+          <img class="lazyload" width="600" height="450" data-src="/greenielauncher/images/IMG_3330_hu_dc9d9723da6d9cd1.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/greenielauncher/images/IMG_3330.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/greenielauncher/images/IMG_3334.jpg" data-pswp-src="/greenielauncher/images/IMG_3334_hu_443fe2ab41ddcf85.jpg" data-pswp-width="1600" data-pswp-height="1200" data-pswp-target="images/img_3334.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 450">
+        <figure style="background-color: #4d453c; aspect-ratio: 600 / 450">
+          <img class="lazyload" width="600" height="450" data-src="/greenielauncher/images/IMG_3334_hu_3eefe4b7daa5d40e.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/greenielauncher/images/IMG_3334.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/greenielauncher/images/IMG_3339.jpg" data-pswp-src="/greenielauncher/images/IMG_3339_hu_78d023eee8b28ded.jpg" data-pswp-width="1200" data-pswp-height="1600" data-pswp-target="images/img_3339.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 450 / 600">
+        <figure style="background-color: #4a4135; aspect-ratio: 450 / 600">
+          <img class="lazyload" width="450" height="600" data-src="/greenielauncher/images/IMG_3339_hu_2388dc58982a7f29.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/greenielauncher/images/IMG_3339.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/greenielauncher/images/IMG_3365.jpg" data-pswp-src="/greenielauncher/images/IMG_3365_hu_a485fc4a3c760f2d.jpg" data-pswp-width="1600" data-pswp-height="1200" data-pswp-target="images/img_3365.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 450">
+        <figure style="background-color: #4a3a2b; aspect-ratio: 600 / 450">
+          <img class="lazyload" width="600" height="450" data-src="/greenielauncher/images/IMG_3365_hu_e690c76f29894d10.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/greenielauncher/images/IMG_3365.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/greenielauncher/images/iso.png" data-pswp-src="/greenielauncher/images/iso_hu_39a97eed77f144d6.png" data-pswp-width="1067" data-pswp-height="748" data-pswp-target="images/iso.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 421">
+        <figure style="background-color: #f6f6f6; aspect-ratio: 600 / 421">
+          <img class="lazyload" width="600" height="421" data-src="/greenielauncher/images/iso_hu_ef21e58e6f42a75a.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/greenielauncher/images/iso.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/greenielauncher/images/isov2.png" data-pswp-src="/greenielauncher/images/isov2_hu_76fb89c43b65fac3.png" data-pswp-width="1025" data-pswp-height="712" data-pswp-target="images/isov2.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 417">
+        <figure style="background-color: #f6f6f6; aspect-ratio: 600 / 417">
+          <img class="lazyload" width="600" height="417" data-src="/greenielauncher/images/isov2_hu_d9e1a5dbd2591238.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/greenielauncher/images/isov2.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/greenielauncher/images/PCB.png" data-pswp-src="/greenielauncher/images/PCB_hu_210c5e9d39065e1.png" data-pswp-width="472" data-pswp-height="557" data-pswp-target="images/pcb.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 472 / 557">
+        <figure style="background-color: #021224; aspect-ratio: 472 / 557">
+          <img class="lazyload" width="472" height="557" data-src="/greenielauncher/images/PCB_hu_9b8a8da3a527874b.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/greenielauncher/images/PCB.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/greenielauncher/images/Schematic.png" data-pswp-src="/greenielauncher/images/Schematic_hu_2e3e4b2af4c4abf1.png" data-pswp-width="1041" data-pswp-height="683" data-pswp-target="images/schematic.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 394">
+        <figure style="background-color: #f5f4eb; aspect-ratio: 600 / 394">
+          <img class="lazyload" width="600" height="394" data-src="/greenielauncher/images/Schematic_hu_8721f8b8ebf1d052.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/greenielauncher/images/Schematic.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/greenielauncher/images/stuck.png" data-pswp-src="/greenielauncher/images/stuck_hu_ca1f7349ea8e6a3.png" data-pswp-width="648" data-pswp-height="496" data-pswp-target="images/stuck.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 459">
+        <figure style="background-color: #dbdcde; aspect-ratio: 600 / 459">
+          <img class="lazyload" width="600" height="459" data-src="/greenielauncher/images/stuck_hu_93ac3b704aae8453.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/greenielauncher/images/stuck.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/greenielauncher/images/turret.png" data-pswp-src="/greenielauncher/images/turret_hu_d58da6b17b5289eb.png" data-pswp-width="832" data-pswp-height="533" data-pswp-target="images/turret.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 384">
+        <figure style="background-color: #f1f1f0; aspect-ratio: 600 / 384">
+          <img class="lazyload" width="600" height="384" data-src="/greenielauncher/images/turret_hu_747d5119efa61caf.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/greenielauncher/images/turret.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/greenielauncher/images/turretiso.png" data-pswp-src="/greenielauncher/images/turretiso_hu_4a2293ffb1ec498f.png" data-pswp-width="654" data-pswp-height="515" data-pswp-target="images/turretiso.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 472">
+        <figure style="background-color: #fbfbfb; aspect-ratio: 600 / 472">
+          <img class="lazyload" width="600" height="472" data-src="/greenielauncher/images/turretiso_hu_fcd0e154660e0d86.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/greenielauncher/images/turretiso.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/greenielauncher/images/turretiso2.png" data-pswp-src="/greenielauncher/images/turretiso2_hu_646cd31beec4c575.png" data-pswp-width="707" data-pswp-height="482" data-pswp-target="images/turretiso2.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 409">
+        <figure style="background-color: #f0f2f2; aspect-ratio: 600 / 409">
+          <img class="lazyload" width="600" height="409" data-src="/greenielauncher/images/turretiso2_hu_30e5f7af06d03918.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/greenielauncher/images/turretiso2.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/greenielauncher/images/turretisov2.png" data-pswp-src="/greenielauncher/images/turretisov2_hu_7c5a54e50d4fa568.png" data-pswp-width="860" data-pswp-height="710" data-pswp-target="images/turretisov2.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 495">
+        <figure style="background-color: #fbfbfb; aspect-ratio: 600 / 495">
+          <img class="lazyload" width="600" height="495" data-src="/greenielauncher/images/turretisov2_hu_71ac350cd02d5411.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/greenielauncher/images/turretisov2.png" />
         
           <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
             <meta itemprop="name" content="Will Steedman" />
