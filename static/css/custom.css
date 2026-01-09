@@ -1,0 +1,79 @@
+/* ===== Gallery Toggle Buttons ===== */
+.gallery-toggle {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.gallery-toggle button {
+  padding: 0.5rem 1.25rem;
+  border: none;
+  cursor: pointer;
+  background: #eee;
+}
+
+.gallery-toggle button.active {
+  background: #000;
+  color: #fff;
+}
+
+/* ===== Gallery Wrapper ===== */
+.gallery-wrapper {
+  display: flex;
+  justify-content: center; /* centers the container horizontally */
+  width: 100%;
+}
+
+.gallery-container {
+  max-width: 1200px; /* match your theme’s content width */
+  width: 100%;
+  position: relative;
+}
+
+/* ===== Galleries ===== */
+section.galleries {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+
+  /* Animate fade + slide */
+  transition: opacity 250ms ease, transform 250ms ease, max-height 250ms ease;
+  will-change: opacity, transform, max-height;
+
+  /* Keep section in flow */
+  opacity: 1;
+  transform: translateY(0);
+  max-height: 2000px; /* large enough for tallest gallery */
+  overflow: hidden;
+}
+
+/* Responsive columns */
+@media screen and (max-width: 1024px) {
+  section.galleries {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  section.galleries {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Hidden state (collapses height, animatable) */
+section.galleries.hidden {
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  max-height: 0;
+}
+
+/* Visible state */
+section.galleries:not(.hidden) {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  max-height: 2000px; /* match the original for smooth transition */
+}
+

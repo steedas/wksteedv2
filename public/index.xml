@@ -11,127 +11,102 @@
     <lastBuildDate>Tue, 23 Sep 2025 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Turreting Treat-Launching Catapult for my Dog</title>
-      <link>http://localhost:1313/greenielauncher/</link>
+      <link>http://localhost:1313/big/greenielauncher/</link>
       <pubDate>Tue, 23 Sep 2025 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
-      <guid>http://localhost:1313/greenielauncher/</guid>
-        <media:content url="http://localhost:1313/greenielauncher/featured_hu_aade58c0462f84c2.jpg" type="image/jpeg"/>
+      <guid>http://localhost:1313/big/greenielauncher/</guid>
+        <media:content url="http://localhost:1313/big/greenielauncher/featured_hu_aade58c0462f84c2.jpg" type="image/jpeg"/>
         <description>
-          &lt;img src=&quot;http://localhost:1313/greenielauncher/featured_hu_aade58c0462f84c2.jpg&quot; /&gt;
+          &lt;img src=&quot;http://localhost:1313/big/greenielauncher/featured_hu_aade58c0462f84c2.jpg&quot; /&gt;
           &lt;p&gt;Making my dog less fat&lt;/p&gt;
         </description></item>
     <item>
       <title>Sensorimotor Exploration Lab: Hand Writing Robot for Experimentation and Physical Rehab</title>
-      <link>http://localhost:1313/senmolab/</link>
+      <link>http://localhost:1313/big/senmolab/</link>
       <pubDate>Mon, 23 Jun 2025 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
-      <guid>http://localhost:1313/senmolab/</guid>
-        <media:content url="http://localhost:1313/senmolab/featured_hu_bd57dfdfa2e280e4.png" type="image/jpeg"/>
+      <guid>http://localhost:1313/big/senmolab/</guid>
+        <media:content url="http://localhost:1313/big/senmolab/featured_hu_bd57dfdfa2e280e4.png" type="image/jpeg"/>
         <description>
-          &lt;img src=&quot;http://localhost:1313/senmolab/featured_hu_bd57dfdfa2e280e4.png&quot; /&gt;
+          &lt;img src=&quot;http://localhost:1313/big/senmolab/featured_hu_bd57dfdfa2e280e4.png&quot; /&gt;
           &lt;p&gt;Overcoming challenges to make a robotic scribe&lt;/p&gt;
         </description></item>
     <item>
       <title>VEX Robotics Worlds 2025: Managing Complexity in Mechanical Design</title>
-      <link>http://localhost:1313/vexworlds2025/</link>
+      <link>http://localhost:1313/big/vexworlds2025/</link>
       <pubDate>Fri, 23 May 2025 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
-      <guid>http://localhost:1313/vexworlds2025/</guid>
-        <media:content url="http://localhost:1313/vexworlds2025/featured_hu_1954b99414d38507.JPG" type="image/jpeg"/>
+      <guid>http://localhost:1313/big/vexworlds2025/</guid>
+        <media:content url="http://localhost:1313/big/vexworlds2025/featured_hu_1954b99414d38507.JPG" type="image/jpeg"/>
         <description>
-          &lt;img src=&quot;http://localhost:1313/vexworlds2025/featured_hu_1954b99414d38507.JPG&quot; /&gt;
+          &lt;img src=&quot;http://localhost:1313/big/vexworlds2025/featured_hu_1954b99414d38507.JPG&quot; /&gt;
           &lt;p&gt;Building complicated robots fast&lt;/p&gt;
         </description></item>
     <item>
       <title>VEX Robotics Qualification 2025: Striving for Consistency</title>
-      <link>http://localhost:1313/vexhsqual/</link>
+      <link>http://localhost:1313/small/vexhsqual/</link>
       <pubDate>Sun, 23 Mar 2025 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
-      <guid>http://localhost:1313/vexhsqual/</guid>
-        <media:content url="http://localhost:1313/vexhsqual/featured_hu_cb216981edf7a750.jpg" type="image/jpeg"/>
+      <guid>http://localhost:1313/small/vexhsqual/</guid>
+        <media:content url="http://localhost:1313/small/vexhsqual/featured_hu_cb216981edf7a750.jpg" type="image/jpeg"/>
         <description>
-          &lt;img src=&quot;http://localhost:1313/vexhsqual/featured_hu_cb216981edf7a750.jpg&quot; /&gt;
+          &lt;img src=&quot;http://localhost:1313/small/vexhsqual/featured_hu_cb216981edf7a750.jpg&quot; /&gt;
           &lt;p&gt;Striving for consistency with robot mechanical design&lt;/p&gt;
         </description></item>
     <item>
       <title>Ingenuity Labs: Characterizing VR Headset Performance with Cobots</title>
-      <link>http://localhost:1313/vrhandtracking/</link>
+      <link>http://localhost:1313/big/vrhandtracking/</link>
       <pubDate>Fri, 23 Aug 2024 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
-      <guid>http://localhost:1313/vrhandtracking/</guid>
-        <media:content url="http://localhost:1313/vrhandtracking/featured_hu_d04ace63201ebcb7.png" type="image/jpeg"/>
+      <guid>http://localhost:1313/big/vrhandtracking/</guid>
+        <media:content url="http://localhost:1313/big/vrhandtracking/featured_hu_d04ace63201ebcb7.png" type="image/jpeg"/>
         <description>
-          &lt;img src=&quot;http://localhost:1313/vrhandtracking/featured_hu_d04ace63201ebcb7.png&quot; /&gt;
+          &lt;img src=&quot;http://localhost:1313/big/vrhandtracking/featured_hu_d04ace63201ebcb7.png&quot; /&gt;
           &lt;p&gt;Using a KUKA cobot as a tool for designing repeatable hand-tracking experiments&lt;/p&gt;
         </description></item>
     <item>
       <title>Preparing Snow Cones Using a Robot Arm</title>
-      <link>http://localhost:1313/snowcone/</link>
+      <link>http://localhost:1313/small/snowcone/</link>
       <pubDate>Wed, 07 Aug 2024 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
-      <guid>http://localhost:1313/snowcone/</guid>
-        <media:content url="http://localhost:1313/snowcone/featured_hu_5f528c748a3daacf.png" type="image/jpeg"/>
+      <guid>http://localhost:1313/small/snowcone/</guid>
+        <media:content url="http://localhost:1313/small/snowcone/featured_hu_5f528c748a3daacf.png" type="image/jpeg"/>
         <description>
-          &lt;img src=&quot;http://localhost:1313/snowcone/featured_hu_5f528c748a3daacf.png&quot; /&gt;
+          &lt;img src=&quot;http://localhost:1313/small/snowcone/featured_hu_5f528c748a3daacf.png&quot; /&gt;
           &lt;p&gt;During my time at Ingenuity Labs, I helped create a cell capable of making a snow cone for guests at the RAIS 2024 conference&lt;/p&gt;
         </description></item>
     <item>
       <title>Fail-Proofing Mechanisms for Wheeled Robots</title>
-      <link>http://localhost:1313/vexoverunder/</link>
+      <link>http://localhost:1313/small/vexoverunder/</link>
       <pubDate>Sat, 11 May 2024 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
-      <guid>http://localhost:1313/vexoverunder/</guid>
-        <media:content url="http://localhost:1313/vexoverunder/featured3_hu_bfd33888bcdd5889.jpg" type="image/jpeg"/>
+      <guid>http://localhost:1313/small/vexoverunder/</guid>
+        <media:content url="http://localhost:1313/small/vexoverunder/featured3_hu_bfd33888bcdd5889.jpg" type="image/jpeg"/>
         <description>
-          &lt;img src=&quot;http://localhost:1313/vexoverunder/featured3_hu_bfd33888bcdd5889.jpg&quot; /&gt;
-          &lt;p&gt;Welcome to my blog!&lt;/p&gt;
+          &lt;img src=&quot;http://localhost:1313/small/vexoverunder/featured3_hu_bfd33888bcdd5889.jpg&quot; /&gt;
+          &lt;p&gt;Year 1 of VEX Robotics&lt;/p&gt;
         </description></item>
     <item>
       <title>Designing a 3D Printed Robot Arm to Clean My Room</title>
-      <link>http://localhost:1313/goosev1/</link>
+      <link>http://localhost:1313/big/goosev1/</link>
       <pubDate>Fri, 29 Dec 2023 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
-      <guid>http://localhost:1313/goosev1/</guid>
-        <media:content url="http://localhost:1313/goosev1/featured_hu_cd877089fd7735dd.JPG" type="image/jpeg"/>
+      <guid>http://localhost:1313/big/goosev1/</guid>
+        <media:content url="http://localhost:1313/big/goosev1/featured_hu_cd877089fd7735dd.JPG" type="image/jpeg"/>
         <description>
-          &lt;img src=&quot;http://localhost:1313/goosev1/featured_hu_cd877089fd7735dd.JPG&quot; /&gt;
+          &lt;img src=&quot;http://localhost:1313/big/goosev1/featured_hu_cd877089fd7735dd.JPG&quot; /&gt;
           &lt;p&gt;&lt;no value&gt;&lt;/p&gt;
         </description></item>
     <item>
       <title>Queen&#39;s Baja: Making Race Car Parts Strong Using Simulation</title>
-      <link>http://localhost:1313/bajahubs/</link>
+      <link>http://localhost:1313/big/bajahubs/</link>
       <pubDate>Mon, 22 May 2023 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
-      <guid>http://localhost:1313/bajahubs/</guid>
-        <media:content url="http://localhost:1313/bajahubs/featured_hu_d251a5447cb1a129.png" type="image/jpeg"/>
+      <guid>http://localhost:1313/big/bajahubs/</guid>
+        <media:content url="http://localhost:1313/big/bajahubs/featured_hu_d251a5447cb1a129.png" type="image/jpeg"/>
         <description>
-          &lt;img src=&quot;http://localhost:1313/bajahubs/featured_hu_d251a5447cb1a129.png&quot; /&gt;
-          &lt;p&gt;As part of the vehicle dynamics subteam for the Queen&#39;s University BAJA SAE Team, I optimized past hub designs using finite element analysis (FEA) to reduce weight by **7%** in spite of having **material 3.75x weaker** than previous years.
-![Racecar](photos/IMG_2021.jpg) _Queen&#39;s &#39;22-&#39;23 BAJA Race Car at competition at OktoBajafest in Clarkson, NY_
-## Experience, Learning &amp; Skills
-![Part](photos/Diagram2.jpg)
-Experience:
-- I was given the opportunity to **design, simulate and manufacture** the wheel hubs for the &#39;22-&#39;23 BAJA racer. I collaborated with 10 other engineering students apart of a vehicle dynamics subteam at the Queen&#39;s University BAJA Team.
-Skills:
-- I developed skills in **Solidworks** and **SolidCAM** during the design and simulation phases of this project. Particularly, I learned how to setup/use **FEA** for design dynamics validation and ensure our parts could be manufactured using **CNC**
-Lessons:
-
-- **Manufacturing Matters!**     A dynamically and spatially feasible design doesn&#39;t equal a pragmatical design. Without considering manufacturing methods from project inception lots of time can be wasted designing un-makable parts.
-- **Learn from people.** I was fortunate to be mentored by Manny, a then third year Mech. Eng student. He taught me so much about FEA and how to optimize designs. I learned how important it is to ask questions and pay attention to experts around you.
-## Motivation
-Our team changed metal suppliers at the start of the year. This meant we didn&#39;t have access to the uber-strong Aermet Steel (1723N/mm^2) from before. We only had AISI 4130 (460N/mm^2), a much weaker steel. Race car competitions (think F1) are all about making your vehicle as manouverable, light and aerodynamic as possible. We wanted to take our old hubs (from below) and improve them to be lighter and stronger, allowing us to get faster times in competition.
-![OldHubs](photos/IMG-0190-jpg.png) _The &#39;21-&#39;22 wheel hubs, without the wheel attached_
-## Technical Details
-Since we had a CAD from last year, the logical first step was to change the material from AerMet to 4130 and run an FEA on the design to see how it performed. For our loading values we used [this](https://www.irjet.net/archives/V9/i8/IRJET-V9I8313.pdf) paper. I set up an FEA and got these results.
-![OldLoading](photos/PrevLoading.png)
-This result showed points on the hub where the material would permanently deform (yield) above an acceptable rate (Young&#39;s Modulus of AISI 4130, in this case 460 MPa). If we were to remanufacture the hubs w/ the same material we would surely break all of them.
-This meant we had to iterate! We wanted to keep the same general form (since we knew it was compatible with our current wheels and wheel package) so the iteration included modestly changing spoke geometry.
-![CAM](photos/CAM.png) I went through five iterations to reduce overall weight by 60g while keeping the hubs compatible with our wheel package. We used Solidworks CAM to make sure our hubs would be manufactureable on an outsourced 5-axis CNC mill.
-
-The final hubs looked like this. While you may not be able to even tell, the spoke shape and cutouts look different.
-![WheelHub](photos/WheelHub.png)
-Due to budget constraints we weren&#39;t able to manufacture the hubs during the &#39;22-&#39;23 season. However, during the &#39;23-&#39;24 season (barring some more optimizations that I was not apart of) my teammates were able to get these beautiful hubs made.
-![Machined](photos/HUBSMACHINED.png) &lt;/p&gt;
+          &lt;img src=&quot;http://localhost:1313/big/bajahubs/featured_hu_d251a5447cb1a129.png&quot; /&gt;
+          &lt;p&gt;&lt;no value&gt;&lt;/p&gt;
         </description></item>
     <item>
       <title>About Me</title>
-      <link>http://localhost:1313/aboutme/</link>
+      <link>http://localhost:1313/big/aboutme/</link>
       <pubDate>Tue, 08 Mar 2022 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
-      <guid>http://localhost:1313/aboutme/</guid>
-        <media:content url="http://localhost:1313/aboutme/images/dirty3_hu_e002615c78b7682a.jpg" type="image/jpeg"/>
+      <guid>http://localhost:1313/big/aboutme/</guid>
+        <media:content url="http://localhost:1313/big/aboutme/images/dirty3_hu_e002615c78b7682a.jpg" type="image/jpeg"/>
         <description>
-          &lt;img src=&quot;http://localhost:1313/aboutme/images/dirty3_hu_e002615c78b7682a.jpg&quot; /&gt;
+          &lt;img src=&quot;http://localhost:1313/big/aboutme/images/dirty3_hu_e002615c78b7682a.jpg&quot; /&gt;
           &lt;p&gt;&lt;no value&gt;&lt;/p&gt;
         </description></item>
   </channel>

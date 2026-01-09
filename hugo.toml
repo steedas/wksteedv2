@@ -2,6 +2,8 @@ baseURL = 'https://wksteed.net/'
 languageCode = 'en-us'
 title = 'Will Steedman'
 theme  = "gallery"
+ignoreLogs = ['warning-goldmark-raw-html']
+
 
 [params]
   defaultTheme = "light"
@@ -25,4 +27,4 @@ theme  = "gallery"
   [params.gallery]
     #boxSpacing = 10
     #targetRowHeight = 288
-    #targetRowHeightTolerance = 0.25
+    #targetRowHeightTolerance = 0.25'

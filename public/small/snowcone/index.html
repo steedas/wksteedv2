@@ -1,0 +1,374 @@
+<!doctype html>
+<html class="light" lang="en-us">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Preparing Snow Cones Using a Robot Arm - Will Steedman</title>
+  <link rel="canonical" href="http://localhost:1313/small/snowcone/" />
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+  <link rel="icon" type="image/png" href="/images/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
+  <meta name="description" content="During my time at Ingenuity Labs, I helped create a cell capable of making a snow cone for guests at the RAIS 2024 conference" />
+  
+  
+    <meta name="robots" content="index, follow" />
+  
+  <meta property="og:url" content="http://localhost:1313/small/snowcone/" />
+  <meta property="og:site_name" content="Will Steedman">
+  <meta property="og:title" content="Preparing Snow Cones Using a Robot Arm">
+  <meta property="og:description" content="During my time at Ingenuity Labs, I helped create a cell capable of making a snow cone for guests at the RAIS 2024 conference">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="small">
+    <meta property="article:published_time" content="2024-08-07T00:00:00+00:00" />
+    <meta property="article:modified_time" content="2024-08-07T00:00:00+00:00" />
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <meta property="og:image" content="http://localhost:1313/small/snowcone/featured_hu_d0ab392cc59d7019.png" />
+  
+  <link rel="stylesheet" href="/css/main.min.30c2fae4ee1ac1db813fdd8923c4f5dea5ecc152f99f3e823df7e84db8bd46cd.css" />
+  
+  
+  <script src="/js/main.0de0d73fb334e8aef574046cb537325b517c7abcd818150338b9a53e8d3b8dc2.js" defer></script><link rel="stylesheet" href="/css/custom.css">
+
+</head>
+
+  <body>
+    <header>
+  
+    <a class="btn btn-square" href="/small/" title="Smalls">
+      <svg width="24" height="24" data-slot="icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path clip-rule="evenodd" fill-rule="evenodd" d="M11.03 3.97a.75.75 0 0 1 0 1.06l-6.22 6.22H21a.75.75 0 0 1 0 1.5H4.81l6.22 6.22a.75.75 0 1 1-1.06 1.06l-7.5-7.5a.75.75 0 0 1 0-1.06l7.5-7.5a.75.75 0 0 1 1.06 0Z"></path>
+      </svg>
+    </a>
+  
+  
+    <ul>
+      <li>
+        <button class="btn btn-square" id="menu-toggle" aria-expanded="false" type="button" title="Menu">
+          <svg class="icon-menu" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path clip-rule="evenodd" fill-rule="evenodd" d="M3 6.75A.75.75 0 0 1 3.75 6h16.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 6.75ZM3 12a.75.75 0 0 1 .75-.75h16.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 12Zm0 5.25a.75.75 0 0 1 .75-.75h16.5a.75.75 0 0 1 0 1.5H3.75a.75.75 0 0 1-.75-.75Z"></path>
+          </svg>
+          <svg class="icon-close hidden" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path clip-rule="evenodd" fill-rule="evenodd" d="M5.47 5.47a.75.75 0 0 1 1.06 0L12 10.94l5.47-5.47a.75.75 0 1 1 1.06 1.06L13.06 12l5.47 5.47a.75.75 0 1 1-1.06 1.06L12 13.06l-5.47 5.47a.75.75 0 0 1-1.06-1.06L10.94 12 5.47 6.53a.75.75 0 0 1 0-1.06Z"></path>
+          </svg>
+        </button>
+      </li>
+    </ul>
+  
+</header>
+
+  <menu class="hidden" id="menu">
+    
+      <li itemscope itemtype="http://www.schema.org/SiteNavigationElement">
+        <a aria-current="false" href="/" itemprop="url">
+          <span itemprop="name">Home</span>
+        </a>
+      </li>
+    
+      <li itemscope itemtype="http://www.schema.org/SiteNavigationElement">
+        <a aria-current="false" href="/big/aboutme/" itemprop="url">
+          <span itemprop="name">About Me</span>
+        </a>
+      </li>
+    
+  </menu>
+
+
+
+    <main>
+      
+  
+  <hgroup>
+    <h1>Preparing Snow Cones Using a Robot Arm</h1>
+    
+      <p>During my time at Ingenuity Labs, I helped create a cell capable of making a snow cone for guests at the RAIS 2024 conference</p>
+    
+  </hgroup>
+
+
+  
+    <section class="prose">
+      <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/Rpj9glUdb-M?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<p>Using a UR5e 6DOF manipulator, we used open-loop posiition control (i.e moving the manipulator through waypoints) to make snowcones &ndash; this includes turning on the ice machine, placing the empty cup under the ice machine, waiting for the cone to be filled, then pumping w/ syrup and presenting to the customer. We made snow cones for about 50 people.</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/waMq-Tzq8Uc?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<p>Here are some photos of the cell I cadded in Solidworks for visualization/animation:</p>
+<p><img src="photos/BackIso.png" alt="BackIso">
+Back side view</p>
+<p><img src="photos/Front.png" alt="Front">
+Front side view</p>
+<p><img src="photos/Iso.png" alt="Iso">
+Isometric View</p>
+<p><img src="photos/OrderingUnit.jpeg" alt="OrderingUnit">
+Here is the ordering unit I made. You can ask for blue snow cones, red snow cones, and press &ldquo;GO&rdquo; to begin the cycle. There is a keyboard underneath, so pressing buttons on the interface corresponds to pressing keys on the keyboards. The keys pressed are read in a ROS2 script that are scanning for input. If the correct sequence is pressed (i.e &ldquo;Red&rdquo;, then &ldquo;Go&rdquo; &amp; the robot isn&rsquo;t busy preparing a snow cone), then the robot begins making a snow cone.</p>
+<p><img src="photos/PCView.png" alt="PCView">
+PC View</p>
+
+    </section>
+  
+  <section class="gallery">
+  <div id="gallery" style="visibility: hidden; height: 1px; overflow: hidden">
+    
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+    
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/small/snowcone/featured.png" data-pswp-src="/small/snowcone/featured_hu_d0ab392cc59d7019.png" data-pswp-width="1440" data-pswp-height="1321" data-pswp-target="featured.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 550">
+        <figure style="background-color: #beb8aa; aspect-ratio: 600 / 550">
+          <img class="lazyload" width="600" height="550" data-src="/small/snowcone/featured_hu_d36dcdaacb7429fe.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/small/snowcone/featured.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/small/snowcone/photos/BackIso.png" data-pswp-src="/small/snowcone/photos/BackIso_hu_340f00376d2d966a.png" data-pswp-width="1167" data-pswp-height="712" data-pswp-target="photos/backiso.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 366">
+        <figure style="background-color: #fcfbfa; aspect-ratio: 600 / 366">
+          <img class="lazyload" width="600" height="366" data-src="/small/snowcone/photos/BackIso_hu_84873a90cfb23131.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/small/snowcone/photos/BackIso.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/small/snowcone/photos/Front.png" data-pswp-src="/small/snowcone/photos/Front_hu_6b087ac861bc17cc.png" data-pswp-width="1037" data-pswp-height="646" data-pswp-target="photos/front.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 374">
+        <figure style="background-color: #fcfbf9; aspect-ratio: 600 / 374">
+          <img class="lazyload" width="600" height="374" data-src="/small/snowcone/photos/Front_hu_ee086d40fb38d1a3.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/small/snowcone/photos/Front.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/small/snowcone/photos/Iso.png" data-pswp-src="/small/snowcone/photos/Iso_hu_d4a105d88c0faed0.png" data-pswp-width="1170" data-pswp-height="733" data-pswp-target="photos/iso.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 376">
+        <figure style="background-color: #f8f7f4; aspect-ratio: 600 / 376">
+          <img class="lazyload" width="600" height="376" data-src="/small/snowcone/photos/Iso_hu_e4637ac6d9e76e64.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/small/snowcone/photos/Iso.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/small/snowcone/photos/OrderingUnit.jpeg" data-pswp-src="/small/snowcone/photos/OrderingUnit_hu_c80bbde667efef40.jpeg" data-pswp-width="800" data-pswp-height="399" data-pswp-target="photos/orderingunit.jpeg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 299">
+        <figure style="background-color: #baa791; aspect-ratio: 600 / 299">
+          <img class="lazyload" width="600" height="299" data-src="/small/snowcone/photos/OrderingUnit_hu_71d8ed5763f0a3d0.jpeg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/small/snowcone/photos/OrderingUnit.jpeg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/small/snowcone/photos/PCView.png" data-pswp-src="/small/snowcone/photos/PCView_hu_d4fbf06536a00d32.png" data-pswp-width="1178" data-pswp-height="757" data-pswp-target="photos/pcview.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 386">
+        <figure style="background-color: #f4f1e7; aspect-ratio: 600 / 386">
+          <img class="lazyload" width="600" height="386" data-src="/small/snowcone/photos/PCView_hu_c2e75bac33e2745d.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/small/snowcone/photos/PCView.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+  </div>
+</section>
+
+  
+
+  <hgroup style="margin-top: 8rem">
+    <h2>Related albums</h2>
+  </hgroup>
+  <section class="galleries">
+    
+      
+
+  <a class="card" href="http://localhost:1313/small/vexoverunder/" title="Fail-Proofing Mechanisms for Wheeled Robots">
+    <figure style="background-color: #2a2c3e">
+      <img class="lazyload"
+           width="600"
+           height="401"
+           data-src="/small/vexoverunder/featured3_hu_173c261ebdb69e9c.jpg"
+           alt="Fail-Proofing Mechanisms for Wheeled Robots" />
+    </figure>
+    <div>
+      <h2>Fail-Proofing Mechanisms for Wheeled Robots</h2>
+      <p>
+        
+          6 photos
+        
+      </p>
+    </div>
+  </a>
+
+
+
+    
+  </section>
+
+
+
+    </main>
+    <footer>
+  
+  <section class="social-icons">
+    
+    
+    
+    
+    
+    
+      <a target="_blank" rel="noopener" title="GitHub" href="https://github.com/steedas">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path>
+        </svg>
+      </a>
+    
+    
+    
+      <a target="_blank" rel="noopener" title="YouTube" href="https://www.youtube.com/@willsteedman133">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill-rule="evenodd" d="M19.812 5.418c.861.23 1.538.907 1.768 1.768C21.998 8.746 22 12 22 12s0 3.255-.418 4.814a2.504 2.504 0 0 1-1.768 1.768c-1.56.419-7.814.419-7.814.419s-6.255 0-7.814-.419a2.505 2.505 0 0 1-1.768-1.768C2 15.255 2 12 2 12s0-3.255.417-4.814a2.507 2.507 0 0 1 1.768-1.768C5.744 5 11.998 5 11.998 5s6.255 0 7.814.418ZM15.194 12 10 15V9l5.194 3Z" clip-rule="evenodd"></path>
+        </svg>
+      </a>
+    
+    
+    
+      <a title="E-Mail" href="mailto:steedmanwill@gmail.com">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M2.5 3A1.5 1.5 0 0 0 1 4.5v.793c.026.009.051.02.076.032L7.674 8.51c.206.1.446.1.652 0l6.598-3.185A.755.755 0 0 1 15 5.293V4.5A1.5 1.5 0 0 0 13.5 3h-11Z"></path>
+          <path d="M15 6.954 8.978 9.86a2.25 2.25 0 0 1-1.956 0L1 6.954V11.5A1.5 1.5 0 0 0 2.5 13h11a1.5 1.5 0 0 0 1.5-1.5V6.954Z"></path>
+        </svg>
+      </a>
+    
+    
+    
+    
+  </section>
+
+
+  <section>
+    
+    
+  </section>
+</footer>
+<script src="/js/gallery-toggle.js"></script>
+
+
+  </body>
+</html>

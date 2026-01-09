@@ -1,0 +1,35 @@
+{{ define "main" }}
+  {{ partial "title.html" . }}
+
+  <!-- Toggle Buttons -->
+  <div class="gallery-toggle">
+    <button class="active" onclick="showGallery('big')">Big</button>
+    <button onclick="showGallery('small')">Small</button>
+  </div>
+
+  {{ partial "featured.html" . }}
+
+  <!-- Gallery Wrapper -->
+  <div class="gallery-wrapper">
+    <div class="gallery-container">
+
+      <!-- Big Gallery (visible by default) -->
+      <section id="gallery-big" class="galleries">
+        {{ $big := site.GetPage "section" "Big" }}
+        {{ range where $big.Pages "Params.private" "ne" true }}
+          {{ partial "album-card.html" . }}
+        {{ end }}
+      </section>
+
+      <!-- Small Gallery (hidden by default) -->
+      <section id="gallery-small" class="galleries hidden">
+        {{ $small := site.GetPage "section" "Small" }}
+        {{ range where $small.Pages "Params.private" "ne" true }}
+          {{ partial "album-card.html" . }}
+        {{ end }}
+      </section>
+
+    </div>
+  </div>
+{{ end }}
+
