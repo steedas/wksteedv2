@@ -14,7 +14,6 @@
   border-radius: 6px;
   cursor: pointer;
   background: #eee;
-  transition: background-color 150ms ease, color 150ms ease;
 }
 
 .gallery-toggle button.active {
@@ -23,7 +22,7 @@
   border-color: #000;
 }
 
-/* ===== Gallery Wrapper ===== */
+/* ===== Gallery Layout ===== */
 .gallery-wrapper {
   width: 100%;
   display: flex;
@@ -31,9 +30,9 @@
 }
 
 .gallery-container {
-  width: 100%;
   max-width: 1200px;
-  position: relative;
+  width: 100%;
+  margin: 0 auto;
 }
 
 /* ===== Galleries ===== */
@@ -41,17 +40,9 @@ section.galleries {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
-
-  /* CRITICAL: keep galleries in normal flow */
-  position: relative;
-
-  opacity: 1;
-  transform: translateY(0);
-  transition: opacity 250ms ease, transform 250ms ease;
-  will-change: opacity, transform;
 }
 
-/* Responsive columns */
+/* Responsive layout */
 @media (max-width: 1024px) {
   section.galleries {
     grid-template-columns: repeat(2, 1fr);
@@ -64,7 +55,7 @@ section.galleries {
   }
 }
 
-/* Hidden gallery: removed from layout */
+/* Toggle visibility (SAFE, NO ANIMATION) */
 section.galleries.hidden {
   display: none;
 }
