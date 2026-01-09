@@ -4,30 +4,35 @@
   justify-content: center;
   gap: 1rem;
   margin: 2rem 0;
+  width: 100%;
 }
 
 .gallery-toggle button {
+  appearance: none;
   padding: 0.5rem 1.25rem;
-  border: none;
+  border: 1px solid #ccc;
+  border-radius: 6px;
   cursor: pointer;
   background: #eee;
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
 .gallery-toggle button.active {
   background: #000;
   color: #fff;
+  border-color: #000;
 }
 
 /* ===== Gallery Wrapper ===== */
 .gallery-wrapper {
-  display: flex;
-  justify-content: center; /* centers the container horizontally */
   width: 100%;
+  display: flex;
+  justify-content: center;
 }
 
 .gallery-container {
-  max-width: 1200px; /* match your theme’s content width */
   width: 100%;
+  max-width: 1200px;
   position: relative;
 }
 
@@ -37,43 +42,30 @@ section.galleries {
   grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
 
-  /* Animate fade + slide */
-  transition: opacity 250ms ease, transform 250ms ease, max-height 250ms ease;
-  will-change: opacity, transform, max-height;
+  /* CRITICAL: keep galleries in normal flow */
+  position: relative;
 
-  /* Keep section in flow */
   opacity: 1;
   transform: translateY(0);
-  max-height: 2000px; /* large enough for tallest gallery */
-  overflow: hidden;
+  transition: opacity 250ms ease, transform 250ms ease;
+  will-change: opacity, transform;
 }
 
 /* Responsive columns */
-@media screen and (max-width: 1024px) {
+@media (max-width: 1024px) {
   section.galleries {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media screen and (max-width: 768px) {
+@media (max-width: 768px) {
   section.galleries {
     grid-template-columns: 1fr;
   }
 }
 
-/* Hidden state (collapses height, animatable) */
+/* Hidden gallery: removed from layout */
 section.galleries.hidden {
-  opacity: 0;
-  transform: translateY(12px);
-  pointer-events: none;
-  max-height: 0;
-}
-
-/* Visible state */
-section.galleries:not(.hidden) {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-  max-height: 2000px; /* match the original for smooth transition */
+  display: none;
 }
 
