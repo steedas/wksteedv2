@@ -8,7 +8,27 @@
     <language>en-us</language>
     <managingEditor>steedmanwill@gmail.com (Will Steedman)</managingEditor>
     <webMaster>steedmanwill@gmail.com (Will Steedman)</webMaster>
-    <lastBuildDate>Sun, 23 Mar 2025 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:1313/small/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Thu, 01 Jan 2026 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:1313/small/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>10W Three Stage Buck Convertor</title>
+      <link>http://localhost:1313/small/3stagebuck/</link>
+      <pubDate>Thu, 01 Jan 2026 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
+      <guid>http://localhost:1313/small/3stagebuck/</guid>
+        <media:content url="http://localhost:1313/small/3stagebuck/featured_hu_d765698459b858c2.png" type="image/jpeg"/>
+        <description>
+          &lt;img src=&quot;http://localhost:1313/small/3stagebuck/featured_hu_d765698459b858c2.png&quot; /&gt;
+          &lt;p&gt;General Use Three Stage Linear Voltage Regulator&lt;/p&gt;
+        </description></item>
+    <item>
+      <title>Honda Canada Mfg. Open House 2025</title>
+      <link>http://localhost:1313/small/hcm/</link>
+      <pubDate>Tue, 07 Oct 2025 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
+      <guid>http://localhost:1313/small/hcm/</guid>
+        <media:content url="http://localhost:1313/small/hcm/featured_hu_aa7b5376f5adf03.png" type="image/jpeg"/>
+        <description>
+          &lt;img src=&quot;http://localhost:1313/small/hcm/featured_hu_aa7b5376f5adf03.png&quot; /&gt;
+          &lt;p&gt;Assembling a Model CR-V with a UR10E Cobot&lt;/p&gt;
+        </description></item>
     <item>
       <title>VEX Robotics Qualification 2025: Striving for Consistency</title>
       <link>http://localhost:1313/small/vexhsqual/</link>
