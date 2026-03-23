@@ -9,7 +9,7 @@ showDate: true
 
 ### Why?
 
-For my [ESC Project](https://wksteed.net/escv0) I needed to support different voltages for different components. For example, the STM32 MCU is only 3.3V tolerant on most pins, the external DC cooling fan for the MOSFETs operates at 5V, and the MOSFETs for the power delivery have a Vgs of 12V. I needed a solution to efficiently convert my Vin (up to 100V) down to these voltages. I designed a simple test board using the LM5164 and TPS54302 chips before spending hundreds of dollars to manufacture the full ESC. This way I could also make layout improvements based on the feedback from this design.
+For my [ESC Project](https://wksteed.net/big/escv0) I needed to support different voltages for different components. For example, the STM32 MCU is only 3.3V tolerant on most pins, the external DC cooling fan for the MOSFETs operates at 5V, and the MOSFETs for the power delivery have a Vgs of 12V. I needed a solution to efficiently convert my Vin (up to 100V) down to these voltages. I designed a simple test board using the LM5164 and TPS54302 chips before spending hundreds of dollars to manufacture the full ESC. This way I could also make layout improvements based on the feedback from this design.
 
 
 ![DifferentStages](featured.png)
@@ -56,5 +56,21 @@ With the references in mind, I used JLCPCB's online part database to spec out al
 
 ![BOM](photos/bom.png)
 
-I used an oscilloscope to measure the output ripple for each stage. The LM5164 (12V) stage had much more ripple than i expected; about 180mV pk-pk. The other two stages were much smaller, around 40mV pk-pk.
+I used an oscilloscope to measure the output ripple for each stage. The LM5164 (12V) stage had much more ripple than i expected; about 70mV pk-pk. The other two stages were much smaller, around 40mV pk-pk.
+
+![Results](photos/results.png)
+
+### Takeaways
+
+I'm glad I did this project, heres what I learned:
+
+1. Trace length and component position are critical variables. Putting components far away from each other can lead to unwanted "impedance mismatches" that can cause signal reflections and unwanted noise. An example from this project is the placement of the inductor and output capacitors; as close as possible to the board, so minimizing the loop area and output ripple
+ 
+{{<youtube aNYmOIMt7CY>}}
+*This video gave some good insight*
+
+2. PCB assembly is expensive. Getting the board made cost under $15, but getting a 3rd party solder components onto it cost $200. Using "Basic" instead of "Extended" parts is not always possible for circuit design but can keep costs lower.
+
+![Cost](photos/cost.png)
+*USD*
 
