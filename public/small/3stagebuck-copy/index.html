@@ -1,0 +1,535 @@
+<!doctype html>
+<html class="light" lang="en-us">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>10W Three Stage Buck Convertor - Will Steedman</title>
+  <link rel="canonical" href="http://localhost:1313/small/3stagebuck-copy/" />
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+  <link rel="icon" type="image/png" href="/images/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
+  <meta name="description" content="General Use Three Stage Linear Voltage Regulator" />
+  
+  
+    <meta name="robots" content="index, follow" />
+  
+  <meta property="og:url" content="http://localhost:1313/small/3stagebuck-copy/" />
+  <meta property="og:site_name" content="Will Steedman">
+  <meta property="og:title" content="10W Three Stage Buck Convertor">
+  <meta property="og:description" content="General Use Three Stage Linear Voltage Regulator">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="small">
+    <meta property="article:published_time" content="2026-01-01T00:00:00+00:00" />
+    <meta property="article:modified_time" content="2026-01-01T00:00:00+00:00" />
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <meta property="og:image" content="http://localhost:1313/small/3stagebuck-copy/featured_hu_b2955782ae8475c1.png" />
+  
+  <link rel="stylesheet" href="/css/main.min.30c2fae4ee1ac1db813fdd8923c4f5dea5ecc152f99f3e823df7e84db8bd46cd.css" />
+  
+  
+  <script src="/js/main.0de0d73fb334e8aef574046cb537325b517c7abcd818150338b9a53e8d3b8dc2.js" defer></script><link rel="stylesheet" href="/css/custom.css">
+<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+</head>
+
+  <body>
+    <header>
+  
+    <a class="btn btn-square" href="/small/" title="Smalls">
+      <svg width="24" height="24" data-slot="icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path clip-rule="evenodd" fill-rule="evenodd" d="M11.03 3.97a.75.75 0 0 1 0 1.06l-6.22 6.22H21a.75.75 0 0 1 0 1.5H4.81l6.22 6.22a.75.75 0 1 1-1.06 1.06l-7.5-7.5a.75.75 0 0 1 0-1.06l7.5-7.5a.75.75 0 0 1 1.06 0Z"></path>
+      </svg>
+    </a>
+  
+  
+    <ul>
+      <li>
+        <button class="btn btn-square" id="menu-toggle" aria-expanded="false" type="button" title="Menu">
+          <svg class="icon-menu" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path clip-rule="evenodd" fill-rule="evenodd" d="M3 6.75A.75.75 0 0 1 3.75 6h16.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 6.75ZM3 12a.75.75 0 0 1 .75-.75h16.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 12Zm0 5.25a.75.75 0 0 1 .75-.75h16.5a.75.75 0 0 1 0 1.5H3.75a.75.75 0 0 1-.75-.75Z"></path>
+          </svg>
+          <svg class="icon-close hidden" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path clip-rule="evenodd" fill-rule="evenodd" d="M5.47 5.47a.75.75 0 0 1 1.06 0L12 10.94l5.47-5.47a.75.75 0 1 1 1.06 1.06L13.06 12l5.47 5.47a.75.75 0 1 1-1.06 1.06L12 13.06l-5.47 5.47a.75.75 0 0 1-1.06-1.06L10.94 12 5.47 6.53a.75.75 0 0 1 0-1.06Z"></path>
+          </svg>
+        </button>
+      </li>
+    </ul>
+  
+</header>
+
+  <menu class="hidden" id="menu">
+    
+      <li itemscope itemtype="http://www.schema.org/SiteNavigationElement">
+        <a aria-current="false" href="/" itemprop="url">
+          <span itemprop="name">Home</span>
+        </a>
+      </li>
+    
+      <li itemscope itemtype="http://www.schema.org/SiteNavigationElement">
+        <a aria-current="false" href="/big/aboutme/" itemprop="url">
+          <span itemprop="name">About Me</span>
+        </a>
+      </li>
+    
+  </menu>
+
+
+
+    <main>
+      
+  
+  <hgroup>
+    <h1>10W Three Stage Buck Convertor</h1>
+    
+      <p>General Use Three Stage Linear Voltage Regulator</p>
+    
+  </hgroup>
+
+
+  
+    <section class="prose">
+      <h3 id="why">Why?</h3>
+<p>For my <a href="https://wksteed.net/big/escv0">ESC Project</a> I needed to support different voltages for different components. For example, the STM32 MCU is only 3.3V tolerant on most pins, the external DC cooling fan for the MOSFETs operates at 5V, and the MOSFETs for the power delivery have a Vgs of 12V. I needed a solution to efficiently convert my Vin (up to 100V) down to these voltages. I designed a simple test board using the LM5164 and TPS54302 chips before spending hundreds of dollars to manufacture the full ESC. This way I could also make layout improvements based on the feedback from this design.</p>
+<p><img src="featured.png" alt="DifferentStages"></p>
+<p>Finished assembly by JLCPCB</p>
+<p><img src="photos/bothsides.png" alt="BothSides"></p>
+<h3 id="what">What?</h3>
+<p>The board consists of the three stages, each centered around a buck convertor chip, some LEDs to indicate power and screw terminals for connecting to each output. The total output power of this setup is conservatively 10W (about 1A on the 12V stage, 2A on the 5V stage and 3A on the 3.3V stage).</p>
+<p><img src="photos/schematic.png" alt="Schematic"></p>
+<p>All of the components and most of the routing live on the top side of the board &ndash; that way JLC didn&rsquo;t have to flip the board to solder components on both sides, saving me money. The board is two layers &ndash; more wasn&rsquo;t necessary.</p>
+<p><img src="photos/routing.png" alt="Routing"></p>
+<p>Here is some testing I did with a hobbyist DC Motor at 12V. Note that this motor is rated for 11W, which is slightly above what the buck convertors can provide. Notice that the LEDs for stage 2 (5V) and stage 3 (3.3V) go out. All of the available current goes into the motor and none is leftover for the seconday and tertiary bucks to regulate.</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/ZbETpW4oDlQ?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<p>The same thing happens when the load is applied at 5V; the 3.3V stage goes out.</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/OS_jG3A9HcI?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<p>Overall, this board is good for powering low-current components with specific voltage requirements (such as MCUs, sensors, LEDs, etc&hellip;)</p>
+<h3 id="how">How?</h3>
+<p>The working principle of buck convertors is by taking an input voltage and using interal MOSFETs to switch the voltage on and off really quickly. The effect of this is that the voltage, on average, is somewhere between the input voltage and ground. The output voltage depends the ratio of how long the voltage is on versus off (the duty cycle), which in these chips case is set by two feedback resistors. The choppy on/off signal is smoothed by a series inductor and a parallel capacitor; the series inductor resists current changes and smooths out the choppy PWM waveform, and the parallel capacitor helps regulate the voltage by allowing ripples to pass to ground.</p>
+<p><img src="photos/switching.png" alt="Switching"></p>
+<p><a href="https://electronicscoach.com/buck-converter.html">This</a> is a good article if interested.</p>
+<p>I designed the board in KiCAD. The layout was done by referencing the datasheets for the LM5164 and TPS54302. For both, the idea was the same &ndash; keep the boost capacitor and feedback resistors close to the chips. This is to prevent noise and parasitic capacitance, which could hurt performance.</p>
+<p><img src="photos/layoutreference.png" alt="LayoutReference">
+<em>Layout References</em></p>
+<p>With the references in mind, I used JLCPCB&rsquo;s online part database to spec out all of the components needed. I oversized almost everything as this was one of my first SMD PCBs and I wanted to make sure that if I made any mistakes, I wouldn&rsquo;t destroy all the components. That is why there are some comically large capacitors/indictors, like here. For my ESC implementation, I replaced a lot of the 1206 and 0805 components with 0402 and 0603s so I could save space.</p>
+<p><img src="photos/bom.png" alt="BOM"></p>
+<p>I used an oscilloscope to measure the output ripple for each stage. The LM5164 (12V) stage had much more ripple than i expected; about 70mV pk-pk. The other two stages were much smaller, around 40mV pk-pk.</p>
+<p><img src="photos/results.png" alt="Results"></p>
+<h3 id="takeaways">Takeaways</h3>
+<p>I&rsquo;m glad I did this project, heres what I learned:</p>
+<ol>
+<li>Trace length and component position are critical variables. Putting components far away from each other can lead to unwanted &ldquo;impedance mismatches&rdquo; that can cause signal reflections and unwanted noise. An example from this project is the placement of the inductor and output capacitors; as close as possible to the board, so minimizing the loop area and output ripple</li>
+</ol>
+<p><div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/aNYmOIMt7CY?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<em>This video gave some good insight</em></p>
+<ol start="2">
+<li>PCB assembly is expensive. Getting the board made cost under $15, but getting a 3rd party solder components onto it cost $200. Using &ldquo;Basic&rdquo; instead of &ldquo;Extended&rdquo; parts is not always possible for circuit design but can keep costs lower.</li>
+</ol>
+<p><img src="photos/cost.png" alt="Cost">
+<em>USD</em></p>
+
+    </section>
+  
+  <section class="gallery">
+  <div id="gallery" style="visibility: hidden; height: 1px; overflow: hidden">
+    
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+    
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/small/3stagebuck-copy/featured.png" data-pswp-src="/small/3stagebuck-copy/featured_hu_b2955782ae8475c1.png" data-pswp-width="764" data-pswp-height="504" data-pswp-target="featured.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 396">
+        <figure style="background-color: #acafc4; aspect-ratio: 600 / 396">
+          <img class="lazyload" width="600" height="396" data-src="/small/3stagebuck-copy/featured_hu_576acd970259aa6d.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/small/3stagebuck-copy/featured.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/small/3stagebuck-copy/photos/bom.png" data-pswp-src="/small/3stagebuck-copy/photos/bom_hu_37c897984b5f71ab.png" data-pswp-width="876" data-pswp-height="445" data-pswp-target="photos/bom.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 305">
+        <figure style="background-color: #f5f6f6; aspect-ratio: 600 / 305">
+          <img class="lazyload" width="600" height="305" data-src="/small/3stagebuck-copy/photos/bom_hu_a205ea580679fbb2.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/small/3stagebuck-copy/photos/bom.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/small/3stagebuck-copy/photos/bothsides.png" data-pswp-src="/small/3stagebuck-copy/photos/bothsides_hu_3fadc36721163418.png" data-pswp-width="774" data-pswp-height="769" data-pswp-target="photos/bothsides.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 596">
+        <figure style="background-color: #505042; aspect-ratio: 600 / 596">
+          <img class="lazyload" width="600" height="596" data-src="/small/3stagebuck-copy/photos/bothsides_hu_d58123e2d3993bb.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/small/3stagebuck-copy/photos/bothsides.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/small/3stagebuck-copy/photos/cost.png" data-pswp-src="/small/3stagebuck-copy/photos/cost_hu_50a16b1aff8436e6.png" data-pswp-width="934" data-pswp-height="457" data-pswp-target="photos/cost.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 294">
+        <figure style="background-color: #f8f9fa; aspect-ratio: 600 / 294">
+          <img class="lazyload" width="600" height="294" data-src="/small/3stagebuck-copy/photos/cost_hu_b95b10db22a6d3a9.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/small/3stagebuck-copy/photos/cost.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/small/3stagebuck-copy/photos/layoutreference.png" data-pswp-src="/small/3stagebuck-copy/photos/layoutreference_hu_2c9b34d18308cd6d.png" data-pswp-width="1145" data-pswp-height="514" data-pswp-target="photos/layoutreference.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 269">
+        <figure style="background-color: #f3f3f4; aspect-ratio: 600 / 269">
+          <img class="lazyload" width="600" height="269" data-src="/small/3stagebuck-copy/photos/layoutreference_hu_54d1194eb3232dbc.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/small/3stagebuck-copy/photos/layoutreference.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/small/3stagebuck-copy/photos/results.png" data-pswp-src="/small/3stagebuck-copy/photos/results_hu_16a31aca67da380f.png" data-pswp-width="1600" data-pswp-height="1067" data-pswp-target="photos/results.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 400">
+        <figure style="background-color: #efefed; aspect-ratio: 600 / 400">
+          <img class="lazyload" width="600" height="400" data-src="/small/3stagebuck-copy/photos/results_hu_8f523b8f525a2f9f.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/small/3stagebuck-copy/photos/results.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/small/3stagebuck-copy/photos/routing.png" data-pswp-src="/small/3stagebuck-copy/photos/routing_hu_41b716da3ef38ae2.png" data-pswp-width="885" data-pswp-height="641" data-pswp-target="photos/routing.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 435">
+        <figure style="background-color: #5d5c8a; aspect-ratio: 600 / 435">
+          <img class="lazyload" width="600" height="435" data-src="/small/3stagebuck-copy/photos/routing_hu_8482c943f1fbf627.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/small/3stagebuck-copy/photos/routing.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/small/3stagebuck-copy/photos/schematic.png" data-pswp-src="/small/3stagebuck-copy/photos/schematic_hu_a8b7cc477d9fa44c.png" data-pswp-width="1061" data-pswp-height="618" data-pswp-target="photos/schematic.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 349">
+        <figure style="background-color: #f4f3ed; aspect-ratio: 600 / 349">
+          <img class="lazyload" width="600" height="349" data-src="/small/3stagebuck-copy/photos/schematic_hu_b3bf86754fe2649.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/small/3stagebuck-copy/photos/schematic.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/small/3stagebuck-copy/photos/switching.png" data-pswp-src="/small/3stagebuck-copy/photos/switching_hu_111cf65db7cd7b97.png" data-pswp-width="1099" data-pswp-height="341" data-pswp-target="photos/switching.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 186">
+        <figure style="background-color: #fbfbfb; aspect-ratio: 600 / 186">
+          <img class="lazyload" width="600" height="186" data-src="/small/3stagebuck-copy/photos/switching_hu_fca5ef1f401aff8a.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/small/3stagebuck-copy/photos/switching.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+  </div>
+</section>
+
+  
+
+  <hgroup style="margin-top: 8rem">
+    <h2>Related albums</h2>
+  </hgroup>
+  <section class="galleries">
+    
+      
+
+  <a class="card" href="http://localhost:1313/small/3stagebuck/" title="10W Three Stage Buck Convertor">
+    <figure style="background-color: #acafc4">
+      <img class="lazyload"
+           width="600"
+           height="396"
+           data-src="/small/3stagebuck/featured_hu_576acd970259aa6d.png"
+           alt="10W Three Stage Buck Convertor" />
+    </figure>
+    <div>
+      <h2>10W Three Stage Buck Convertor</h2>
+      <p>
+        
+          9 photos
+        
+      </p>
+    </div>
+  </a>
+
+
+
+    
+      
+
+  <a class="card" href="http://localhost:1313/big/greenielauncher/" title="Turreting Treat-Launching Catapult for my Dog">
+    <figure style="background-color: #eaeaea">
+      <img class="lazyload"
+           width="600"
+           height="452"
+           data-src="/big/greenielauncher/featured_hu_ec96fb7d1bff608d.jpg"
+           alt="Turreting Treat-Launching Catapult for my Dog" />
+    </figure>
+    <div>
+      <h2>Turreting Treat-Launching Catapult for my Dog</h2>
+      <p>
+        
+          19 photos
+        
+      </p>
+    </div>
+  </a>
+
+
+
+    
+      
+
+  <a class="card" href="http://localhost:1313/small/openhouse/" title="Honda Canada Mfg. Open House 2025">
+    <figure style="background-color: #e1e4e6">
+      <img class="lazyload"
+           width="600"
+           height="395"
+           data-src="/small/openhouse/featured_hu_6ef286ad97f67501.png"
+           alt="Honda Canada Mfg. Open House 2025" />
+    </figure>
+    <div>
+      <h2>Honda Canada Mfg. Open House 2025</h2>
+      <p>
+        
+          1 photo
+        
+      </p>
+    </div>
+  </a>
+
+
+
+    
+  </section>
+
+
+
+    </main>
+    <footer>
+  
+  <section class="social-icons">
+    
+    
+    
+    
+    
+    
+      <a target="_blank" rel="noopener" title="GitHub" href="https://github.com/steedas">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path>
+        </svg>
+      </a>
+    
+    
+    
+      <a target="_blank" rel="noopener" title="YouTube" href="https://www.youtube.com/@willsteedman133">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill-rule="evenodd" d="M19.812 5.418c.861.23 1.538.907 1.768 1.768C21.998 8.746 22 12 22 12s0 3.255-.418 4.814a2.504 2.504 0 0 1-1.768 1.768c-1.56.419-7.814.419-7.814.419s-6.255 0-7.814-.419a2.505 2.505 0 0 1-1.768-1.768C2 15.255 2 12 2 12s0-3.255.417-4.814a2.507 2.507 0 0 1 1.768-1.768C5.744 5 11.998 5 11.998 5s6.255 0 7.814.418ZM15.194 12 10 15V9l5.194 3Z" clip-rule="evenodd"></path>
+        </svg>
+      </a>
+    
+    
+    
+      <a title="E-Mail" href="mailto:steedmanwill@gmail.com">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M2.5 3A1.5 1.5 0 0 0 1 4.5v.793c.026.009.051.02.076.032L7.674 8.51c.206.1.446.1.652 0l6.598-3.185A.755.755 0 0 1 15 5.293V4.5A1.5 1.5 0 0 0 13.5 3h-11Z"></path>
+          <path d="M15 6.954 8.978 9.86a2.25 2.25 0 0 1-1.956 0L1 6.954V11.5A1.5 1.5 0 0 0 2.5 13h11a1.5 1.5 0 0 0 1.5-1.5V6.954Z"></path>
+        </svg>
+      </a>
+    
+    
+    
+    
+  </section>
+
+
+  <section>
+    
+    
+  </section>
+</footer>
+<script src="/js/gallery-toggle.js"></script>
+
+
+  </body>
+</html>

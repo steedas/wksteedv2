@@ -1,0 +1,428 @@
+<!doctype html>
+<html class="light" lang="en-us">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fail-Proofing Mechanisms for Wheeled Robots - Will Steedman</title>
+  <link rel="canonical" href="http://localhost:1313/small/vexoverunder-copy/" />
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+  <link rel="icon" type="image/png" href="/images/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
+  <meta name="description" content="Year 1 of VEX Robotics" />
+  
+  
+    <meta name="robots" content="index, follow" />
+  
+  <meta property="og:url" content="http://localhost:1313/small/vexoverunder-copy/" />
+  <meta property="og:site_name" content="Will Steedman">
+  <meta property="og:title" content="Fail-Proofing Mechanisms for Wheeled Robots">
+  <meta property="og:description" content="Year 1 of VEX Robotics">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="small">
+    <meta property="article:published_time" content="2024-05-11T00:00:00+00:00" />
+    <meta property="article:modified_time" content="2024-05-11T00:00:00+00:00" />
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <meta property="og:image" content="http://localhost:1313/small/vexoverunder-copy/featured3_hu_e253c821f14e8f47.jpg" />
+  
+  <link rel="stylesheet" href="/css/main.min.30c2fae4ee1ac1db813fdd8923c4f5dea5ecc152f99f3e823df7e84db8bd46cd.css" />
+  
+  
+  <script src="/js/main.0de0d73fb334e8aef574046cb537325b517c7abcd818150338b9a53e8d3b8dc2.js" defer></script><link rel="stylesheet" href="/css/custom.css">
+<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+</head>
+
+  <body>
+    <header>
+  
+    <a class="btn btn-square" href="/small/" title="Smalls">
+      <svg width="24" height="24" data-slot="icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path clip-rule="evenodd" fill-rule="evenodd" d="M11.03 3.97a.75.75 0 0 1 0 1.06l-6.22 6.22H21a.75.75 0 0 1 0 1.5H4.81l6.22 6.22a.75.75 0 1 1-1.06 1.06l-7.5-7.5a.75.75 0 0 1 0-1.06l7.5-7.5a.75.75 0 0 1 1.06 0Z"></path>
+      </svg>
+    </a>
+  
+  
+    <ul>
+      <li>
+        <button class="btn btn-square" id="menu-toggle" aria-expanded="false" type="button" title="Menu">
+          <svg class="icon-menu" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path clip-rule="evenodd" fill-rule="evenodd" d="M3 6.75A.75.75 0 0 1 3.75 6h16.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 6.75ZM3 12a.75.75 0 0 1 .75-.75h16.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 12Zm0 5.25a.75.75 0 0 1 .75-.75h16.5a.75.75 0 0 1 0 1.5H3.75a.75.75 0 0 1-.75-.75Z"></path>
+          </svg>
+          <svg class="icon-close hidden" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path clip-rule="evenodd" fill-rule="evenodd" d="M5.47 5.47a.75.75 0 0 1 1.06 0L12 10.94l5.47-5.47a.75.75 0 1 1 1.06 1.06L13.06 12l5.47 5.47a.75.75 0 1 1-1.06 1.06L12 13.06l-5.47 5.47a.75.75 0 0 1-1.06-1.06L10.94 12 5.47 6.53a.75.75 0 0 1 0-1.06Z"></path>
+          </svg>
+        </button>
+      </li>
+    </ul>
+  
+</header>
+
+  <menu class="hidden" id="menu">
+    
+      <li itemscope itemtype="http://www.schema.org/SiteNavigationElement">
+        <a aria-current="false" href="/" itemprop="url">
+          <span itemprop="name">Home</span>
+        </a>
+      </li>
+    
+      <li itemscope itemtype="http://www.schema.org/SiteNavigationElement">
+        <a aria-current="false" href="/big/aboutme/" itemprop="url">
+          <span itemprop="name">About Me</span>
+        </a>
+      </li>
+    
+  </menu>
+
+
+
+    <main>
+      
+  
+  <hgroup>
+    <h1>Fail-Proofing Mechanisms for Wheeled Robots</h1>
+    
+      <p>Year 1 of VEX Robotics</p>
+    
+  </hgroup>
+
+
+  
+    <section class="prose">
+      <p><img src="photos/WorldsRobots.jpg" alt="WorldsRobots">
+<em>24&quot; Worlds Robot (left), 15&quot; Worlds Robot (right)</em></p>
+<p>I joined QVEX during my second year at Queen&rsquo;s. At QVEX, we build competetive wheeled robots that can launch and catch projectiles, climb poles, and complete other game-related tasks, sometimes autonomously. As part of a mechanical design team, I assisted in development of <strong>reliable projectile intake and launching mechanisms</strong> that helped us to qualify and compete at the VEX U World Championships in Dallas.</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/6EwU8ZQPivY?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<p><em>Our match against Florida Southern College during Worlds</em></p>
+<h2 id="experience-learning--skills">Experience, Learning &amp; Skills</h2>
+<p><img src="photos/WorldsRobots.jpg" alt="WorldsRobots">
+<em>24&quot; Worlds Robot (left), 15&quot; Worlds Robot (right)</em></p>
+<h3 id="experience--skills">Experience &amp; Skills</h3>
+<ul>
+<li>
+<p>Collaborated with &gt;10 engineering students using Onshape, Solidworks and Solidworks Simulation to design, prototype, manufacture and assemble four wheeled robots in 8 months</p>
+</li>
+<li>
+<p>Experimented with new mechanisms including rack &amp; pinions, slip gears, chain and sprocket drives</p>
+</li>
+<li>
+<p>Developed skills for defending ideas, convincing colleagues of optimal strategies and communicating effectively</p>
+</li>
+</ul>
+<h3 id="learning">Learning</h3>
+<ul>
+<li>
+<p><strong>Integration is hard</strong>: CADding an entire system on your own is easy because you have an idea in your head of where each subsystem fits. CADding a system as a team is harder because every designer has their own ideas in their head of where each subsystem fits. Staying organized and making sure everyone is one the same page is a must-have for coherent final designs.</p>
+</li>
+<li>
+<p><strong>A design is not done until it is tested</strong>: We ran out of time to thoroughly test our mechanisms for our Worlds Robots. As a consequence, we got destroyed in compettion at Worlds. We all consumed a little bit too much of what I like to call hopium. It probably isn&rsquo;t in any dictionary, but maybe it should be. Hopium: Irrational optimism and denial of Murphy&rsquo;s Law: &ldquo;Anything that can go wrong will go wrong&rdquo;.</p>
+</li>
+<li>
+<p><strong>Beware the sunk-cost bias</strong>: Robots are challenging to design and take some time to get right. This past year, we made mistakes by building the mechanisms that were strategically inferior for the game. However, because we spent so long developing these mechanisms, we fell in favor of them. Assessing your decisions at every stage of the design process can allow you to catch biases and make sure your decisions are grounded in what is best for the team</p>
+</li>
+</ul>
+<h2 id="motivation">Motivation</h2>
+<p><img src="photos/GroupPhoto.jpg" alt="Group"></p>
+<p>Why join QVEX? I joined for the experience and the people. I have learned a lot about team management, collaborative design, the mechanical design process and novel mechanisms. The opportunity has given me the chance to meet a lot of great and talented people interested in designing cool things. I would reccomend the experience for anyone interested in making things happen in robotics.</p>
+<h2 id="technical-details">Technical Details</h2>
+<p>VEX makes a new game every year. The &lsquo;23-&lsquo;24 game was called Over Under. You get points for putting game objects (a green releaux tetrahedron) under a net. Our robots&rsquo; strategies were to lob balls from one robot to the other and fire them under the net. Basically, alley-oop robots.</p>
+<p><div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/EalVPjAc22I?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<em>Here is what I mean</em></p>
+<p>We had a 15&quot; robot and a 24&quot; robot. Note that a lot of the things that I am showing off were not designed by me. Everyone involved (not just mechanical) deserve a lot of credit: <strong>Patrick, Michael, James, Theo, Cole, Maxim, Avery, Peter, Ryan, Nikola, Koen, Cass, Laura, Taylor, Xan, Becca, Ben, Liam, Cal, Callum, Evan, Kieran, Mike, Nick and everyone else I missed</strong>.</p>
+<p>Our 15&quot; robot was super innovative this year. Our key features were a 3D-printed differential swerve drive and a rotating, cascading net.</p>
+<p><img src="photos/15inchfeatures.jpg" alt="15Inch"></p>
+<p>Our 24&quot; robot was a lot bigger and more of a classic VEX style. Tank drive and almost 40lbs. Hard to move and designed to play defense and push around other robots.</p>
+<p><img src="photos/24inchfeatures.jpg" alt="24Inch"></p>
+<h3 id="intakes">Intakes</h3>
+<h4 id="what-and-how">What and How</h4>
+<p>In Over Under, our team&rsquo;s strategy was to launch triballs (the green releaux tetrahedrons from previous videos) from a loading zone over the field and into the other robot. We needed a system to reliably intake triballs from the loading zone into the robot so they could be launched by our flywheel system across the field. To do this, I designed a 6-wheel flex-wheel intake using chain and sprockets to suck game objects into our robot.</p>
+<p><img src="photos/IntakeRealLife.jpg" alt="FinalIntake">
+<em>The final design</em></p>
+<p>If interested, the video below highlights some of the features of the intakes and why they exist</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/dZEMhGNqcfA?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<h4 id="issues-solutions-and-optimizations">Issues, Solutions and Optimizations</h4>
+<p>We ran into a some technical issues before achieving a &gt;95% success rate system. Here are the main ones:</p>
+<ul>
+<li><strong>Friction:</strong> VEX Motors aren&rsquo;t very powerful and overheat when put under stress. We wanted our intakes to be fast and therefore needed a low gearbox reduction to achieve high speeds. Low gearbox reduction decreased available torque, making us particularly susceptible to motor stalling when exposed to oppositional forces. Using properly tensioned bearings and reducing shaft normal forces allowed us to reduce system friction.</li>
+</ul>
+<p><div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/rye2vE2-0aM?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<em>System Testing</em></p>
+
+    </section>
+  
+  <section class="gallery">
+  <div id="gallery" style="visibility: hidden; height: 1px; overflow: hidden">
+    
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+    
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/small/vexoverunder-copy/featured3.jpg" data-pswp-src="/small/vexoverunder-copy/featured3_hu_e253c821f14e8f47.jpg" data-pswp-width="1600" data-pswp-height="1069" data-pswp-target="featured3.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 401">
+        <figure style="background-color: #2a2c3e; aspect-ratio: 600 / 401">
+          <img class="lazyload" width="600" height="401" data-src="/small/vexoverunder-copy/featured3_hu_173c261ebdb69e9c.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/small/vexoverunder-copy/featured3.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/small/vexoverunder-copy/photos/15inchfeatures.jpg" data-pswp-src="/small/vexoverunder-copy/photos/15inchfeatures_hu_f6bc40a54e6985c7.jpg" data-pswp-width="1600" data-pswp-height="1143" data-pswp-target="photos/15inchfeatures.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 429">
+        <figure style="background-color: #f7f8f9; aspect-ratio: 600 / 429">
+          <img class="lazyload" width="600" height="429" data-src="/small/vexoverunder-copy/photos/15inchfeatures_hu_e797be213d36f5cd.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/small/vexoverunder-copy/photos/15inchfeatures.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/small/vexoverunder-copy/photos/24inchfeatures.jpg" data-pswp-src="/small/vexoverunder-copy/photos/24inchfeatures_hu_a0d6f48d9c2d4ad3.jpg" data-pswp-width="1600" data-pswp-height="1143" data-pswp-target="photos/24inchfeatures.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 429">
+        <figure style="background-color: #eef1f3; aspect-ratio: 600 / 429">
+          <img class="lazyload" width="600" height="429" data-src="/small/vexoverunder-copy/photos/24inchfeatures_hu_655db907068b6f84.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/small/vexoverunder-copy/photos/24inchfeatures.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/small/vexoverunder-copy/photos/GroupPhoto.jpg" data-pswp-src="/small/vexoverunder-copy/photos/GroupPhoto_hu_4851b54ee388d477.jpg" data-pswp-width="1600" data-pswp-height="1069" data-pswp-target="photos/groupphoto.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 401">
+        <figure style="background-color: #2c2e45; aspect-ratio: 600 / 401">
+          <img class="lazyload" width="600" height="401" data-src="/small/vexoverunder-copy/photos/GroupPhoto_hu_463d9a17393a3020.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/small/vexoverunder-copy/photos/GroupPhoto.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/small/vexoverunder-copy/photos/IntakeRealLife.jpg" data-pswp-src="/small/vexoverunder-copy/photos/IntakeRealLife_hu_2dd4b0628ec2d8dd.jpg" data-pswp-width="1600" data-pswp-height="1143" data-pswp-target="photos/intakereallife.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 429">
+        <figure style="background-color: #39373a; aspect-ratio: 600 / 429">
+          <img class="lazyload" width="600" height="429" data-src="/small/vexoverunder-copy/photos/IntakeRealLife_hu_57c8338b19c0d60c.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/small/vexoverunder-copy/photos/IntakeRealLife.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/small/vexoverunder-copy/photos/WorldsRobots.jpg" data-pswp-src="/small/vexoverunder-copy/photos/WorldsRobots_hu_c6f6a61cb36c7be2.jpg" data-pswp-width="1600" data-pswp-height="1066" data-pswp-target="photos/worldsrobots.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 400">
+        <figure style="background-color: #edeff4; aspect-ratio: 600 / 400">
+          <img class="lazyload" width="600" height="400" data-src="/small/vexoverunder-copy/photos/WorldsRobots_hu_716247c02618a9f3.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/small/vexoverunder-copy/photos/WorldsRobots.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+  </div>
+</section>
+
+  
+
+  <hgroup style="margin-top: 8rem">
+    <h2>Related albums</h2>
+  </hgroup>
+  <section class="galleries">
+    
+      
+
+  <a class="card" href="http://localhost:1313/small/vexoverunder/" title="Fail-Proofing Mechanisms for Wheeled Robots">
+    <figure style="background-color: #2a2c3e">
+      <img class="lazyload"
+           width="600"
+           height="401"
+           data-src="/small/vexoverunder/featured3_hu_173c261ebdb69e9c.jpg"
+           alt="Fail-Proofing Mechanisms for Wheeled Robots" />
+    </figure>
+    <div>
+      <h2>Fail-Proofing Mechanisms for Wheeled Robots</h2>
+      <p>
+        
+          6 photos
+        
+      </p>
+    </div>
+  </a>
+
+
+
+    
+  </section>
+
+
+
+    </main>
+    <footer>
+  
+  <section class="social-icons">
+    
+    
+    
+    
+    
+    
+      <a target="_blank" rel="noopener" title="GitHub" href="https://github.com/steedas">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path>
+        </svg>
+      </a>
+    
+    
+    
+      <a target="_blank" rel="noopener" title="YouTube" href="https://www.youtube.com/@willsteedman133">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill-rule="evenodd" d="M19.812 5.418c.861.23 1.538.907 1.768 1.768C21.998 8.746 22 12 22 12s0 3.255-.418 4.814a2.504 2.504 0 0 1-1.768 1.768c-1.56.419-7.814.419-7.814.419s-6.255 0-7.814-.419a2.505 2.505 0 0 1-1.768-1.768C2 15.255 2 12 2 12s0-3.255.417-4.814a2.507 2.507 0 0 1 1.768-1.768C5.744 5 11.998 5 11.998 5s6.255 0 7.814.418ZM15.194 12 10 15V9l5.194 3Z" clip-rule="evenodd"></path>
+        </svg>
+      </a>
+    
+    
+    
+      <a title="E-Mail" href="mailto:steedmanwill@gmail.com">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M2.5 3A1.5 1.5 0 0 0 1 4.5v.793c.026.009.051.02.076.032L7.674 8.51c.206.1.446.1.652 0l6.598-3.185A.755.755 0 0 1 15 5.293V4.5A1.5 1.5 0 0 0 13.5 3h-11Z"></path>
+          <path d="M15 6.954 8.978 9.86a2.25 2.25 0 0 1-1.956 0L1 6.954V11.5A1.5 1.5 0 0 0 2.5 13h11a1.5 1.5 0 0 0 1.5-1.5V6.954Z"></path>
+        </svg>
+      </a>
+    
+    
+    
+    
+  </section>
+
+
+  <section>
+    
+    
+  </section>
+</footer>
+<script src="/js/gallery-toggle.js"></script>
+
+
+  </body>
+</html>
