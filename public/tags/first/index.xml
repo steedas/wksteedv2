@@ -10,14 +10,34 @@
     <webMaster>steedmanwill@gmail.com (Will Steedman)</webMaster>
     <lastBuildDate>Fri, 09 Jan 2026 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:1313/tags/first/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Quasi-Direct-Drives: Generic ESC and Stackable Gearbox for 3-phase Motors</title>
-      <link>http://localhost:1313/big/qddactuator/</link>
+      <title>Custom High-Precision ESC</title>
+      <link>http://localhost:1313/big/escv0/</link>
       <pubDate>Fri, 09 Jan 2026 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
-      <guid>http://localhost:1313/big/qddactuator/</guid>
-        <media:content url="http://localhost:1313/big/qddactuator/featured_hu_32d551e161054378.jpg" type="image/jpeg"/>
+      <guid>http://localhost:1313/big/escv0/</guid>
+        <media:content url="http://localhost:1313/big/escv0/featured_hu_61f33ce62969bb85.png" type="image/jpeg"/>
         <description>
-          &lt;img src=&quot;http://localhost:1313/big/qddactuator/featured_hu_32d551e161054378.jpg&quot; /&gt;
+          &lt;img src=&quot;http://localhost:1313/big/escv0/featured_hu_61f33ce62969bb85.png&quot; /&gt;
           &lt;p&gt;Driving brushless motors using custom PCBs&lt;/p&gt;
+        </description></item>
+    <item>
+      <title>10W Three Stage Buck Convertor</title>
+      <link>http://localhost:1313/small/3stagebuck/</link>
+      <pubDate>Thu, 01 Jan 2026 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
+      <guid>http://localhost:1313/small/3stagebuck/</guid>
+        <media:content url="http://localhost:1313/small/3stagebuck/featured_hu_d765698459b858c2.png" type="image/jpeg"/>
+        <description>
+          &lt;img src=&quot;http://localhost:1313/small/3stagebuck/featured_hu_d765698459b858c2.png&quot; /&gt;
+          &lt;p&gt;General Use Three Stage Linear Voltage Regulator&lt;/p&gt;
+        </description></item>
+    <item>
+      <title>Simple BB8</title>
+      <link>http://localhost:1313/small/bb8simple/</link>
+      <pubDate>Thu, 01 Jan 2026 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
+      <guid>http://localhost:1313/small/bb8simple/</guid>
+        <media:content url="http://localhost:1313/small/bb8simple/featured_hu_573f9852fed1b35.png" type="image/jpeg"/>
+        <description>
+          &lt;img src=&quot;http://localhost:1313/small/bb8simple/featured_hu_573f9852fed1b35.png&quot; /&gt;
+          &lt;p&gt;Can we roll?&lt;/p&gt;
         </description></item>
     <item>
       <title>Turreting Treat-Launching Catapult for my Dog</title>
@@ -28,6 +48,16 @@
         <description>
           &lt;img src=&quot;http://localhost:1313/big/greenielauncher/featured_hu_aade58c0462f84c2.jpg&quot; /&gt;
           &lt;p&gt;Making my dog less fat&lt;/p&gt;
+        </description></item>
+    <item>
+      <title>Honda Canada Mfg. Open House 2025</title>
+      <link>http://localhost:1313/small/openhouse/</link>
+      <pubDate>Thu, 07 Aug 2025 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
+      <guid>http://localhost:1313/small/openhouse/</guid>
+        <media:content url="http://localhost:1313/small/openhouse/featured_hu_aa7b5376f5adf03.png" type="image/jpeg"/>
+        <description>
+          &lt;img src=&quot;http://localhost:1313/small/openhouse/featured_hu_aa7b5376f5adf03.png&quot; /&gt;
+          &lt;p&gt;Assembling a model CR-V automatically&lt;/p&gt;
         </description></item>
     <item>
       <title>Sensorimotor Exploration Lab: Hand Writing Robot for Experimentation and Physical Rehab</title>
@@ -68,16 +98,6 @@
         <description>
           &lt;img src=&quot;http://localhost:1313/big/vrhandtracking/featured_hu_d04ace63201ebcb7.png&quot; /&gt;
           &lt;p&gt;Using a KUKA cobot as a tool for designing repeatable hand-tracking experiments&lt;/p&gt;
-        </description></item>
-    <item>
-      <title>Preparing Snow Cones Using a Robot Arm</title>
-      <link>http://localhost:1313/small/3stagebuck/</link>
-      <pubDate>Wed, 07 Aug 2024 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
-      <guid>http://localhost:1313/small/3stagebuck/</guid>
-        <media:content url="http://localhost:1313/small/3stagebuck/featured_hu_b1298227794811c9.png" type="image/jpeg"/>
-        <description>
-          &lt;img src=&quot;http://localhost:1313/small/3stagebuck/featured_hu_b1298227794811c9.png&quot; /&gt;
-          &lt;p&gt;During my time at Ingenuity Labs, I helped create a cell capable of making a snow cone for guests at the RAIS 2024 conference&lt;/p&gt;
         </description></item>
     <item>
       <title>Preparing Snow Cones Using a Robot Arm</title>

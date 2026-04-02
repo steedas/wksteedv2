@@ -3,25 +3,43 @@
   <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Custom High-Precision 3kW ESC - Will Steedman</title>
+  <title>Custom 1kW ESC - Will Steedman</title>
   <link rel="canonical" href="http://localhost:1313/big/escv0/" />
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
   <link rel="icon" type="image/png" href="/images/favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
-  <meta name="description" content="Driving brushless motors using custom PCBs" />
+  <meta name="description" content="Driving brushless motors using a custom PCB" />
   
   
     <meta name="robots" content="index, follow" />
   
   <meta property="og:url" content="http://localhost:1313/big/escv0/" />
   <meta property="og:site_name" content="Will Steedman">
-  <meta property="og:title" content="Custom High-Precision 3kW ESC">
-  <meta property="og:description" content="Driving brushless motors using custom PCBs">
+  <meta property="og:title" content="Custom 1kW ESC">
+  <meta property="og:description" content="Driving brushless motors using a custom PCB">
   <meta property="og:locale" content="en_us">
   <meta property="og:type" content="article">
     <meta property="article:section" content="big">
     <meta property="article:published_time" content="2026-01-09T00:00:00+00:00" />
     <meta property="article:modified_time" content="2026-01-09T00:00:00+00:00" />
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
 
   
 
@@ -86,22 +104,144 @@
       
   
   <hgroup>
-    <h1>Custom High-Precision 3kW ESC</h1>
+    <h1>Custom 1kW ESC</h1>
     
-      <p>Driving brushless motors using custom PCBs</p>
+      <p>Driving brushless motors using a custom PCB</p>
     
   </hgroup>
 
 
   
     <section class="prose">
-      <p>Work in progress!</p>
+      <p><div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/4EA1l61GKvE?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+Above is a really basic 6-stage commutation to get the rotor moving. I am currently working on writing firmware for more complex control strategies; FOC, PID control with a magnetic encoder, torque control, simple velocity and position control.</p>
+<h3 id="why">Why?</h3>
+<p>I made a custom ESC to better understand fundamental concepts in motor control. 3-phase motors are literally everywhere and are the go-to for precision robotic actuators.</p>
+<p><img src="featured.png" alt="Finished Design">
+Finished Design</p>
+<h3 id="what">What?</h3>
+<p>I made a 2-sided, 4 layer board using KiCAD and had it made/assembled using JLCPCB. It has encoder communication support via I2C and SPI, CAN/UART support for talking to a MCU, a brake resistor circuit for overvoltage protection, and current/voltage monitoring. I am still measuring exactly how much it can power it can handle, but I know for sure it can do up to 1kW.</p>
+<p><img src="images/topdone.jpg" alt="TopFab">
+Fabricated Top</p>
+<p><img src="images/bottomdone.jpg" alt="BottomFab">
+Fabricated Bottom</p>
+<p><img src="images/l1.png" alt="L1">
+L1 - Top side contains MCU, terminal blocks, serial for flashing firmware, JST connectors for CAN/UART and GPIOs, 2/3 voltage regulator stages, and buttons for rebooting the chip</p>
+<p><img src="images/l2.png" alt="L2">
+L2 - ground plane</p>
+<p><img src="images/l3.png" alt="L3">
+L3 - signal plane - I definitely shouldn&rsquo;t have put high voltage on this plane because of how much it will constantly be switching &ndash; it could affect a lot of the signals</p>
+<p><img src="images/l4.png" alt="L4">
+L4 - MOSFETs, DRV8353S chip, 1/3 regulator stages, resistor divider circuits for analog voltage sense, brake resistor circuit</p>
+<h3 id="how">How?</h3>
+<p>I designed the board in KiCAD. I spend a lot of time looking at datasheets and other peoples work.</p>
+<p><img src="images/topcircuit.png" alt="top">
+3 Stage Buck Convertor and Connectors</p>
+<p><img src="images/bottomcircuit.png" alt="bottom">
+MCU, Gate Drive, Overvoltage and CAN IC circuits</p>
+<h3 id="problems">Problems</h3>
+<p>So far I made two really big mistakes &ndash; I didnt&rsquo; add a capacitor to one of the gate drive outputs because I thought was unnecessary. I thought it was a basic decoupling cap, but turns out, without it, the chip doesn&rsquo;t run at all&hellip; for now I&rsquo;ve soldered to the pin (red) and have an external capacitor connected. I also got a component (5C3) mixed up and used a resistor instead of a capacitor (blue). Without the capacitor, chip doesn&rsquo;t run&hellip; Desoldering the 0402 component sure was fun.</p>
+<p><img src="images/mistake.jpg" alt="mistake"></p>
+<p>Now at least I know to take the extra day to triple check everything&hellip;</p>
 
     </section>
   
   <section class="gallery">
   <div id="gallery" style="visibility: hidden; height: 1px; overflow: hidden">
     
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
     
       
       
@@ -124,6 +264,150 @@
           <img class="lazyload" width="600" height="325" data-src="/big/escv0/featured_hu_c9531776d6130edc.png" alt="" />
         </figure>
         <meta itemprop="contentUrl" content="/big/escv0/featured.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/big/escv0/images/bottomcircuit.png" data-pswp-src="/big/escv0/images/bottomcircuit_hu_f9a763545105f9c9.png" data-pswp-width="1418" data-pswp-height="838" data-pswp-target="images/bottomcircuit.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 355">
+        <figure style="background-color: #f3f2e6; aspect-ratio: 600 / 355">
+          <img class="lazyload" width="600" height="355" data-src="/big/escv0/images/bottomcircuit_hu_9b79a53842009217.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/big/escv0/images/bottomcircuit.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/big/escv0/images/bottomdone.jpg" data-pswp-src="/big/escv0/images/bottomdone_hu_34170be20fb8326c.jpg" data-pswp-width="640" data-pswp-height="480" data-pswp-target="images/bottomdone.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 450">
+        <figure style="background-color: #2f3c2d; aspect-ratio: 600 / 450">
+          <img class="lazyload" width="600" height="450" data-src="/big/escv0/images/bottomdone_hu_40cafa1bb76057d5.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/big/escv0/images/bottomdone.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/big/escv0/images/l1.png" data-pswp-src="/big/escv0/images/l1_hu_b90a309c37133e90.png" data-pswp-width="801" data-pswp-height="704" data-pswp-target="images/l1.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 527">
+        <figure style="background-color: #b55948; aspect-ratio: 600 / 527">
+          <img class="lazyload" width="600" height="527" data-src="/big/escv0/images/l1_hu_9cab8aafd570074f.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/big/escv0/images/l1.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/big/escv0/images/l2.png" data-pswp-src="/big/escv0/images/l2_hu_b8248375855898fc.png" data-pswp-width="813" data-pswp-height="679" data-pswp-target="images/l2.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 501">
+        <figure style="background-color: #969866; aspect-ratio: 600 / 501">
+          <img class="lazyload" width="600" height="501" data-src="/big/escv0/images/l2_hu_8dc14ceabf643ffc.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/big/escv0/images/l2.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/big/escv0/images/l3.png" data-pswp-src="/big/escv0/images/l3_hu_29a9866ec0f2a312.png" data-pswp-width="812" data-pswp-height="671" data-pswp-target="images/l3.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 496">
+        <figure style="background-color: #bf6e3b; aspect-ratio: 600 / 496">
+          <img class="lazyload" width="600" height="496" data-src="/big/escv0/images/l3_hu_898117b1b06c2e97.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/big/escv0/images/l3.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/big/escv0/images/l4.png" data-pswp-src="/big/escv0/images/l4_hu_bcb4070212c9d6da.png" data-pswp-width="826" data-pswp-height="691" data-pswp-target="images/l4.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 502">
+        <figure style="background-color: #6475a5; aspect-ratio: 600 / 502">
+          <img class="lazyload" width="600" height="502" data-src="/big/escv0/images/l4_hu_ec937bed81179446.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/big/escv0/images/l4.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/big/escv0/images/mistake.jpg" data-pswp-src="/big/escv0/images/mistake_hu_2706a380c4027e9b.jpg" data-pswp-width="1280" data-pswp-height="902" data-pswp-target="images/mistake.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 423">
+        <figure style="background-color: #295b47; aspect-ratio: 600 / 423">
+          <img class="lazyload" width="600" height="423" data-src="/big/escv0/images/mistake_hu_a708231a56615457.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/big/escv0/images/mistake.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/big/escv0/images/topcircuit.png" data-pswp-src="/big/escv0/images/topcircuit_hu_fe71b52e0cedcfd.png" data-pswp-width="1441" data-pswp-height="546" data-pswp-target="images/topcircuit.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 227">
+        <figure style="background-color: #f1f0ea; aspect-ratio: 600 / 227">
+          <img class="lazyload" width="600" height="227" data-src="/big/escv0/images/topcircuit_hu_9c5db6071e5317fa.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/big/escv0/images/topcircuit.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/big/escv0/images/topdone.jpg" data-pswp-src="/big/escv0/images/topdone_hu_60ff17edcde1103d.jpg" data-pswp-width="640" data-pswp-height="480" data-pswp-target="images/topdone.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 450">
+        <figure style="background-color: #424838; aspect-ratio: 600 / 450">
+          <img class="lazyload" width="600" height="450" data-src="/big/escv0/images/topdone_hu_d768303b20d7dc79.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/big/escv0/images/topdone.jpg" />
         
           <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
             <meta itemprop="name" content="Will Steedman" />
