@@ -20,16 +20,6 @@
           &lt;p&gt;General Use Three Stage Linear Voltage Regulator&lt;/p&gt;
         </description></item>
     <item>
-      <title>Simple BB8</title>
-      <link>http://localhost:1313/small/bb8simple/</link>
-      <pubDate>Thu, 01 Jan 2026 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
-      <guid>http://localhost:1313/small/bb8simple/</guid>
-        <media:content url="http://localhost:1313/small/bb8simple/featured_hu_573f9852fed1b35.png" type="image/jpeg"/>
-        <description>
-          &lt;img src=&quot;http://localhost:1313/small/bb8simple/featured_hu_573f9852fed1b35.png&quot; /&gt;
-          &lt;p&gt;Can we roll?&lt;/p&gt;
-        </description></item>
-    <item>
       <title>Honda Canada Mfg. Open House 2025</title>
       <link>http://localhost:1313/small/openhouse/</link>
       <pubDate>Thu, 07 Aug 2025 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
@@ -38,6 +28,16 @@
         <description>
           &lt;img src=&quot;http://localhost:1313/small/openhouse/featured_hu_aa7b5376f5adf03.png&quot; /&gt;
           &lt;p&gt;Assembling a model CR-V automatically&lt;/p&gt;
+        </description></item>
+    <item>
+      <title>Instead of Bringing the Dog to the Food, Let&#39;s Bring the Food to the Dog</title>
+      <link>http://localhost:1313/small/dogfeeder/</link>
+      <pubDate>Mon, 07 Jul 2025 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
+      <guid>http://localhost:1313/small/dogfeeder/</guid>
+        <media:content url="http://localhost:1313/small/dogfeeder/featured_hu_7854e5f2df85f3f2.JPG" type="image/jpeg"/>
+        <description>
+          &lt;img src=&quot;http://localhost:1313/small/dogfeeder/featured_hu_7854e5f2df85f3f2.JPG&quot; /&gt;
+          &lt;p&gt;For an esteemed pet&lt;/p&gt;
         </description></item>
     <item>
       <title>VEX Robotics Qualification 2025: Striving for Consistency</title>

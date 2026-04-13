@@ -25,6 +25,14 @@
 
   
 
+  
+
+  
+
+  
+
+  
+
 
   <meta property="og:image" content="http://localhost:1313/small/openhouse/featured_hu_3357971254103827.png" />
   
@@ -95,16 +103,77 @@
 
   
     <section class="prose">
-      <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <p>Tailgate Install
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/_O8uhkxhAqw?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+</p>
+<p>Door Install
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
       <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/0omiKLQ10_Q?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
     </div>
-
+</p>
+<h3 id="why">Why?</h3>
+<p>At Honda we are lucky to have access to cobots that are used for demos/open houses. This year one of our demos was a 3D-printed CR-V assembly, which grabs small car parts out of your hand using a robot arm and places them on the car.</p>
+<p><img src="featured.png" alt="feured"></p>
+<h3 id="what">What?</h3>
+<p>I helped design an end effector. It uses magnets to attract the parts (the parts have magnets inside of them) and a rack and pinion to push them off. Everything is 3D-printed because its cheap and easy to prototype with.</p>
+<p><img src="photos/EEDesign.jpg" alt="EEDesn">
+Design diagram</p>
+<p><img src="photos/IMG_3393.jpg" alt="Printed">
+Halfway through the build</p>
+<h3 id="how">How?</h3>
+<p>The servo controls work by using the GPIOs available on the UR10e controller to talk to the Arduino Nano. The UR5e sends an analog output voltage to the Arduino, and depending on that voltage, the Arduino commands the servo to a specific position. We had to use an intermediate arduino because the UR10e does not have onboard PWM capabilities at the speed we needed to command the servo.</p>
+<p><img src="photos/hobby.png" alt="Hobby">
+Courtesy of my number one source ChatGPT</p>
+<p>Picking/placing the part on the was done using ARUCO tags to detect where the car part is relative to the robot, and then move towards it to try and pick it up. Using the unique ID on the ARUCO tag, we could differentiate between a hood, tailgate, front/rear doors, etc&hellip; My teammates worked on the robot controls and had an 100% success rate during demo day.</p>
+<p><img src="photos/marker42.png" alt="Aruco"></p>
 
     </section>
   
   <section class="gallery">
   <div id="gallery" style="visibility: hidden; height: 1px; overflow: hidden">
     
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
     
       
       
@@ -134,6 +203,70 @@
         
       </a>
     
+      
+      
+      
+      
+      <a class="gallery-item" href="/small/openhouse/photos/EEDesign.jpg" data-pswp-src="/small/openhouse/photos/EEDesign_hu_5554d81cbd06a4d7.jpg" data-pswp-width="1600" data-pswp-height="1143" data-pswp-target="photos/eedesign.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 429">
+        <figure style="background-color: #f2f2f3; aspect-ratio: 600 / 429">
+          <img class="lazyload" width="600" height="429" data-src="/small/openhouse/photos/EEDesign_hu_1e2b683d6ca5dfb8.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/small/openhouse/photos/EEDesign.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/small/openhouse/photos/hobby.png" data-pswp-src="/small/openhouse/photos/hobby_hu_4481f6ab76664a36.png" data-pswp-width="518" data-pswp-height="318" data-pswp-target="photos/hobby.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 518 / 318">
+        <figure style="background-color: #fdfdfd; aspect-ratio: 518 / 318">
+          <img class="lazyload" width="518" height="318" data-src="/small/openhouse/photos/hobby_hu_23aeda1c890f54a8.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/small/openhouse/photos/hobby.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/small/openhouse/photos/IMG_3393.jpg" data-pswp-src="/small/openhouse/photos/IMG_3393_hu_7802e4a1c78e9c0c.jpg" data-pswp-width="1600" data-pswp-height="1200" data-pswp-target="photos/img_3393.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 450">
+        <figure style="background-color: #c2b09e; aspect-ratio: 600 / 450">
+          <img class="lazyload" width="600" height="450" data-src="/small/openhouse/photos/IMG_3393_hu_74316371db7551ed.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/small/openhouse/photos/IMG_3393.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/small/openhouse/photos/marker42.png" data-pswp-src="/small/openhouse/photos/marker42_hu_44c5c416161f6f32.png" data-pswp-width="389" data-pswp-height="411" data-pswp-target="photos/marker42.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 389 / 411">
+        <figure style="background-color: #000000; aspect-ratio: 389 / 411">
+          <img class="lazyload" width="389" height="411" data-src="/small/openhouse/photos/marker42_hu_4328a6d0920f8d0d.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/small/openhouse/photos/marker42.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
   </div>
 </section>
 
@@ -143,6 +276,29 @@
     <h2>Related albums</h2>
   </hgroup>
   <section class="galleries">
+    
+      
+
+  <a class="card" href="http://localhost:1313/small/dogfeeder/" title="Instead of Bringing the Dog to the Food, Let&#39;s Bring the Food to the Dog">
+    <figure style="background-color: #baaf9a">
+      <img class="lazyload"
+           width="600"
+           height="349"
+           data-src="/small/dogfeeder/featured_hu_e63e580e6a6095e4.JPG"
+           alt="Instead of Bringing the Dog to the Food, Let&#39;s Bring the Food to the Dog" />
+    </figure>
+    <div>
+      <h2>Instead of Bringing the Dog to the Food, Let&#39;s Bring the Food to the Dog</h2>
+      <p>
+        
+          7 photos
+        
+      </p>
+    </div>
+  </a>
+
+
+
     
       
 
@@ -182,29 +338,6 @@
       <p>
         
           9 photos
-        
-      </p>
-    </div>
-  </a>
-
-
-
-    
-      
-
-  <a class="card" href="http://localhost:1313/small/vexhsqual/" title="VEX Robotics Qualification 2025: Striving for Consistency">
-    <figure style="background-color: #3b3637">
-      <img class="lazyload"
-           width="600"
-           height="450"
-           data-src="/small/vexhsqual/featured_hu_9799a4d3a9cfe746.jpg"
-           alt="VEX Robotics Qualification 2025: Striving for Consistency" />
-    </figure>
-    <div>
-      <h2>VEX Robotics Qualification 2025: Striving for Consistency</h2>
-      <p>
-        
-          7 photos
         
       </p>
     </div>

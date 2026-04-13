@@ -29,9 +29,6 @@
     <loc>http://localhost:1313/small/3stagebuck/</loc>
     <lastmod>2026-01-01T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/small/bb8simple/</loc>
-    <lastmod>2026-01-01T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>http://localhost:1313/small/</loc>
     <lastmod>2026-01-01T00:00:00+00:00</lastmod>
   </url><url>
@@ -40,6 +37,9 @@
   </url><url>
     <loc>http://localhost:1313/small/openhouse/</loc>
     <lastmod>2025-08-07T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/small/dogfeeder/</loc>
+    <lastmod>2025-07-07T00:00:00+00:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/big/senmolab/</loc>
     <lastmod>2025-06-23T00:00:00+00:00</lastmod>
