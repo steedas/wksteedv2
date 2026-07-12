@@ -1,1 +1,409 @@
-/* custom.css */
+.portfolio-hero,
+.page-intro,
+.featured-projects,
+.all-projects,
+.skills-grid {
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: 1.5rem;
+  padding-left: 1.5rem;
+  max-width: 1180px;
+}
+
+.portfolio-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 3.5rem;
+  text-align: center;
+}
+
+.portfolio-hero h1 {
+  max-width: 900px;
+  font-weight: 800;
+  font-size: 3rem;
+  line-height: 1.1;
+}
+
+.interest-line {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.15rem;
+  min-height: 4.2rem;
+  color: var(--text-2);
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+.interest-line strong {
+  position: relative;
+  display: inline-grid;
+  min-width: 15.5rem;
+  color: var(--text-1);
+  font-weight: 800;
+  text-align: center;
+}
+
+.interest-line strong span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(0.45rem);
+  animation-duration: 10s;
+  animation-iteration-count: infinite;
+}
+
+.interest-line strong span:nth-child(1) {
+  animation-name: interest-one;
+}
+
+.interest-line strong span:nth-child(2) {
+  animation-name: interest-two;
+}
+
+.interest-line strong span:nth-child(3) {
+  animation-name: interest-three;
+}
+
+@keyframes interest-one {
+  0%,
+  6% {
+    opacity: 0;
+    transform: translateY(0.45rem);
+  }
+
+  10%,
+  46% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  52%,
+  100% {
+    opacity: 0;
+    transform: translateY(-0.45rem);
+  }
+}
+
+@keyframes interest-two {
+  0%,
+  50% {
+    opacity: 0;
+    transform: translateY(0.45rem);
+  }
+
+  54%,
+  70% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  76%,
+  100% {
+    opacity: 0;
+    transform: translateY(-0.45rem);
+  }
+}
+
+@keyframes interest-three {
+  0%,
+  75% {
+    opacity: 0;
+    transform: translateY(0.45rem);
+  }
+
+  79%,
+  94% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-0.45rem);
+  }
+}
+
+.portfolio-hero p,
+.page-intro p {
+  max-width: 840px;
+  color: var(--text-2);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.hero-portrait {
+  display: block;
+  width: 100%;
+  max-width: 880px;
+  height: auto;
+  border-radius: 0.5rem;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  color: var(--text-1);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.action-button:hover {
+  background: var(--surface-2);
+}
+
+.action-button.primary {
+  border-color: var(--text-1);
+  background: var(--text-1);
+  color: var(--surface-1);
+}
+
+.icon-button {
+  gap: 0.45rem;
+}
+
+.icon-button svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: 0 0 auto;
+}
+
+.featured-projects,
+.all-projects {
+  margin-bottom: 4rem;
+}
+
+.featured-projects.compact {
+  margin-bottom: 3rem;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.section-heading h2,
+.page-intro h1 {
+  font-weight: 800;
+  font-size: 1.875rem;
+  line-height: 1.2;
+}
+
+.section-heading a,
+.skill-card a {
+  color: var(--text-1);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.project-feature-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface-1);
+}
+
+.project-feature-card:hover {
+  background: var(--surface-2);
+}
+
+.project-feature-card figure {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.project-feature-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+.project-card-body h3 {
+  font-weight: 800;
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+.project-card-body p {
+  color: var(--text-2);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.project-card-body strong {
+  color: var(--text-1);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: auto;
+}
+
+.tag-list li {
+  padding: 0.28rem 0.48rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  color: var(--text-2);
+  font-weight: 700;
+  font-size: 0.75rem;
+  line-height: 1.1;
+}
+
+.page-intro {
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+.page-intro h1 {
+  margin-bottom: 1rem;
+}
+
+.page-intro p {
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 4rem;
+}
+
+.skill-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface-1);
+}
+
+.skill-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  object-fit: cover;
+}
+
+.skill-card div {
+  padding: 1rem;
+}
+
+.skill-card span {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--text-2);
+  font-weight: 800;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.skill-card h2 {
+  margin-bottom: 0.75rem;
+  font-weight: 800;
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+.skill-card p {
+  margin-bottom: 1rem;
+  color: var(--text-2);
+  line-height: 1.6;
+}
+
+@media (min-width: 700px) {
+  .portfolio-hero h1 {
+    font-size: 4.5rem;
+  }
+
+  .interest-line {
+    font-size: 1.35rem;
+    min-height: 4.8rem;
+  }
+
+  .portfolio-hero p,
+  .page-intro p {
+    font-size: 1.125rem;
+  }
+
+  .project-grid,
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interest-line strong {
+    display: inline;
+    min-width: 0;
+    text-align: center;
+  }
+
+  .interest-line strong span {
+    position: static;
+    display: none;
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .interest-line strong span:first-child {
+    display: inline;
+  }
+}
+
+@media (min-width: 1040px) {
+  .project-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

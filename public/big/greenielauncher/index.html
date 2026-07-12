@@ -1,10 +1,10 @@
 <!doctype html>
 <html class="light" lang="en-us">
-  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Turreting Treat-Launching Catapult for my Dog - Will Steedman</title>
-  <link rel="canonical" href="http://localhost:1313/big/greenielauncher/" />
+  <link rel="canonical" href="https://wksteed.net/big/greenielauncher/" />
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
   <link rel="icon" type="image/png" href="/images/favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
@@ -13,7 +13,7 @@
   
     <meta name="robots" content="index, follow" />
   
-  <meta property="og:url" content="http://localhost:1313/big/greenielauncher/" />
+  <meta property="og:url" content="https://wksteed.net/big/greenielauncher/" />
   <meta property="og:site_name" content="Will Steedman">
   <meta property="og:title" content="Turreting Treat-Launching Catapult for my Dog">
   <meta property="og:description" content="Making my dog less fat">
@@ -62,12 +62,12 @@
   
 
 
-  <meta property="og:image" content="http://localhost:1313/big/greenielauncher/featured_hu_a92be96972d92ea7.jpg" />
+  <meta property="og:image" content="https://wksteed.net/big/greenielauncher/featured_hu_a92be96972d92ea7.jpg" />
   
-  <link rel="stylesheet" href="/css/main.min.30c2fae4ee1ac1db813fdd8923c4f5dea5ecc152f99f3e823df7e84db8bd46cd.css" />
+  <link rel="stylesheet" href="/css/main.min.12e72e11263b0175a2ac492b551d7efd8d694adc4d42441b014ead54cd547375.css" />
   
   
-  <script src="/js/main.0de0d73fb334e8aef574046cb537325b517c7abcd818150338b9a53e8d3b8dc2.js" defer></script><link rel="stylesheet" href="/css/custom.css">
+  <script src="/js/main.0eb0eb92728598293363fdc62b8d57f6e03d35d65a9c5ce4ec33504b4996b9c5.js" defer></script><link rel="stylesheet" href="/css/custom.css">
 <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="shortcut icon" href="/favicon.ico" />
@@ -109,6 +109,30 @@
       </li>
     
       <li itemscope itemtype="http://www.schema.org/SiteNavigationElement">
+        <a aria-current="false" href="/projects/" itemprop="url">
+          <span itemprop="name">Projects</span>
+        </a>
+      </li>
+    
+      <li itemscope itemtype="http://www.schema.org/SiteNavigationElement">
+        <a aria-current="false" href="/skills/" itemprop="url">
+          <span itemprop="name">Skills</span>
+        </a>
+      </li>
+    
+      <li itemscope itemtype="http://www.schema.org/SiteNavigationElement">
+        <a aria-current="false" href="/resume.pdf" itemprop="url">
+          <span itemprop="name">Resume</span>
+        </a>
+      </li>
+    
+      <li itemscope itemtype="http://www.schema.org/SiteNavigationElement">
+        <a aria-current="false" href="https://github.com/steedas" itemprop="url">
+          <span itemprop="name">GitHub</span>
+        </a>
+      </li>
+    
+      <li itemscope itemtype="http://www.schema.org/SiteNavigationElement">
         <a aria-current="false" href="/big/aboutme/" itemprop="url">
           <span itemprop="name">About Me</span>
         </a>
@@ -134,29 +158,29 @@
       <p><img src="images/isov2.png" alt="Total"></p>
 <p>My family&rsquo;s dog Griff gets a lot of treats at home. Our rule has always been one treat per day, but a lot of the time we mis-communicate who feeds him and he ends up getting multiple treats per day. Now he is getting fat! To solve this problem, I made an automated treat launcher with his favorite treat (Greenie) that allows him to have only one treat per day. Now, my family doesn&rsquo;t give him any treats and he can ask for a treat himself by pressing a button. Here&rsquo;s a demo:</p>
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
-      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/CxUBoZYL9HA?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
-    </div>
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/CxUBoZYL9HA?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+		</div>
 
 <h3 id="what-it-does">What it Does:</h3>
 <p>On startup the machine calibrates the elevator that holds all the treats by hitting a limit switch at the bottom of the elevator. Then, the encoder on the stepper motor starts tracking the position of the elevator. It moves up until a Greenie breaks a line break sensor at the top of the elevator. At that point, we know that a Greenie is in position to be dispened.</p>
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
-      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/LTdcjn4bBwg?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
-    </div>
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/LTdcjn4bBwg?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+		</div>
 
 <p>Once a Greenie is in position, a 24 hour timer begins and once elapsed, the launcher starts playing music to indicate it is ready to dispense. At this point, Griff usually comes along and presses the button to get his treat. When he presses, the catapult spins around to the &ldquo;collect Greenie&rdquo; position, the Greenie is pushed out by two servo arms and into the catapult, and the catapult spins back around and fires. After firing, the next Greenie moves into position, the 24 hour timer starts again and the cycle continues.</p>
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
-      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/sPZNsEPUvTw?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
-    </div>
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/sPZNsEPUvTw?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+		</div>
 
 <p>I also added features to improve the user experience. For example, we can detect jams and throw alarms when they happen. Here I manually force a jam by keeping the elevator lid closed.</p>
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
-      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/2C3_tMqJAJs?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
-    </div>
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/2C3_tMqJAJs?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+		</div>
 
 <p>We can also detect when the elevator is empty by reading from the line break sensor when the elevator is at the top of its travel. If the line isn&rsquo;t broken then there isn&rsquo;t anything in the elevator, and we can throw an alarm saying to replenish the elevator with more treats.</p>
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
-      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/MGHQCgo8dyE?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
-    </div>
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/MGHQCgo8dyE?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+		</div>
 
 <h3 id="mechanical-design">Mechanical Design</h3>
 <p>I did my mechanical design in Onshape. There are two main systems; the elevator and the catapulting differential turret.</p>
@@ -170,8 +194,8 @@
 <p><img src="images/turret.png" alt="Turret2"></p>
 <p>When the motors are spinning in opposite directions:</p>
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
-      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/LhbVTZMAxRo?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
-    </div>
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/LhbVTZMAxRo?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+		</div>
 
 <p>View of the gearbox:</p>
 <p><img src="images/turretiso2.png" alt="Turret3"></p>
@@ -182,19 +206,19 @@
 <p><img src="images/Schematic.png" alt="PCB2"></p>
 <p>Here is a first test I did:</p>
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
-      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/5mwuqQCdTC8?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
-    </div>
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/5mwuqQCdTC8?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+		</div>
 
 <h3 id="process-and-problems">Process and Problems</h3>
 <p>I started with some early prototypes of the harder mechanism; the differential turreting catapult. I got the turret to work first:</p>
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
-      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/6dX1f42RNsM?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
-    </div>
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/6dX1f42RNsM?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+		</div>
 
 <p>Then I worked on integrating the catapult.</p>
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
-      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/NWTeunsZUlI?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
-    </div>
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/NWTeunsZUlI?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+		</div>
 
 <p>Afterwards, I started designing the elevator around the catapult. This way, I already knew the dimensions of the catapult exactly and could be pretty confident that there wasn&rsquo;t going to be any unexpected interferences later.</p>
 <p>Once the elevator was designed, I started building the whole thing, starting with the elevator and then working my way back to the turret.</p>
@@ -211,8 +235,8 @@
 <p><img src="images/IMG_3365.jpg" alt="Catapult Test Fit"></p>
 <p>Once everything was together, I had to test it with my biggest torsional springs. I was able to get about 20ft of airtime with a  Greenie:</p>
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
-      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/l9aKkRV8KyM?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
-    </div>
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/l9aKkRV8KyM?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+		</div>
 
 <p>Some problems I encountered that I thought were kind of interesting:</p>
 <h3 id="problem-1-boolean-logic-precedence-in-arduino">Problem 1: Boolean logic precedence in Arduino</h3>
@@ -747,7 +771,7 @@ break;
     
       
 
-  <a class="card" href="http://localhost:1313/small/openhouse/" title="Honda Canada Mfg. Open House 2025">
+  <a class="card" href="https://wksteed.net/small/openhouse/" title="Honda Canada Mfg. Open House 2025">
     <figure style="background-color: #e1e4e6">
       <img class="lazyload"
            width="600"
@@ -770,7 +794,7 @@ break;
     
       
 
-  <a class="card" href="http://localhost:1313/small/dogfeeder/" title="Instead of Bringing the Dog to the Food, Let&#39;s Bring the Food to the Dog">
+  <a class="card" href="https://wksteed.net/small/dogfeeder/" title="Instead of Bringing the Dog to the Food, Let&#39;s Bring the Food to the Dog">
     <figure style="background-color: #baaf9a">
       <img class="lazyload"
            width="600"
@@ -782,7 +806,7 @@ break;
       <h2>Instead of Bringing the Dog to the Food, Let&#39;s Bring the Food to the Dog</h2>
       <p>
         
-          27 photos
+          7 photos
         
       </p>
     </div>
@@ -793,7 +817,7 @@ break;
     
       
 
-  <a class="card" href="http://localhost:1313/big/senmolab/" title="Sensorimotor Exploration Lab: Hand Writing Robot for Experimentation and Physical Rehab">
+  <a class="card" href="https://wksteed.net/big/senmolab/" title="Sensorimotor Exploration Lab: Hand Writing Robot for Experimentation and Physical Rehab">
     <figure style="background-color: #eeeeee">
       <img class="lazyload"
            width="600"

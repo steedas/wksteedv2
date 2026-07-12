@@ -4,6 +4,12 @@ date: 2024-08-23
 summary: "Using a KUKA cobot as a tool for designing repeatable hand-tracking experiments"
 description: "Using a KUKA cobot as a tool for designing repeatable hand-tracking experiments"
 tags: ["welcome", "new", "about", "first"]
+homepage_featured: true
+featured_rank: 6
+featured_short_title: "VR Hand Tracking Characterization"
+featured_summary: "Used a KUKA cobot, motion capture, and a 3D-printed anthropomorphic hand to evaluate VR headset tracking accuracy for research."
+featured_result: "Work contributed to an IEEE VR 2025 publication"
+featured_tags: ["KUKA", "Motion Capture", "Research", "Testing", "VR"]
 ---
 
 {{<youtube 2NqtY9_W_Hs>}}
@@ -27,7 +33,6 @@ Our results show that the Quest Pro has slightly better hand tracking performanc
 We also learned that Meta uses predictive algorithms to "guess" where the hand is going to be based on its current trajectory.The below figure on the right shows that it is slow to react at the start of a motion, but as it gathers more data on the hand trajectory, it begins to guess as to where the hand is going to be and catches up to the hand.
 
 ![F5](photos/F5.jpg)
-
 
 
 

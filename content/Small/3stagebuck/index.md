@@ -5,6 +5,12 @@ description: "General Use Three Stage Linear Voltage Regulator"
 summary: ""
 tags: ["welcome", "new", "about", "first"]
 showDate: true
+homepage_featured: true
+featured_rank: 8
+featured_short_title: "Three-Stage Buck Converter"
+featured_summary: "Designed and tested a compact buck-converter board to validate power rails for the custom motor-controller project before full ESC manufacturing."
+featured_result: "10 W supply board tested with ripple measurements"
+featured_tags: ["KiCad", "Power", "PCB", "Oscilloscope", "Bring-Up"]
 ---
 
 ### Why?
@@ -73,4 +79,3 @@ I'm glad I did this project, heres what I learned:
 
 ![Cost](photos/cost.png)
 *USD*
-

@@ -4,6 +4,12 @@ date: 2025-06-23
 summary: "Using a KUKA cobot as a tool for designing repeatable hand-tracking experiments"
 description: "Overcoming challenges to make a robotic scribe"
 tags: ["welcome", "new", "about", "first"]
+homepage_featured: true
+featured_rank: 2
+featured_short_title: "Robotic Handwriting System"
+featured_summary: "Improved a Kinova manipulator writing system by diagnosing jitter, replacing the IK approach, processing trajectories, and redesigning the marker end effector."
+featured_result: "Enabled repeatable robot-guided handwriting trials"
+featured_tags: ["Robotics", "IK", "Simulink", "Python", "End Effectors"]
 ---
 
 {{<youtube CnpOr5WF1XY>}}
@@ -76,7 +82,6 @@ I learned a lot about cobots, trajectory control and working in academia during 
 
 ![MainDrag](photos/IMG_2814.jpg)
 *Union and University and the Kin building where I worked (right)*
-
 
 
 

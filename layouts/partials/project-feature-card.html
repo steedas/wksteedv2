@@ -1,0 +1,19 @@
+{{ $gallery := partial "get-gallery.html" . }}
+{{ $title := .Params.featured_short_title | default .Title }}
+{{ with $gallery }}
+  <a class="project-feature-card" href="{{ .page.RelPermalink }}">
+    <figure style="background-color: {{ .color }}">
+      <img class="lazyload" width="{{ .thumbnail.Width }}" height="{{ .thumbnail.Height }}" data-src="{{ .thumbnail.RelPermalink }}" alt="{{ $title }}" />
+    </figure>
+    <div class="project-card-body">
+      <h3>{{ $title }}</h3>
+      {{ with .page.Params.featured_summary }}<p>{{ . }}</p>{{ end }}
+      {{ with .page.Params.featured_result }}<strong>{{ . }}</strong>{{ end }}
+      {{ with .page.Params.featured_tags }}
+        <ul class="tag-list" aria-label="Technical tags">
+          {{ range . }}<li>{{ . }}</li>{{ end }}
+        </ul>
+      {{ end }}
+    </div>
+  </a>
+{{ end }}

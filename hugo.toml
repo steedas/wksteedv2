@@ -28,3 +28,18 @@ ignoreLogs = ['warning-goldmark-raw-html']
     #boxSpacing = 10
     #targetRowHeight = 288
     #targetRowHeightTolerance = 0.25'
+
+[[menus.main]]
+  name = "Resume"
+  url = "/resume.pdf"
+  weight = 40
+
+[[menus.main]]
+  name = "GitHub"
+  url = "https://github.com/steedas"
+  weight = 50
+
+[[menus.main]]
+  name = "About Me"
+  url = "/big/aboutme/"
+  weight = 60

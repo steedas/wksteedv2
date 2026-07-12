@@ -2,121 +2,121 @@
 <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>About on Will Steedman</title>
-    <link>http://localhost:1313/tags/about/</link>
+    <link>https://wksteed.net/tags/about/</link>
     <description>Recent content in About on Will Steedman</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <managingEditor>steedmanwill@gmail.com (Will Steedman)</managingEditor>
     <webMaster>steedmanwill@gmail.com (Will Steedman)</webMaster>
-    <lastBuildDate>Fri, 09 Jan 2026 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:1313/tags/about/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 09 Jan 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://wksteed.net/tags/about/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Custom 1kW ESC</title>
-      <link>http://localhost:1313/big/escv0/</link>
+      <title>Quasi-Direct Drive and 3-Phase Inverter</title>
+      <link>https://wksteed.net/big/escv0/</link>
       <pubDate>Fri, 09 Jan 2026 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
-      <guid>http://localhost:1313/big/escv0/</guid>
-        <media:content url="http://localhost:1313/big/escv0/featured_hu_61f33ce62969bb85.png" type="image/jpeg"/>
+      <guid>https://wksteed.net/big/escv0/</guid>
+        <media:content url="https://wksteed.net/big/escv0/featured_hu_df726a99d003f690.png" type="image/jpeg"/>
         <description>
-          &lt;img src=&quot;http://localhost:1313/big/escv0/featured_hu_61f33ce62969bb85.png&quot; /&gt;
+          &lt;img src=&quot;https://wksteed.net/big/escv0/featured_hu_df726a99d003f690.png&quot; /&gt;
           &lt;p&gt;Driving brushless motors using a custom PCB&lt;/p&gt;
         </description></item>
     <item>
       <title>10W Three Stage Buck Convertor</title>
-      <link>http://localhost:1313/small/3stagebuck/</link>
+      <link>https://wksteed.net/small/3stagebuck/</link>
       <pubDate>Thu, 01 Jan 2026 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
-      <guid>http://localhost:1313/small/3stagebuck/</guid>
-        <media:content url="http://localhost:1313/small/3stagebuck/featured_hu_d765698459b858c2.png" type="image/jpeg"/>
+      <guid>https://wksteed.net/small/3stagebuck/</guid>
+        <media:content url="https://wksteed.net/small/3stagebuck/featured_hu_d765698459b858c2.png" type="image/jpeg"/>
         <description>
-          &lt;img src=&quot;http://localhost:1313/small/3stagebuck/featured_hu_d765698459b858c2.png&quot; /&gt;
+          &lt;img src=&quot;https://wksteed.net/small/3stagebuck/featured_hu_d765698459b858c2.png&quot; /&gt;
           &lt;p&gt;General Use Three Stage Linear Voltage Regulator&lt;/p&gt;
         </description></item>
     <item>
       <title>Turreting Treat-Launching Catapult for my Dog</title>
-      <link>http://localhost:1313/big/greenielauncher/</link>
+      <link>https://wksteed.net/big/greenielauncher/</link>
       <pubDate>Tue, 23 Sep 2025 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
-      <guid>http://localhost:1313/big/greenielauncher/</guid>
-        <media:content url="http://localhost:1313/big/greenielauncher/featured_hu_aade58c0462f84c2.jpg" type="image/jpeg"/>
+      <guid>https://wksteed.net/big/greenielauncher/</guid>
+        <media:content url="https://wksteed.net/big/greenielauncher/featured_hu_aade58c0462f84c2.jpg" type="image/jpeg"/>
         <description>
-          &lt;img src=&quot;http://localhost:1313/big/greenielauncher/featured_hu_aade58c0462f84c2.jpg&quot; /&gt;
+          &lt;img src=&quot;https://wksteed.net/big/greenielauncher/featured_hu_aade58c0462f84c2.jpg&quot; /&gt;
           &lt;p&gt;Making my dog less fat&lt;/p&gt;
         </description></item>
     <item>
       <title>Honda Canada Mfg. Open House 2025</title>
-      <link>http://localhost:1313/small/openhouse/</link>
+      <link>https://wksteed.net/small/openhouse/</link>
       <pubDate>Thu, 07 Aug 2025 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
-      <guid>http://localhost:1313/small/openhouse/</guid>
-        <media:content url="http://localhost:1313/small/openhouse/featured_hu_aa7b5376f5adf03.png" type="image/jpeg"/>
+      <guid>https://wksteed.net/small/openhouse/</guid>
+        <media:content url="https://wksteed.net/small/openhouse/featured_hu_aa7b5376f5adf03.png" type="image/jpeg"/>
         <description>
-          &lt;img src=&quot;http://localhost:1313/small/openhouse/featured_hu_aa7b5376f5adf03.png&quot; /&gt;
+          &lt;img src=&quot;https://wksteed.net/small/openhouse/featured_hu_aa7b5376f5adf03.png&quot; /&gt;
           &lt;p&gt;Assembling a model CR-V automatically&lt;/p&gt;
         </description></item>
     <item>
       <title>Instead of Bringing the Dog to the Food, Let&#39;s Bring the Food to the Dog</title>
-      <link>http://localhost:1313/small/dogfeeder/</link>
+      <link>https://wksteed.net/small/dogfeeder/</link>
       <pubDate>Mon, 07 Jul 2025 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
-      <guid>http://localhost:1313/small/dogfeeder/</guid>
-        <media:content url="http://localhost:1313/small/dogfeeder/featured_hu_7854e5f2df85f3f2.JPG" type="image/jpeg"/>
+      <guid>https://wksteed.net/small/dogfeeder/</guid>
+        <media:content url="https://wksteed.net/small/dogfeeder/featured_hu_7854e5f2df85f3f2.JPG" type="image/jpeg"/>
         <description>
-          &lt;img src=&quot;http://localhost:1313/small/dogfeeder/featured_hu_7854e5f2df85f3f2.JPG&quot; /&gt;
-          &lt;p&gt;Assembling a model CR-V automatically&lt;/p&gt;
+          &lt;img src=&quot;https://wksteed.net/small/dogfeeder/featured_hu_7854e5f2df85f3f2.JPG&quot; /&gt;
+          &lt;p&gt;For an esteemed pet&lt;/p&gt;
         </description></item>
     <item>
       <title>Sensorimotor Exploration Lab: Hand Writing Robot for Experimentation and Physical Rehab</title>
-      <link>http://localhost:1313/big/senmolab/</link>
+      <link>https://wksteed.net/big/senmolab/</link>
       <pubDate>Mon, 23 Jun 2025 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
-      <guid>http://localhost:1313/big/senmolab/</guid>
-        <media:content url="http://localhost:1313/big/senmolab/featured_hu_bd57dfdfa2e280e4.png" type="image/jpeg"/>
+      <guid>https://wksteed.net/big/senmolab/</guid>
+        <media:content url="https://wksteed.net/big/senmolab/featured_hu_bd57dfdfa2e280e4.png" type="image/jpeg"/>
         <description>
-          &lt;img src=&quot;http://localhost:1313/big/senmolab/featured_hu_bd57dfdfa2e280e4.png&quot; /&gt;
+          &lt;img src=&quot;https://wksteed.net/big/senmolab/featured_hu_bd57dfdfa2e280e4.png&quot; /&gt;
           &lt;p&gt;Overcoming challenges to make a robotic scribe&lt;/p&gt;
         </description></item>
     <item>
       <title>VEX Robotics Worlds 2025: Managing Complexity in Mechanical Design</title>
-      <link>http://localhost:1313/big/vexworlds2025/</link>
+      <link>https://wksteed.net/big/vexworlds2025/</link>
       <pubDate>Fri, 23 May 2025 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
-      <guid>http://localhost:1313/big/vexworlds2025/</guid>
-        <media:content url="http://localhost:1313/big/vexworlds2025/featured_hu_1954b99414d38507.JPG" type="image/jpeg"/>
+      <guid>https://wksteed.net/big/vexworlds2025/</guid>
+        <media:content url="https://wksteed.net/big/vexworlds2025/featured_hu_1954b99414d38507.JPG" type="image/jpeg"/>
         <description>
-          &lt;img src=&quot;http://localhost:1313/big/vexworlds2025/featured_hu_1954b99414d38507.JPG&quot; /&gt;
+          &lt;img src=&quot;https://wksteed.net/big/vexworlds2025/featured_hu_1954b99414d38507.JPG&quot; /&gt;
           &lt;p&gt;Building complicated robots fast&lt;/p&gt;
         </description></item>
     <item>
       <title>VEX Robotics Qualification 2025: Striving for Consistency</title>
-      <link>http://localhost:1313/small/vexhsqual/</link>
+      <link>https://wksteed.net/small/vexhsqual/</link>
       <pubDate>Sun, 23 Mar 2025 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
-      <guid>http://localhost:1313/small/vexhsqual/</guid>
-        <media:content url="http://localhost:1313/small/vexhsqual/featured_hu_cb216981edf7a750.jpg" type="image/jpeg"/>
+      <guid>https://wksteed.net/small/vexhsqual/</guid>
+        <media:content url="https://wksteed.net/small/vexhsqual/featured_hu_cb216981edf7a750.jpg" type="image/jpeg"/>
         <description>
-          &lt;img src=&quot;http://localhost:1313/small/vexhsqual/featured_hu_cb216981edf7a750.jpg&quot; /&gt;
+          &lt;img src=&quot;https://wksteed.net/small/vexhsqual/featured_hu_cb216981edf7a750.jpg&quot; /&gt;
           &lt;p&gt;Striving for consistency with robot mechanical design&lt;/p&gt;
         </description></item>
     <item>
       <title>Ingenuity Labs: Characterizing VR Headset Performance with Cobots</title>
-      <link>http://localhost:1313/big/vrhandtracking/</link>
+      <link>https://wksteed.net/big/vrhandtracking/</link>
       <pubDate>Fri, 23 Aug 2024 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
-      <guid>http://localhost:1313/big/vrhandtracking/</guid>
-        <media:content url="http://localhost:1313/big/vrhandtracking/featured_hu_d04ace63201ebcb7.png" type="image/jpeg"/>
+      <guid>https://wksteed.net/big/vrhandtracking/</guid>
+        <media:content url="https://wksteed.net/big/vrhandtracking/featured_hu_d04ace63201ebcb7.png" type="image/jpeg"/>
         <description>
-          &lt;img src=&quot;http://localhost:1313/big/vrhandtracking/featured_hu_d04ace63201ebcb7.png&quot; /&gt;
+          &lt;img src=&quot;https://wksteed.net/big/vrhandtracking/featured_hu_d04ace63201ebcb7.png&quot; /&gt;
           &lt;p&gt;Using a KUKA cobot as a tool for designing repeatable hand-tracking experiments&lt;/p&gt;
         </description></item>
     <item>
       <title>Preparing Snow Cones Using a Robot Arm</title>
-      <link>http://localhost:1313/small/snowcone/</link>
+      <link>https://wksteed.net/small/snowcone/</link>
       <pubDate>Wed, 07 Aug 2024 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
-      <guid>http://localhost:1313/small/snowcone/</guid>
-        <media:content url="http://localhost:1313/small/snowcone/featured_hu_5f528c748a3daacf.png" type="image/jpeg"/>
+      <guid>https://wksteed.net/small/snowcone/</guid>
+        <media:content url="https://wksteed.net/small/snowcone/featured_hu_5f528c748a3daacf.png" type="image/jpeg"/>
         <description>
-          &lt;img src=&quot;http://localhost:1313/small/snowcone/featured_hu_5f528c748a3daacf.png&quot; /&gt;
+          &lt;img src=&quot;https://wksteed.net/small/snowcone/featured_hu_5f528c748a3daacf.png&quot; /&gt;
           &lt;p&gt;During my time at Ingenuity Labs, I helped create a cell capable of making a snow cone for guests at the RAIS 2024 conference&lt;/p&gt;
         </description></item>
     <item>
       <title>Fail-Proofing Mechanisms for Wheeled Robots</title>
-      <link>http://localhost:1313/small/vexoverunder/</link>
+      <link>https://wksteed.net/small/vexoverunder/</link>
       <pubDate>Sat, 11 May 2024 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
-      <guid>http://localhost:1313/small/vexoverunder/</guid>
-        <media:content url="http://localhost:1313/small/vexoverunder/featured3_hu_bfd33888bcdd5889.jpg" type="image/jpeg"/>
+      <guid>https://wksteed.net/small/vexoverunder/</guid>
+        <media:content url="https://wksteed.net/small/vexoverunder/featured3_hu_bfd33888bcdd5889.jpg" type="image/jpeg"/>
         <description>
-          &lt;img src=&quot;http://localhost:1313/small/vexoverunder/featured3_hu_bfd33888bcdd5889.jpg&quot; /&gt;
+          &lt;img src=&quot;https://wksteed.net/small/vexoverunder/featured3_hu_bfd33888bcdd5889.jpg&quot; /&gt;
           &lt;p&gt;Year 1 of VEX Robotics&lt;/p&gt;
         </description></item>
   </channel>

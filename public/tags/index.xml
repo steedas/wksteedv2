@@ -2,32 +2,32 @@
 <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Tags on Will Steedman</title>
-    <link>http://localhost:1313/tags/</link>
+    <link>https://wksteed.net/tags/</link>
     <description>Recent content in Tags on Will Steedman</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <managingEditor>steedmanwill@gmail.com (Will Steedman)</managingEditor>
     <webMaster>steedmanwill@gmail.com (Will Steedman)</webMaster>
-    <lastBuildDate>Fri, 09 Jan 2026 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:1313/tags/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 09 Jan 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://wksteed.net/tags/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>About</title>
-      <link>http://localhost:1313/tags/about/</link>
+      <link>https://wksteed.net/tags/about/</link>
       <pubDate>Fri, 09 Jan 2026 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
-      <guid>http://localhost:1313/tags/about/</guid><description>&lt;no value&gt;</description></item>
+      <guid>https://wksteed.net/tags/about/</guid><description>&lt;no value&gt;</description></item>
     <item>
       <title>First</title>
-      <link>http://localhost:1313/tags/first/</link>
+      <link>https://wksteed.net/tags/first/</link>
       <pubDate>Fri, 09 Jan 2026 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
-      <guid>http://localhost:1313/tags/first/</guid><description>&lt;no value&gt;</description></item>
+      <guid>https://wksteed.net/tags/first/</guid><description>&lt;no value&gt;</description></item>
     <item>
       <title>New</title>
-      <link>http://localhost:1313/tags/new/</link>
+      <link>https://wksteed.net/tags/new/</link>
       <pubDate>Fri, 09 Jan 2026 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
-      <guid>http://localhost:1313/tags/new/</guid><description>&lt;no value&gt;</description></item>
+      <guid>https://wksteed.net/tags/new/</guid><description>&lt;no value&gt;</description></item>
     <item>
       <title>Welcome</title>
-      <link>http://localhost:1313/tags/welcome/</link>
+      <link>https://wksteed.net/tags/welcome/</link>
       <pubDate>Fri, 09 Jan 2026 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
-      <guid>http://localhost:1313/tags/welcome/</guid><description>&lt;no value&gt;</description></item>
+      <guid>https://wksteed.net/tags/welcome/</guid><description>&lt;no value&gt;</description></item>
   </channel>
 </rss>

@@ -1,6 +1,12 @@
 ---
 title: "Designing a 3D Printed Robot Arm to Clean My Room"
 date: 2023-12-29
+homepage_featured: true
+featured_rank: 3
+featured_short_title: "3D-Printed Robot Arm"
+featured_summary: "Designed, built, wired, and programmed a four degree-of-freedom robot arm with a half-meter workspace, stepper actuation, homing, and basic kinematics."
+featured_result: "2 kg payload prototype with custom mechanical and electrical integration"
+featured_tags: ["SolidWorks", "Kinematics", "Stepper Motors", "CAD", "Fabrication"]
 ---
 
 ![CADIso](photos/CADIso.png)
@@ -100,6 +106,5 @@ I learned a lot from this project! I have been reading [Robot Modelling and Cont
 {{<youtube ScoGvFjFqGs>}}
 
 ---
-
 
 

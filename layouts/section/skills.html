@@ -1,0 +1,37 @@
+{{ define "main" }}
+  <section class="page-intro">
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.Description }}<p>{{ . }}</p>{{ end }}
+  </section>
+
+  {{ $skills := slice
+    (dict "category" "Electronics" "skill" "Mixed-signal and power PCB design" "detail" "Custom motor controller, three-stage buck converter, CAN interfaces, current and voltage sensing, schematic/layout iteration, and board bring-up." "page" "Big/escv0" "image" "images/topcircuit.png")
+    (dict "category" "Embedded" "skill" "Microcontroller control systems" "detail" "STM32, Arduino, Teensy, stepper drivers, sensors, limit switches, encoder feedback, PWM control, and system state machines." "page" "Big/greenielauncher" "image" "images/Schematic.png")
+    (dict "category" "Mechanical" "skill" "Mechanism and actuator design" "detail" "Robot arms, belt transmissions, lead screws, differential turrets, climbing systems, end effectors, and modular 3D-printed assemblies." "page" "Big/goosev1" "image" "photos/CADIso.png")
+    (dict "category" "Robotics" "skill" "Kinematics and manipulator integration" "detail" "Forward/inverse kinematics, Jacobian methods, trajectory generation, cobot integration, and repeatable robot-guided experiments." "page" "Big/senmolab" "image" "featured.png")
+    (dict "category" "Fabrication" "skill" "CNC and additive manufacturing" "detail" "Designed parts for CNC machining, 3D printing, assembly, tolerance tuning, repairability, and fast competition iteration." "page" "Big/vexworlds2025" "image" "photos/CNC.png")
+    (dict "category" "Validation" "skill" "Testing, debugging, and measurement" "detail" "Oscilloscope measurements, power-supply ripple tests, robot reliability testing, experimental repeatability, and design revisions from failures." "page" "Small/3stagebuck" "image" "photos/results.png")
+  }}
+
+  <section class="skills-grid">
+    {{ range $skills }}
+      {{ $item := . }}
+      {{ $project := site.GetPage "page" .page }}
+      {{ $img := "" }}
+      {{ with $project }}{{ $img = .Resources.GetMatch $item.image }}{{ end }}
+      {{ $thumb := "" }}
+      {{ with $img }}{{ $thumb = .Filter (slice images.AutoOrient (images.Process "fill 760x480 center")) }}{{ end }}
+      <article class="skill-card">
+        {{ with $thumb }}
+          <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $item.skill }}" />
+        {{ end }}
+        <div>
+          <span>{{ $item.category }}</span>
+          <h2>{{ $item.skill }}</h2>
+          <p>{{ $item.detail }}</p>
+          {{ with $project }}<a href="{{ .RelPermalink }}">Related project</a>{{ end }}
+        </div>
+      </article>
+    {{ end }}
+  </section>
+{{ end }}

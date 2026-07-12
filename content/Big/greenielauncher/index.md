@@ -4,6 +4,12 @@ date: 2025-09-23
 summary: "Using a KUKA cobot as a tool for designing repeatable hand-tracking experiments"
 description: "Making my dog less fat"
 tags: ["welcome", "new", "about", "first"]
+homepage_featured: true
+featured_rank: 5
+featured_short_title: "Automated Treat Launcher"
+featured_summary: "Built an electromechanical dispenser with a lead-screw elevator, differential turret, servos, sensors, jam detection, and custom PCB wiring."
+featured_result: "Autonomous daily dispensing cycle with fault detection"
+featured_tags: ["Onshape", "Embedded", "Sensors", "Mechanisms", "KiCad"]
 ---
 
 ![Total](images/isov2.png)
@@ -150,7 +156,6 @@ Greenies would get stuck on the lip in the green box:
 I wasn't able to detail all of the challenges that I had with the project here, but I was fortunate to have enough time to solve all of the biggest ones. I spent so much time on it that my year-end summary with ChatGPT was literally just this project. This was a fun learning experience and I'm looking forward to the next one!
 
 ![Catapult Test Fit](images/GLGPT.png)
-
 
 
 

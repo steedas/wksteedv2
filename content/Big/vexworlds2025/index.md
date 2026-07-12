@@ -4,6 +4,12 @@ date: 2025-05-23
 summary: "Using a KUKA cobot as a tool for designing repeatable hand-tracking experiments"
 description: "Building complicated robots fast"
 tags: ["welcome", "new", "about", "first"]
+homepage_featured: true
+featured_rank: 4
+featured_short_title: "VEX Robotics Hardware Leadership"
+featured_summary: "Directed mechanical development for competitive VEX U robots with custom climbing, scoring, drivetrain, sensor, and CNC-machined subsystems."
+featured_result: "12 awards, AI Skills World Champions, and Worlds Build Award"
+featured_tags: ["Onshape", "Mechanisms", "CNC", "Team Leadership", "Testing"]
 ---
 
 ![Mecha](photos/Diagramof24.jpg)
@@ -97,6 +103,5 @@ I am proud of our team for all of their hard work in designing and testing our r
 
 ![Sun](photos/IMG_3081.jpg)
 *Sunrise in Kingston after late-night building*
-
 
 

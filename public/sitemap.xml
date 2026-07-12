@@ -2,72 +2,76 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>http://localhost:1313/tags/about/</loc>
+    <loc>https://wksteed.net/tags/about/</loc>
     <lastmod>2026-01-09T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/big/</loc>
+    <loc>https://wksteed.net/big/</loc>
     <lastmod>2026-01-09T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/big/escv0/</loc>
+    <loc>https://wksteed.net/tags/first/</loc>
     <lastmod>2026-01-09T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/first/</loc>
+    <loc>https://wksteed.net/tags/new/</loc>
     <lastmod>2026-01-09T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/new/</loc>
+    <loc>https://wksteed.net/big/escv0/</loc>
     <lastmod>2026-01-09T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/</loc>
+    <loc>https://wksteed.net/tags/</loc>
     <lastmod>2026-01-09T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/welcome/</loc>
+    <loc>https://wksteed.net/tags/welcome/</loc>
     <lastmod>2026-01-09T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/</loc>
+    <loc>https://wksteed.net/</loc>
     <lastmod>2026-01-09T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/small/3stagebuck/</loc>
+    <loc>https://wksteed.net/small/3stagebuck/</loc>
     <lastmod>2026-01-01T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/small/</loc>
+    <loc>https://wksteed.net/small/</loc>
     <lastmod>2026-01-01T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/big/greenielauncher/</loc>
+    <loc>https://wksteed.net/big/greenielauncher/</loc>
     <lastmod>2025-09-23T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/small/openhouse/</loc>
+    <loc>https://wksteed.net/small/openhouse/</loc>
     <lastmod>2025-08-07T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/small/dogfeeder/</loc>
+    <loc>https://wksteed.net/small/dogfeeder/</loc>
     <lastmod>2025-07-07T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/big/senmolab/</loc>
+    <loc>https://wksteed.net/big/senmolab/</loc>
     <lastmod>2025-06-23T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/big/vexworlds2025/</loc>
+    <loc>https://wksteed.net/big/vexworlds2025/</loc>
     <lastmod>2025-05-23T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/small/vexhsqual/</loc>
+    <loc>https://wksteed.net/small/vexhsqual/</loc>
     <lastmod>2025-03-23T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/big/vrhandtracking/</loc>
+    <loc>https://wksteed.net/big/vrhandtracking/</loc>
     <lastmod>2024-08-23T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/small/snowcone/</loc>
+    <loc>https://wksteed.net/small/snowcone/</loc>
     <lastmod>2024-08-07T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/small/vexoverunder/</loc>
+    <loc>https://wksteed.net/small/vexoverunder/</loc>
     <lastmod>2024-05-11T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/big/goosev1/</loc>
+    <loc>https://wksteed.net/big/goosev1/</loc>
     <lastmod>2023-12-29T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/big/bajahubs/</loc>
+    <loc>https://wksteed.net/big/bajahubs/</loc>
     <lastmod>2023-05-22T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/big/aboutme/</loc>
+    <loc>https://wksteed.net/big/aboutme/</loc>
     <lastmod>2022-03-08T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/categories/</loc>
+    <loc>https://wksteed.net/projects/</loc>
+  </url><url>
+    <loc>https://wksteed.net/categories/</loc>
+  </url><url>
+    <loc>https://wksteed.net/skills/</loc>
   </url>
 </urlset>

@@ -5,6 +5,12 @@ description: "Assembling a model CR-V automatically"
 summary: "Using robotics to help in the kitchen"
 tags: ["welcome", "new", "about", "first"]
 showDate: true
+homepage_featured: true
+featured_rank: 7
+featured_short_title: "Honda Open House Robot Demo"
+featured_summary: "Helped design a magnetic rack-and-pinion end effector for a UR cobot demo that automatically assembled a 3D-printed CR-V model."
+featured_result: "100% success rate during demo day with team integration"
+featured_tags: ["UR10e", "End Effectors", "Arduino", "3D Printing", "Automation"]
 ---
 
 Tailgate Install
@@ -42,7 +48,6 @@ Courtesy of my number one source ChatGPT
 Picking/placing the part on the was done using ARUCO tags to detect where the car part is relative to the robot, and then move towards it to try and pick it up. Using the unique ID on the ARUCO tag, we could differentiate between a hood, tailgate, front/rear doors, etc... My teammates worked on the robot controls and had an 100% success rate during demo day.
 
 ![Aruco](photos/marker42.png)
-
 
 
 
