@@ -1,6 +1,6 @@
 {{ define "main" }}
   {{ $github := site.Params.socialIcons.github | default "https://github.com/steedas" }}
-  {{ $about := site.GetPage "page" "Big/aboutme" }}
+  {{ $about := site.GetPage "page" "aboutme" }}
   {{ $portrait := "" }}
   {{ with $about }}
     {{ $portrait = .Resources.GetMatch "images/portrait_2026.jpg" | default (.Resources.GetMatch "images/portrait2.jpeg") | default (.Resources.GetMatch "images/dirty3.jpg") }}

@@ -7,7 +7,7 @@
   <section class="featured-projects compact">
     <div class="section-heading">
       <h2>Featured</h2>
-      <a href="{{ "/" | relURL }}#featured-projects">Homepage selection</a>
+      <a href="{{ "/" | relURL }}#featured-projects">Homepage</a>
     </div>
     <div class="project-grid">
       {{ range first 8 (sort (where site.RegularPages "Params.homepage_featured" true) "Params.featured_rank" "asc") }}
@@ -23,12 +23,8 @@
     <div class="gallery-wrapper">
       <div class="gallery-container">
         <section class="galleries">
-          {{ $big := site.GetPage "section" "Big" }}
-          {{ range where $big.Pages "Params.private" "ne" true }}
-            {{ partial "album-card.html" . }}
-          {{ end }}
-          {{ $small := site.GetPage "section" "Small" }}
-          {{ range where $small.Pages "Params.private" "ne" true }}
+          {{ $projects := site.GetPage "section" "projects" }}
+          {{ range where $projects.Pages "Params.private" "ne" true }}
             {{ partial "album-card.html" . }}
           {{ end }}
         </section>

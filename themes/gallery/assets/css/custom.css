@@ -41,19 +41,23 @@
 
 .interest-line strong {
   position: relative;
-  display: inline-grid;
+  display: inline-block;
   min-width: 15.5rem;
+  min-height: 1.4em;
   color: var(--text-1);
   font-weight: 800;
   text-align: center;
 }
 
 .interest-line strong span {
-  grid-area: 1 / 1;
+  position: absolute;
+  inset: 0;
   opacity: 0;
   transform: translateY(0.45rem);
   animation-duration: 10s;
+  animation-timing-function: linear;
   animation-iteration-count: infinite;
+  animation-fill-mode: both;
 }
 
 .interest-line strong span:nth-child(1) {
@@ -378,25 +382,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .interest-line strong {
-    display: inline;
-    min-width: 0;
-    text-align: center;
-  }
-
-  .interest-line strong span {
-    position: static;
-    display: none;
-    opacity: 1;
-    transform: none;
-    animation: none;
-  }
-
-  .interest-line strong span:first-child {
-    display: inline;
-  }
-}
 
 @media (min-width: 1040px) {
   .project-grid {
