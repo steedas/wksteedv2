@@ -48,7 +48,7 @@
       <a href="{{ "projects/" | relURL }}">View all projects</a>
     </div>
     <div class="project-grid">
-      {{ range first 8 (sort (where site.RegularPages "Params.homepage_featured" true) "Params.featured_rank" "asc") }}
+      {{ range first 6 (sort (where site.RegularPages "Params.homepage_featured" true) "Params.featured_rank" "asc") }}
         {{ partial "project-feature-card.html" . }}
       {{ end }}
     </div>

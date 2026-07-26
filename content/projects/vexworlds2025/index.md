@@ -1,29 +1,32 @@
 ---
 title: "VEX Robotics Worlds 2025: Managing Complexity in Mechanical Design"
 date: 2025-05-23
-summary: "Using a KUKA cobot as a tool for designing repeatable hand-tracking experiments"
+summary: "Leading the mechanical development of two award-winning VEX U robots"
 description: "Building complicated robots fast"
 tags: ["welcome", "new", "about", "first"]
 homepage_featured: true
-featured_rank: 4
+featured_rank: 5
 featured_short_title: "VEX Robotics Hardware Leadership"
+overview_video: "u0Kd9gK6MIQ"
 featured_summary: "Directed mechanical development for competitive VEX U robots with custom climbing, scoring, drivetrain, sensor, and CNC-machined subsystems."
 featured_result: "12 awards, AI Skills World Champions, and Worlds Build Award"
 featured_tags: ["Onshape", "Mechanisms", "CNC", "Team Leadership", "Testing"]
+card_highlights:
+  - "Directed mechanical development for two complex VEX U Worlds robots."
+  - "Delivered custom climbing, scoring, drivetrain, sensor, and CNC-machined subsystems."
+  - "Won 12 awards, the Worlds Build Award, and the AI Skills World Championship."
 ---
 
 ![Mecha](photos/Diagramof24.jpg)
 
-This post explains the second half of my year directing the mechanical design of the Queen's VEX Robotics Team. At QVEX, we compete in the VEX U Robotics Competition, where we travel to different universities around the world to play in a 2v2 robotics game that changes every year. This years game was called High Stakes; the main challenges were to score rings on stakes (each ring is worth points) and climb your robot up a 3ft tall ladder (the higher you go the more points you get). In 8 months we built __four robots, won 12 awards at 6 tournaments around North America, developed off-META mechanical systems that have never been pulled off before in VEX's history and were named the VEX AI Skills World Champions.__
+This post covers the second half of my year directing mechanical design for the Queen's VEX Robotics Team. QVEX competes in a two-vs-two university robotics game that changes every year. The 2024–2025 game, High Stakes, challenged teams to score rings on stakes and climb a three-foot ladder. In eight months, we built **four robots, won 12 awards at six tournaments across North America, developed unconventional mechanisms, and became the VEX AI Skills World Champions.**
 
-### What We Built:
+### What We Built
 
-From February to May we built two robots; one is a differential-swerve PTO (power take off) robot that can climb up the center ladder. The other is a conventional tank drive built for speed. The point of these robots is to intake rings off of the ground and score them on stakes. They also operate autonomously in the 30 second autonomous period at the start of the match -- we use complex localization algorithms so the robots know where they are on the field. We feature custom PCB design to gather data from our onboard LiDARS, IMUs and cameras to help localize us on the field. This video from Pits N' Parts explains our robots in detail.
-
-{{<youtube u0Kd9gK6MIQ>}}
+From February to May, we built two robots. One used a differential-swerve drivetrain with a power take-off (PTO) that redirected drivetrain power into a ladder-climbing mechanism. The other used a conventional tank drivetrain optimized for speed. Both collected rings from the floor and scored them on stakes. During the 30-second autonomous period, onboard LiDARs, IMUs, cameras, and custom sensor PCBs supported field localization. The Pits N' Parts overview video above explains the robots in detail.
 
 
-Here is our climbing robot making it all the way up the ladder for the first time. We divert the power from our drivetrain through a PTO that drives a cascading lift that pulls us up and down the ladder. We spent a lot of time working on this system and to see it work for the first time was an amazing feeling.
+Here is the climbing robot reaching the top of the ladder for the first time. The PTO redirects drivetrain power into a cascading lift that raises and lowers the robot.
 
 {{<youtube yVdXrw7podE>}}
 
@@ -32,17 +35,17 @@ It is customary to make a reveal video for your robots, so here is ours:
 
 {{<youtube gwJQ0-WaGBs>}}
 
-Here is an example match we played at the world championships. We ended up being disqualified from this match for interfering with the other team's climb but it showcases what our robots can do.
+This World Championship match showcases both robots, although our alliance was disqualified for interfering with the opposing team's climb.
 
 {{<youtube G5b_peQi3Zk>}}
 
-Here is a diagram of the 24" robot in CAD. We use OnShape for its VCS and collaboration features.
+Here is the 24-inch robot in CAD. We use Onshape for its version-control and collaboration features.
 
 ![Mecha](photos/Diagramof24.jpg)
 
-As you can see, there are a lot of features. It was important to manage the complexity by staying organized and on the same page as everyone on the team.
+Managing the number of interacting subsystems required clear interface definitions and regular communication across the team.
 
-We did a significant amount of testing to make our robots reliable; here are some examples
+We performed extensive subsystem and full-robot testing to improve reliability:
 
 {{<youtube Qzl7bENZBUk>}}
 *HTD5M Belt Scoring Testing*
@@ -57,51 +60,49 @@ We did a significant amount of testing to make our robots reliable; here are som
 *Full Scoring Test*
 
 
-### How we made it:
+### How We Made It
 
-We are limited by the VEX U Rules to certain sensors, actuators and materials. We are required to use VEX motors (which are small DC motors with an encoder), most VEX Sensors (although we can use some of our own, like LiDARs) and are restricted to some materials. Our construction is a mix of 3D-printed PLA+ components and CNC-machined polycarbonate and 6061 aluminum.
+The VEX U rules restrict the available sensors, actuators, and materials. Teams must use VEX motors—small DC gearmotors with encoders—and most sensors must come from the VEX ecosystem, although devices such as LiDARs are permitted. Our robots combined 3D-printed PLA+ parts with CNC-machined polycarbonate and 6061 aluminum.
 
-This year the team got a CNC machine for the first time. This allowed us to expand our design capabilities and rapidly produce high strength parts.
+The team's first CNC router expanded our design capabilities and allowed us to produce high-strength parts quickly.
 
 ![CNC](photos/CNC.png)
-*Some polycarbonate frame pieces we CNC machined. If braced properly along the thin axis, polycarbonate can be exceptionally strong and impact resistant. We use it in scenarios where 6061 isn't necessary but more strength is required than a standard PLA print*
+*CNC-machined polycarbonate frame parts. When properly braced, polycarbonate provides excellent strength and impact resistance where PLA is insufficient but aluminum is unnecessary.*
 
-A lot of our parts are 3D-printed. We used this manufacturing method for scenarios where we needed super unique geometry that had to be somewhat strong. A good example of a good application of 3D printing was these double jointed intake ramps that we tried. The bottom joint of the ramp had to fit together with the top half of the ramp; this meant we needed a cutout in the bottom joint that would be hard to do with a CNC machine.
+We used 3D printing for complex geometry that still needed moderate strength. These double-jointed intake ramps are one example: the lower joint needed a cutout that interlocked with the upper ramp and would have been difficult to machine on our CNC router.
 
 {{<youtube 9vgiFXOr3lA>}}
-*The white ramps are made out of PLA and need to both have unique geometry and be strong enough to take impact from the side of the ladder*
+*The white PLA ramps combine complex geometry with enough strength to withstand impacts from the ladder.*
 
-Here are some aluminum hooks we made for our climb. We initially tried with polycarbonate but had too much deflection, so we went with 6061 and got good results.
+These ladder hooks were initially machined from polycarbonate, but excessive deflection led us to switch to 6061 aluminum.
 
 ![Hooks](photos/cropped-hooks2.png)
 
-I learned a lot about CNCing -- making GCode from 3D Models, setting zero positions and proper offsets, the importance of managing waste with a vacuum, and so on. I also learned how not to set feeds and speeds...
+This season taught me how to generate G-code from 3D models, set work offsets and zero positions, manage chips with dust collection, and select appropriate feeds and speeds.
 
 ![Bad](photos/feedfail.png)
 
 
-### What we learned:
+### What We Learned
 
-My main three takeaways from this season are that ideas are more important than execution in prototyping/design, proper hardware and material selection is key and that you need good CAD habits to do well.
+My three main takeaways were the importance of concept selection, material choice, and disciplined CAD practices.
 
-Ideas are king when trying to solve a problem. It really sucks when you spend 3 weeks on the wrong design just to realize that there was a simpler and more effective way. We tried to spend more time brainstorming this year to get the right idea. And if not enough info was known to make a decision, some really quick prototypes can be all you need to make the right choice.
+Strong execution cannot rescue the wrong concept. We spent more time comparing ideas before committing to detailed design, using quick prototypes whenever we lacked enough information to make a confident decision.
 
-Knowing when to use what material is a super big skill in mechanical design. I would always just 3D print stuff when I started doing mechanical design, but I learned a lot from others about how we can use other materials to make things stronger and lighter, or for cheaper. Also, I learned that friction is an opp and that bearings and idlers must be used to exterminate it.
+Material selection also became a central part of the design process. Instead of defaulting to 3D printing, we selected PLA, polycarbonate, or aluminum based on geometry, strength, stiffness, mass, and cost. Bearings and idlers also helped control friction in heavily loaded mechanisms.
 
-I made hundreds of parts this year and I would rarely properly dimension them. I figured it was quicker to just re-do a sketch than to fully define it. When you produce so many parts, however, and you mess it all up really bad, it becomes impossible to re-do everything from scratch. I have learned the importance of properly defining my sketches and will never go back to the dark side(I hope).
+Early in the season, I often left sketches underdefined because rebuilding one seemed faster than constraining it properly. That approach failed as the assembly grew to hundreds of parts. Fully defining sketches and building stable references made later changes far more manageable.
 
-### What we accomplished:
+### What We Accomplished
 
 This year we won 12 awards in total, including being named the Canadian Skills Champions and the VEX AI World Skills Champions.
 
 ![Award1](photos/Awards.png)
 
-I am proud of our team for all of their hard work in designing and testing our robots -- out of 100 teams, we were recognized with the World Championship Build Award for having robots that were "exceptionally well-constructed with high durability, attention to detail, and reliability".
+I am proud of the team's work designing and testing these robots. Among 100 teams, we received the World Championship Build Award for construction quality, durability, attention to detail, and reliability.
 
 ![Award2](photos/fullphoto.png)
-*Our qualification robots and their results* 
+*Our qualification robots and their results*
 
 ![Sun](photos/IMG_3081.jpg)
 *Sunrise in Kingston after late-night building*
-
-

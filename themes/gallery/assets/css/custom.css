@@ -273,6 +273,20 @@
   line-height: 1.55;
 }
 
+.project-highlight-list {
+  display: grid;
+  gap: 0.55rem;
+  padding-left: 1.15rem;
+  color: var(--text-2);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  list-style: disc;
+}
+
+.project-highlight-list li::marker {
+  color: var(--text-1);
+}
+
 .project-card-body strong {
   color: var(--text-1);
   font-size: 0.92rem;
@@ -385,7 +399,7 @@
 
 @media (min-width: 1040px) {
   .project-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .skills-grid {

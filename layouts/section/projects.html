@@ -4,18 +4,6 @@
     {{ with .Params.Description }}<p>{{ . }}</p>{{ end }}
   </section>
 
-  <section class="featured-projects compact">
-    <div class="section-heading">
-      <h2>Featured</h2>
-      <a href="{{ "/" | relURL }}#featured-projects">Homepage</a>
-    </div>
-    <div class="project-grid">
-      {{ range first 8 (sort (where site.RegularPages "Params.homepage_featured" true) "Params.featured_rank" "asc") }}
-        {{ partial "project-feature-card.html" . }}
-      {{ end }}
-    </div>
-  </section>
-
   <section class="all-projects">
     <div class="section-heading">
       <h2>All Projects</h2>

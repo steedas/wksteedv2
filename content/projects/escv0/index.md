@@ -5,15 +5,19 @@ description: "Driving brushless motors using a custom PCB"
 tags: ["welcome", "new", "about", "first"]
 homepage_featured: true
 featured_rank: 1
-featured_short_title: "Custom BLDC Motor Actuator"
+featured_short_title: "Custom 1 kW BLDC Actuator"
+overview_video: "fw3Frv8JM9E"
 featured_summary: "Designed and assembled a custom STM32 motor-control PCB for three-phase BLDC actuation, encoder feedback, current sensing, CAN communication, and regenerative overvoltage protection."
 featured_result: "Four-layer inverter hardware and 3D-printed cycloidal gearbox through multiple PCB revisions"
-featured_tags: ["KiCad", "STM32", "BLDC", "CAN", "Power Electronics"]
+featured_tags: ["KiCad", "STM32", "BLDC", "CAN", "Power Electronics", "Onshape"]
+card_highlights:
+  - "Designed a four-layer STM32 inverter for three-phase BLDC motor control."
+  - "Integrated encoder feedback, current sensing, CAN, and regenerative overvoltage protection."
+  - "Built a modular 19:1 cycloidal gearbox and iterated through multiple PCB revisions."
 ---
 
 {{<youtube QQQ6x_gYWPg>}}
 Speed Control Test with 19:1 Cycloidal Gearbox
-
 
 {{<youtube cvpoDrAHh-k>}}
 Space Vector PWM Implemented
@@ -27,12 +31,12 @@ Exploded view of the cycloidal gearbox
 
 ### Why?
 
-I made a custom ESC to better understand 3-phase motors and how they are driven. 3-phase motors are everywhere and are the go-to for precision robotic actuators. I'm currently testing with iteration #4 of the PCB.
+I designed a custom ESC to better understand three-phase motors and their control. These motors are widely used in precision robotic actuators. I am currently testing the fourth PCB revision.
 
-I also made a modular cycloidal gearbox and housing for the actuator -- I intend to use these actuators for robotics projects in the future.
+I also designed a modular cycloidal gearbox and housing so the actuator can be reused in future robotics projects.
 
 ![V3](images/V3-Real.png)
-Version 3 - had problems with buck convertor
+Version 3 — buck-converter problems
 
 ![V2](images/V2.png)
 Version 2 - had layout problems
@@ -42,7 +46,7 @@ Version 1 - missing critical components
 
 ### What?
 
-I made a 2-sided, 4 layer board using KiCAD and had it made/assembled using JLCPCB. It has encoder communication support via I2C and SPI, CAN/UART support for talking to a MCU, a brake resistor circuit for overvoltage protection, and current/voltage monitoring. I am still measuring exactly how much it can power it can handle, but I know for sure it can do up to 1kW.
+I designed a two-sided, four-layer board in KiCad and had it fabricated and assembled by JLCPCB. It supports encoder communication over I2C and SPI, CAN and UART communication with an external MCU, regenerative overvoltage protection through a brake-resistor circuit, and current and voltage monitoring. Testing has confirmed operation up to 1 kW, although I am still characterizing its full power limits.
 
 
 ### How?
@@ -50,29 +54,29 @@ I made a 2-sided, 4 layer board using KiCAD and had it made/assembled using JLCP
 
 ### Electrical Design
 
-I designed the board in KiCAD. I spend a lot of time looking at datasheets and other peoples work.
+I designed the board in KiCad using component datasheets and reference designs from other engineers.
 
 ![top](images/topcircuit.png)
-3 Stage Buck Convertor and Connectors
+Three-stage buck converter and connectors
 
 ![bottom](images/bottomcircuit.png)
 MCU, Gate Drive, Overvoltage and CAN IC circuits
 
 ### Mechanical Design
 
-I built the design in Onshape. It features two cycloidal disks 180 degrees out of phase to reduce vibrations. I useds bearings on every surface I could to reduce friction.
+I designed the mechanical assembly in Onshape. It uses two cycloidal disks positioned 180 degrees out of phase to reduce vibration, with bearings at each rotating interface to reduce friction.
 
 ![exploded](images/exploded.png)
 Exploded view
 
 ![general](images/generalized.png)
 
-All of the parameters are adjustable. My idea was to make the design very generalized so you can use different motors, gear ratios and output screw hole patterns.
+The key dimensions are parameterized so the design can accommodate different motors, gear ratios, and output bolt patterns.
 
 ![section](images/Section.png)
 Section view
 
-The longest part of the design has been getting the tolerances right -- tolerances impact efficiency and backlash a lot so I tried to spend more time to dial them in as best as I could.
+Tuning the tolerances required the most iteration because they directly affect efficiency and backlash.
 
 ![backmotor](images/IMG_3846.jpg)
 Back motor mount install
@@ -84,7 +88,7 @@ Pin install
 PCB install
 
 ![eccentric](images/IMG_3849.jpg)
-First eccentric shaft 
+First eccentric shaft
 
 ![firstcycloid](images/IMG_3849.jpg)
 First cycloid install
@@ -94,22 +98,10 @@ Output shaft install
 
 
 
-### Firmware and Controls
+### Problems and Revisions
 
-
-
-### Problems
-
-
-### ESC V0.1
-
-So far I made two really big mistakes -- I didnt' add a capacitor to one of the gate drive outputs because I thought was unnecessary. I thought it was a basic decoupling cap, but turns out, without it, the chip doesn't run at all... for now I've soldered to the pin (red) and have an external capacitor connected. I also got a component (5C3) mixed up and used a resistor instead of a capacitor (blue). Without the capacitor, chip doesn't run... Desoldering the 0402 component sure was fun.
+The first revision had two major assembly errors. I omitted a required gate-driver capacitor after mistaking it for a non-critical decoupling component. The driver would not operate without it, so I soldered an external capacitor directly to the pin as a temporary fix (red). I also installed a resistor where capacitor 5C3 belonged (blue), which required reworking a 0402 component.
 
 ![mistake](images/mistake.jpg)
 
-Now at least I know to take the extra day to triple check everything...
-
-
-
-
-
+That revision reinforced the value of a complete schematic and bill-of-materials review before manufacturing.

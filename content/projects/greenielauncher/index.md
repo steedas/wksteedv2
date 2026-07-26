@@ -1,40 +1,43 @@
 ---
 title: "Turreting Treat-Launching Catapult for my Dog"
 date: 2025-09-23
-summary: "Using a KUKA cobot as a tool for designing repeatable hand-tracking experiments"
+summary: "Building an automated launcher that gives my dog one treat per day"
 description: "Making my dog less fat"
 tags: ["welcome", "new", "about", "first"]
 homepage_featured: true
-featured_rank: 5
-featured_short_title: "Automated Treat Launcher"
+featured_rank: 2
+featured_short_title: "Automated Dog Treat Launcher"
+overview_video: "CxUBoZYL9HA"
 featured_summary: "Built an electromechanical dispenser with a lead-screw elevator, differential turret, servos, sensors, jam detection, and custom PCB wiring."
 featured_result: "Autonomous daily dispensing cycle with fault detection"
 featured_tags: ["Onshape", "Embedded", "Sensors", "Mechanisms", "KiCad"]
+card_highlights:
+  - "Built an automated treat dispenser with a lead-screw elevator and differential turret."
+  - "Integrated servos, sensors, custom PCB wiring, and jam detection."
+  - "Programmed an autonomous daily dispensing cycle with fault handling."
 ---
 
 ![Total](images/isov2.png)
 
-My family's dog Griff gets a lot of treats at home. Our rule has always been one treat per day, but a lot of the time we mis-communicate who feeds him and he ends up getting multiple treats per day. Now he is getting fat! To solve this problem, I made an automated treat launcher with his favorite treat (Greenie) that allows him to have only one treat per day. Now, my family doesn't give him any treats and he can ask for a treat himself by pressing a button. Here's a demo:
-
-{{<youtube CxUBoZYL9HA>}}
+My family's dog Griff gets a lot of treats at home. Our rule has always been one treat per day, but we sometimes miscommunicate about who fed him and he ends up getting several. Now he is getting fat! To solve this problem, I designed an automated launcher for his favourite treat, a Greenie, that limits him to one per day. My family no longer gives him treats directly; Griff requests one himself by pressing a button. The overview video above shows the complete cycle.
 
 
-### What it Does:
+### What It Does
 
-On startup the machine calibrates the elevator that holds all the treats by hitting a limit switch at the bottom of the elevator. Then, the encoder on the stepper motor starts tracking the position of the elevator. It moves up until a Greenie breaks a line break sensor at the top of the elevator. At that point, we know that a Greenie is in position to be dispened.
+On startup, the machine calibrates the treat elevator against a limit switch at the bottom of its travel. The stepper-motor encoder then tracks the elevator position. It moves upward until a Greenie breaks the beam sensor at the top, confirming that a treat is ready to dispense.
 
 {{<youtube LTdcjn4bBwg>}}
 
-Once a Greenie is in position, a 24 hour timer begins and once elapsed, the launcher starts playing music to indicate it is ready to dispense. At this point, Griff usually comes along and presses the button to get his treat. When he presses, the catapult spins around to the "collect Greenie" position, the Greenie is pushed out by two servo arms and into the catapult, and the catapult spins back around and fires. After firing, the next Greenie moves into position, the 24 hour timer starts again and the cycle continues.
+Once a Greenie is in position, a 24-hour timer begins. When it expires, the launcher plays music to indicate that it is ready. Griff can then press the button to request his treat. The catapult rotates to the collection position, two servo arms push the Greenie into it, and the turret returns to the firing position. After launch, the elevator loads the next Greenie and restarts the timer.
 
 {{<youtube sPZNsEPUvTw>}}
 
-I also added features to improve the user experience. For example, we can detect jams and throw alarms when they happen. Here I manually force a jam by keeping the elevator lid closed.
+I also added fault detection. The controller detects jams and triggers an alarm; in the video below, I force one by holding the elevator lid closed.
 
 {{<youtube 2C3_tMqJAJs>}}
 
 
-We can also detect when the elevator is empty by reading from the line break sensor when the elevator is at the top of its travel. If the line isn't broken then there isn't anything in the elevator, and we can throw an alarm saying to replenish the elevator with more treats.
+The same beam sensor detects when the elevator is empty. If the elevator reaches the top of its travel without breaking the beam, the controller requests more treats.
 
 {{<youtube MGHQCgo8dyE>}}
 
@@ -42,22 +45,22 @@ We can also detect when the elevator is empty by reading from the line break sen
 
 ### Mechanical Design
 
-I did my mechanical design in Onshape. There are two main systems; the elevator and the catapulting differential turret.
+I designed the mechanical system in Onshape. It has two main subsystems: the elevator and the differential-turret catapult.
 
 ![Total](images/isov2.png)
 
-The elevator system is supposed to store all of the Greenies. I can fit enough for 9 dispenses. It is a pretty simple design; a closed-loop stepper motor geared up one to three to a lead screw. On the lead screw a plaform attached to two linear guide rails moves up and down. There is a limit switch at the bottom, a line break sensor at the top, and two servos with arms on them that push the Greenies out of the elevator. Everything is enclosed and airtight to prevent the Greenies from going bad.
+The elevator stores enough Greenies for nine cycles. A closed-loop stepper motor drives a lead screw through a 3:1 gear stage. A platform constrained by two linear guide rails travels along the screw. A limit switch establishes the lower position, a beam sensor detects a treat at the top, and two servo arms push the Greenie into the catapult. The airtight enclosure keeps the treats fresh.
 
 ![Elsysiso](images/elevatorsys.png)
 
 ![Elsys2](images/elevator2.png)
 
-The turret system is a differential swerve style system. If the two input motors spin in the same direction, the entire planetary gearbox system moves. If they move in opposite directions, the coupling bevel gear moves and the catapult will change angles. The reason I used this complicated system instead of attaching an additional motor on the turret was because it was more challenging to do and seemed more fun.
+The turret uses a differential-swerve-style mechanism. When the two input motors rotate in the same direction, the entire planetary gearbox turns. When they rotate in opposite directions, the coupling bevel gear changes the catapult angle. I selected this approach instead of mounting another motor on the turret because it was a more interesting mechanical challenge.
 
 
 ![Turret1](images/turretisov2.png)
 
-The blue arrow shows the torque path when the two motors are spinning in opposite directions
+The blue arrow shows the torque path when the motors rotate in opposite directions.
 
 ![Turret2](images/turret.png)
 
@@ -72,11 +75,11 @@ View of the gearbox:
 
 ### Electrical Design
 
-I did my electrical design in KiCad and made a small board to making the power wiring slightly neater. Having this breakout board also allowed me to use surface mounted terminal blocks so I could simply screw in the wire leads. I used two A4988 drivers for the Nema 14 turret motors and a Toshiba TB67s128ftg driver for the Nema 17 elevator motor. 
+I designed a small breakout board in KiCad to simplify the power wiring. Surface-mount terminal blocks let me secure each wire lead with a screw connection. Two A4988 drivers control the NEMA 14 turret motors, while a Toshiba TB67S128FTG drives the NEMA 17 elevator motor.
 
 ![PCB1](images/PCB.png)
 
-Here is the schematic. Not very organized but does the job.
+The schematic prioritizes function over presentation, but it provided the required connections.
 
 ![PCB2](images/Schematic.png)
 
@@ -84,9 +87,9 @@ Here is a first test I did:
 
 {{<youtube 5mwuqQCdTC8>}}
 
-### Process and Problems 
+### Process and Problems
 
-I started with some early prototypes of the harder mechanism; the differential turreting catapult. I got the turret to work first:
+I prototyped the most difficult mechanism—the differential-turret catapult—first. I began by validating the turret:
 
 {{<youtube 6dX1f42RNsM>}}
 
@@ -94,9 +97,9 @@ Then I worked on integrating the catapult.
 
 {{<youtube NWTeunsZUlI>}}
 
-Afterwards, I started designing the elevator around the catapult. This way, I already knew the dimensions of the catapult exactly and could be pretty confident that there wasn't going to be any unexpected interferences later.
+I then designed the elevator around the known catapult dimensions, reducing the risk of unexpected interference during integration.
 
-Once the elevator was designed, I started building the whole thing, starting with the elevator and then working my way back to the turret.
+Once the elevator design was complete, I assembled the system from the elevator back toward the turret.
 
 ![Start](images/IMG_3319.jpg)
 
@@ -120,30 +123,32 @@ Test fit for catapult:
 
 ![Catapult Test Fit](images/IMG_3365.jpg)
 
-Once everything was together, I had to test it with my biggest torsional springs. I was able to get about 20ft of airtime with a  Greenie:
+Once everything was assembled, I tested the largest torsion springs and achieved approximately 20 ft of Greenie travel:
 
 {{<youtube l9aKkRV8KyM>}}
 
-Some problems I encountered that I thought were kind of interesting:
+Two problems were especially useful learning experiences:
 
 ### Problem 1: Boolean logic precedence in Arduino
 
-I fell victim to a classic boolean logic mistake that prevented a "block greenie" button that was supposed to stop greenies from being dispensed from working.
+A Boolean-logic precedence mistake prevented the "block Greenie" button from stopping a dispense.
 
 When polling for a button press (in the idle state), the program checks to see if it should allow a dispense using this line:
 
-if(treatTimeIsUp()||firstCycleBypass||oneCycleBypass&&!blockFeed){
- dispense = true;
- break;
+```cpp
+if (treatTimeIsUp() || firstCycleBypass || oneCycleBypass && !blockFeed) {
+  dispense = true;
+  break;
 }
+```
 
-The problem with this, according to Chat, is that ! and && are higher on the precedence scale than ||. I thought this was pretty unusual because && and || are the two foundational operators of boolean logic and should *intuitively* be treated equivalently. I guess not, though, according to C++.
+In C++, `!` and `&&` have higher precedence than `||`, so `!blockFeed` applied only to `oneCycleBypass`. Adding parentheses around the three bypass conditions made the intended behaviour explicit.
 
 ![Blockfeed](images/blockfeedbug.png)
 
 ### Problem 2: How do you deal with bent Greenies?
 
-I had a lot of trouble with jams at the beginning. A lot of the Greenies I got came really bent. Since they were bent, their effective height was much larger than what the elevator would expect them to be and the would get caught on this lip. I have prevented a good amount of the jams by chamfering this ledge, but I also enforced a sizing policy that only Greenies that fit within this template size that I made should be loaded.
+Bent Greenies caused frequent jams because their effective height exceeded the elevator clearance and they caught on an internal lip. Chamfering the ledge prevented many of these jams. I also made a sizing template and load only treats that fit within it.
 
 Greenies would get stuck on the lip in the green box:
 
@@ -153,10 +158,6 @@ Greenies would get stuck on the lip in the green box:
 
 ### Conclusion
 
-I wasn't able to detail all of the challenges that I had with the project here, but I was fortunate to have enough time to solve all of the biggest ones. I spent so much time on it that my year-end summary with ChatGPT was literally just this project. This was a fun learning experience and I'm looking forward to the next one!
+This project required substantial iteration across mechanical design, electronics, and embedded software. Resolving the major failure modes—especially jams, sensor states, and control logic—turned it into a reliable autonomous cycle and provided a strong full-system design experience.
 
 ![Catapult Test Fit](images/GLGPT.png)
-
-
-
-

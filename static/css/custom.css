@@ -60,3 +60,108 @@ section.galleries.hidden {
   display: none;
 }
 
+/* ===== Project summary cards ===== */
+section.galleries .card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface-1);
+}
+
+section.galleries .card:hover {
+  background: var(--surface-2);
+}
+
+section.galleries .card > figure,
+section.galleries .card figure > img {
+  margin: 0;
+  border-radius: 0;
+  aspect-ratio: 16 / 10;
+}
+
+section.galleries .project-summary-box {
+  gap: 0.75rem;
+  padding: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.project-summary-box .project-highlight-list,
+.project-card-body .project-highlight-list {
+  display: grid;
+  gap: 0.55rem;
+  padding-left: 1.15rem;
+  color: var(--text-2);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  list-style: disc;
+}
+
+.project-summary-box .project-highlight-list li::marker,
+.project-card-body .project-highlight-list li::marker {
+  color: var(--text-1);
+}
+
+/* ===== Project article overview ===== */
+.project-overview {
+  margin: 0 auto 3rem;
+  padding-right: 1.5rem;
+  padding-left: 1.5rem;
+  max-width: 816px;
+}
+
+.project-overview-media {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 0.75rem 0.75rem 0 0;
+}
+
+.project-overview-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-overview-video iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.project-overview-box {
+  padding: 1.4rem 1.5rem 1.5rem;
+  border: 2px solid #050505;
+  border-top-width: 1px;
+  border-radius: 0 0 0.75rem 0.75rem;
+  background: #fff;
+  color: #050505;
+}
+
+.project-overview-box h2 {
+  margin-bottom: 0.9rem;
+  font-weight: 800;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.project-overview-box ul {
+  display: grid;
+  gap: 0.65rem;
+  padding-left: 1.2rem;
+  color: #222;
+  line-height: 1.55;
+  list-style: disc;
+}
+
+.project-overview-box li::marker {
+  color: #050505;
+}
+
+@media (max-width: 600px) {
+  .project-overview {
+    margin-bottom: 2.25rem;
+  }
+
+  .project-overview-box {
+    padding: 1.15rem 1.2rem 1.3rem;
+  }
+}

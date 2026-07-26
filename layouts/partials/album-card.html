@@ -1,23 +1,23 @@
 {{ $gallery := partial "get-gallery.html" . }}
+{{ $title := .Params.featured_short_title | default .Title }}
 {{ with $gallery }}
-  <a class="card" href="{{ .page.Permalink }}" title="{{ .page.Title }}">
+  <a class="card" href="{{ .page.Permalink }}" title="{{ $title }}">
     <figure style="background-color: {{ .color }}">
       <img class="lazyload"
            width="{{ .thumbnail.Width }}"
            height="{{ .thumbnail.Height }}"
            data-src="{{ .thumbnail.RelPermalink }}"
-           alt="{{ .page.Title }}" />
+           alt="{{ $title }}" />
     </figure>
-    <div>
-      <h2>{{ .page.Title }}</h2>
-      <p>
-        {{ if gt .albumCount 0 }}
-          {{ T "albumCount" (dict "count" (.albumCount | lang.FormatNumber 0) "photoCount" (.imageCount | lang.FormatNumber 0 | lang.Translate "photoCount")) }}
-        {{ else }}
-          {{ T "photoCount" (.imageCount | lang.FormatNumber 0) }}
-        {{ end }}
-      </p>
+    <div class="project-summary-box">
+      <h2>{{ $title }}</h2>
+      {{ with .page.Params.card_highlights }}
+        <ul class="project-highlight-list">
+          {{ range . }}<li>{{ . }}</li>{{ end }}
+        </ul>
+      {{ else }}
+        {{ with .page.Params.description }}<p>{{ . }}</p>{{ end }}
+      {{ end }}
     </div>
   </a>
 {{ end }}
-

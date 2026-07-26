@@ -7,8 +7,14 @@
     </figure>
     <div class="project-card-body">
       <h3>{{ $title }}</h3>
-      {{ with .page.Params.featured_summary }}<p>{{ . }}</p>{{ end }}
-      {{ with .page.Params.featured_result }}<strong>{{ . }}</strong>{{ end }}
+      {{ with .page.Params.card_highlights }}
+        <ul class="project-highlight-list">
+          {{ range . }}<li>{{ . }}</li>{{ end }}
+        </ul>
+      {{ else }}
+        {{ with .page.Params.featured_summary }}<p>{{ . }}</p>{{ end }}
+        {{ with .page.Params.featured_result }}<strong>{{ . }}</strong>{{ end }}
+      {{ end }}
       {{ with .page.Params.featured_tags }}
         <ul class="tag-list" aria-label="Technical tags">
           {{ range . }}<li>{{ . }}</li>{{ end }}

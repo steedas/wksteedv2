@@ -1,21 +1,26 @@
 ---
-title: "10W Three Stage Buck Convertor"
+title: "10 W Three-Stage Buck Converter"
 date: 2026-01-01
-description: "General Use Three Stage Linear Voltage Regulator"
-summary: ""
+description: "General-purpose three-stage DC-DC converter"
+summary: "Designing and testing 12 V, 5 V, and 3.3 V power rails for a custom motor controller"
 tags: ["welcome", "new", "about", "first"]
 showDate: true
 homepage_featured: true
 featured_rank: 8
 featured_short_title: "Three-Stage Buck Converter"
+overview_video: "ZbETpW4oDlQ"
 featured_summary: "Designed and tested a compact buck-converter board to validate power rails for the custom motor-controller project before full ESC manufacturing."
 featured_result: "10 W supply board tested with ripple measurements"
 featured_tags: ["KiCad", "Power", "PCB", "Oscilloscope", "Bring-Up"]
+card_highlights:
+  - "Designed a three-stage board providing 12 V, 5 V, and 3.3 V power rails."
+  - "Validated the 10 W supply under load and measured output ripple with an oscilloscope."
+  - "Used the prototype to de-risk power delivery for a larger custom motor controller."
 ---
 
 ### Why?
 
-For my [ESC Project](/projects/escv0/) I needed to support different voltages for different components. For example, the STM32 MCU is only 3.3V tolerant on most pins, the external DC cooling fan for the MOSFETs operates at 5V, and the MOSFETs for the power delivery have a Vgs of 12V. I needed a solution to efficiently convert my Vin (up to 100V) down to these voltages. I designed a simple test board using the LM5164 and TPS54302 chips before spending hundreds of dollars to manufacture the full ESC. This way I could also make layout improvements based on the feedback from this design.
+For my [ESC project](/projects/escv0/), I needed to support several component voltages. The STM32 MCU is only 3.3 V tolerant on most pins, the external MOSFET cooling fan operates at 5 V, and the power MOSFETs require a gate-source voltage of 12 V. I needed an efficient way to convert an input of up to 100 V into these rails. I designed a test board using the LM5164 and TPS54302 before spending hundreds of dollars to manufacture the full ESC. The prototype also gave me an opportunity to improve the layout before integrating it into the larger board.
 
 
 ![DifferentStages](featured.png)
@@ -26,7 +31,7 @@ Finished assembly by JLCPCB
 
 ### What?
 
-The board consists of the three stages, each centered around a buck convertor chip, some LEDs to indicate power and screw terminals for connecting to each output. The total output power of this setup is conservatively 10W (about 1A on the 12V stage, 2A on the 5V stage and 3A on the 3.3V stage).
+The board has three stages, each centered on a buck-converter IC, with LEDs for power indication and screw terminals for each output. The total output power is conservatively 10 W: approximately 1 A on the 12 V stage, 2 A on the 5 V stage, and 3 A on the 3.3 V stage.
 
 ![Schematic](photos/schematic.png)
 
@@ -35,47 +40,47 @@ All of the components and most of the routing live on the top side of the board 
 ![Routing](photos/routing.png)
 
 
-Here is some testing I did with a hobbyist DC Motor at 12V. Note that this motor is rated for 11W, which is slightly above what the buck convertors can provide. Notice that the LEDs for stage 2 (5V) and stage 3 (3.3V) go out. All of the available current goes into the motor and none is leftover for the seconday and tertiary bucks to regulate.
+I tested the 12 V output with a hobby DC motor rated for 11 W, slightly above what the converter can provide. The LEDs for stages two (5 V) and three (3.3 V) turn off because the motor consumes the available current, leaving too little for the secondary and tertiary converters to regulate.
 
 {{<youtube ZbETpW4oDlQ>}}
 
-The same thing happens when the load is applied at 5V; the 3.3V stage goes out.
+The same thing happens when the load is applied at 5 V: the 3.3 V stage turns off.
 
 {{<youtube OS_jG3A9HcI>}}
 
-Overall, this board is good for powering low-current components with specific voltage requirements (such as MCUs, sensors, LEDs, etc...)
+Overall, this board is suitable for low-current components with specific voltage requirements, such as MCUs, sensors, and LEDs.
 
 ### How?
 
-The working principle of buck convertors is by taking an input voltage and using interal MOSFETs to switch the voltage on and off really quickly. The effect of this is that the voltage, on average, is somewhere between the input voltage and ground. The output voltage depends the ratio of how long the voltage is on versus off (the duty cycle), which in these chips case is set by two feedback resistors. The choppy on/off signal is smoothed by a series inductor and a parallel capacitor; the series inductor resists current changes and smooths out the choppy PWM waveform, and the parallel capacitor helps regulate the voltage by allowing ripples to pass to ground.
+A buck converter uses internal MOSFETs to switch the input voltage on and off at high frequency. The average output falls somewhere between the input voltage and ground based on the duty cycle, which these chips set using two feedback resistors. A series inductor resists sudden current changes, while a parallel capacitor filters the switching ripple to produce a steadier output.
 
 ![Switching](photos/switching.png)
 
 [This](https://electronicscoach.com/buck-converter.html) is a good article if interested.
 
-I designed the board in KiCAD. The layout was done by referencing the datasheets for the LM5164 and TPS54302. For both, the idea was the same -- keep the boost capacitor and feedback resistors close to the chips. This is to prevent noise and parasitic capacitance, which could hurt performance.
+I designed the board in KiCad using the LM5164 and TPS54302 datasheet layout recommendations. Both designs follow the same principle: keep the bootstrap capacitor and feedback resistors close to the IC to reduce noise and parasitic effects.
 
 ![LayoutReference](photos/layoutreference.png)
 *Layout References*
 
-With the references in mind, I used JLCPCB's online part database to spec out all of the components needed. I oversized almost everything as this was one of my first SMD PCBs and I wanted to make sure that if I made any mistakes, I wouldn't destroy all the components. That is why there are some comically large capacitors/indictors, like here. For my ESC implementation, I replaced a lot of the 1206 and 0805 components with 0402 and 0603s so I could save space.
+I used JLCPCB's online parts database to select the remaining components. Because this was one of my first surface-mount PCBs, I conservatively oversized many parts. That decision explains some of the comically large capacitors and inductors. For the ESC implementation, I replaced many 1206 and 0805 packages with 0402 and 0603 parts to save space.
 
 ![BOM](photos/bom.png)
 
-I used an oscilloscope to measure the output ripple for each stage. The LM5164 (12V) stage had much more ripple than i expected; about 70mV pk-pk. The other two stages were much smaller, around 40mV pk-pk.
+I used an oscilloscope to measure the output ripple for each stage. The LM5164 (12 V) stage had more ripple than expected at approximately 70 mV peak-to-peak. The other two stages measured approximately 40 mV peak-to-peak.
 
 ![Results](photos/results.png)
 
 ### Takeaways
 
-I'm glad I did this project, heres what I learned:
+The project produced two main takeaways:
 
-1. Trace length and component position are critical variables. Putting components far away from each other can lead to unwanted "impedance mismatches" that can cause signal reflections and unwanted noise. An example from this project is the placement of the inductor and output capacitors; as close as possible to the board, so minimizing the loop area and output ripple
- 
+1. Trace length and component placement are critical. Long connections increase parasitic effects and noise. In this design, placing the inductor and output capacitors close to the converter minimizes loop area and output ripple.
+
 {{<youtube aNYmOIMt7CY>}}
 *This video gave some good insight*
 
-2. PCB assembly is expensive. Getting the board made cost under $15, but getting a 3rd party solder components onto it cost $200. Using "Basic" instead of "Extended" parts is not always possible for circuit design but can keep costs lower.
+2. PCB assembly can dominate the prototype cost. Fabricating the board cost less than $15, while third-party assembly cost approximately $200. Selecting JLCPCB "Basic" parts where practical can reduce that expense.
 
 ![Cost](photos/cost.png)
 *USD*

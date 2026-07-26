@@ -1,0 +1,49 @@
+{{ define "main" }}
+  {{ partial "title.html" . }}
+
+  {{ if and (eq .Section "projects") .Params.card_highlights }}
+    {{ $page := . }}
+    {{ $gallery := partial "get-gallery.html" . }}
+    {{ if or .Params.overview_video $gallery }}
+      <section class="project-overview" aria-labelledby="project-overview-title">
+        {{ with .Params.overview_video }}
+          <div class="project-overview-media project-overview-video">
+            <iframe
+              src="{{ printf "https://www.youtube-nocookie.com/embed/%s" . | safeURL }}"
+              title="{{ $page.Params.featured_short_title | default $page.Title }} video overview"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen></iframe>
+          </div>
+        {{ else }}
+          {{ with $gallery }}
+            <figure class="project-overview-media" style="background-color: {{ .color }}">
+              <img
+                class="lazyload"
+                width="{{ .thumbnail.Width }}"
+                height="{{ .thumbnail.Height }}"
+                data-src="{{ .thumbnail.RelPermalink }}"
+                alt="{{ .page.Title }} final project overview" />
+            </figure>
+          {{ end }}
+        {{ end }}
+        <div class="project-overview-box">
+          <h2 id="project-overview-title">Project at a glance</h2>
+          <ul>
+            {{ range $page.Params.card_highlights }}<li>{{ . }}</li>{{ end }}
+          </ul>
+        </div>
+      </section>
+    {{ end }}
+  {{ end }}
+
+  {{ with .Content }}
+    <section class="prose">
+      {{ . }}
+    </section>
+  {{ end }}
+  {{ if eq .Section "projects" }}
+    {{ partial "gallery.html" . }}
+    {{ partial "related.html" . }}
+  {{ end }}
+{{ end }}

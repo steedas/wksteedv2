@@ -4,16 +4,12 @@ date: 2022-03-08
 showWordCount: False
 ---
 
-I am a mechatronics engineering student from Queen's University, currently on intership for 16 months in between my third and fourth year. I am interested in mechanical design, robotics and automation. In my spare time, I enjoy going to the gym and being outdoors.
+I am a Mechatronics and Robotics Engineering student at Queen's University, graduating in April 2027. I enjoy developing robotic hardware at the intersection of electronics, embedded systems, controls, and mechanical design.
 
+My work includes custom motor controllers and actuators, robot trajectory-control systems, industrial automation, machine vision, and experimental robotics. I am particularly interested in roles where I can take hardware from initial architecture through detailed design, fabrication, bring-up, testing, and iteration.
 
-![Face](images/dirty3.jpg)
-Carpenter's Assistant Summer Job
+Outside engineering, I enjoy strength training, hockey, and spending time outdoors.
 
-![First](images/first.jpeg)
-VEX Robotics
-
-![New](images/hockey2.jpg)
-Provincial Hockey Championships
-
+![Will working with the Queen's VEX Robotics team on a competition robot](images/first.jpeg)
+_Working with the Queen's VEX Robotics team at competition._
 

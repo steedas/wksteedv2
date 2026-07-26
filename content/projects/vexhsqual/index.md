@@ -1,23 +1,27 @@
 ---
 title: "VEX Robotics Qualification 2025: Striving for Consistency"
 date: 2025-03-23
-summary: "Using a KUKA cobot as a tool for designing repeatable hand-tracking experiments"
+summary: "Designing repeatable mechanisms for a top-ranked VEX U robotics season"
 description: "Striving for consistency with robot mechanical design"
 tags: ["welcome", "new", "about", "first"]
+featured_short_title: "VEX Robotics Qualification Robots"
+overview_video: "xwYNihVYEJk"
+card_highlights:
+  - "Directed mechanical design for four VEX U competition robots."
+  - "Used adjustable, test-driven mechanisms to improve scoring consistency."
+  - "Reached third globally, earned eight awards, and set an unofficial autonomous-skills record."
 ---
 
 ![Drawing](photos/drawing.png)
-**Our final design in-cad**
+**Our final design in CAD**
 
-I directed the mechanical design of four robots during the 2024-2025 school year for the Queen's Vex Robotics Team. Our team builds two robots per semester, and uses them to compete in a 2v2 face-off against other universities around the world. The competition this year was called [High Stakes](!https://www.vexrobotics.com/v5/competition/vrc-current-game?srsltid=AfmBOorcXq90I2JXYwTcX5Ti42pdi2P48rt3mu7DBjqEAV1crFgNuhgf), where the main goal of the game is to score more plastic rings on stakes than your opponent. Our first set of robots this year were really successful, allowing us to achieve a **peak global ranking of 3/256 teams, win 8 awards at four tournaments, place top 3 in Canadian national qualifiers, and develop some hard to pull off mechanisms**.
+I directed the mechanical design of four robots during the 2024–2025 school year for the Queen's VEX Robotics Team. We build two robots per semester and compete in two-vs-two matches against universities from around the world. That year's game, [High Stakes](https://www.vexrobotics.com/v5/competition/vrc-current-game), focused on scoring plastic rings on stakes. Our first two robots achieved a **peak global ranking of third among 256 teams, won eight awards at four tournaments, placed in the top three at Canadian national qualifiers, and demonstrated several mechanically difficult systems**.
 
-{{<youtube xwYNihVYEJk>}}
-
-We also successfully achieved the **unofficial world record for most points scored in autonomous skills** as seen below. This is basically a 2v0 time trial, where your two robots see how many points they can score autonomously in a 1 minute period.
+We also achieved the **unofficial world record for autonomous-skills points** shown below. Autonomous skills is a one-minute, two-robot time trial with no opposing alliance.
 
 {{<youtube WEHB67_rjY0>}}
 
-At Canadian nationals (Mecha Mayhem 2025) we beat 9 teams to win Skills Champions, and also were selected as the Judges Award recipients.
+At the 2025 Canadian national qualifier, Mecha Mayhem, we outscored nine teams to win Skills Champion and also received the Judges Award.
 
 ![Mecha](photos/Skills.jpg)
 
@@ -26,7 +30,7 @@ At Canadian nationals (Mecha Mayhem 2025) we beat 9 teams to win Skills Champion
 
 ### Consistency and Iteration
 
-A lot of things make a prototype good. One that I've come to realize that is very important is adjustabilitiy in design. The difference between something working well, and not working well, can be mere millimetres. For example, this linear intake system I helped make did a poor job at intaking the rings into the robot until we raised the height of the rolling wheels by 5mm by adding shims on the bottom of the linear rods. This compressed the ring less and allowed it to smoothly ride its way into the conveyor. Mechanical prototyping is a game of tolerances and tuning and leaving room in your design for adding things like shims can come a long way. Identifying variables that may be necessary to tune is also a skill and something that comes with experience.
+Adjustability is one of the most important features of a good prototype. The difference between reliable and unreliable performance can be only a few millimetres. For example, one linear intake struggled to feed rings into the robot until we raised its rollers by 5 mm using shims beneath the guide rods. The reduced compression allowed each ring to enter the conveyor smoothly. Leaving room for adjustments such as shims made mechanical tuning much faster.
 
 {{<youtube oXMJEEG5uPs>}}
 
@@ -36,13 +40,13 @@ Awards from RIT, Mecha, Mid-Atlantic and QRC:
 
 ### Other Takeaways
 
-1. It is generally pretty hard to organize a bunch of people to work on CAD simultaneously. Using volume allocations and making sure people are communicating saves future pain of mechanisms built by two different people not being compatible
+1. Coordinating several people in one CAD assembly is difficult. Volume allocations and regular communication prevent independently designed mechanisms from becoming incompatible.
 
-2. Its pretty easy to fall too deep into building a mechanism that isn't needed/can be solved in a simpler way. Identifying when you are in too deep is important because the sooner you realize that the 10-bar-linkage your are trying to design isn't going to work, the sooner you can start thinking about something simpler that might work.
+2. It is easy to overdevelop a mechanism that is unnecessary or can be replaced by a simpler design. Recognizing that situation early creates more time to evaluate better concepts.
 
-3. In VEX, fast, simple and light mechanisms are almost always optimal. This one could be debatable depending on context but 99% of the time something that is light and fast and simple is going to allow for more points scored and less failure modes.
+3. In VEX, light, fast, and simple mechanisms usually score more points while introducing fewer failure modes.
 
-In-CAD (we use OnShape)
+In CAD (we use Onshape)
 
 ![Drawing](photos/drawing.png)
 Mid-Atlantic Awards
@@ -54,8 +58,4 @@ Wall-stake Testing
 
 {{<youtube aC6YjTzdrEw>}}
 
-This is 1/2 of the work from the year; see my world's post for more details here.
-
-
-
-
+This covers the first half of the season; see my [World Championship project](/projects/vexworlds2025/) for the second half.

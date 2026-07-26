@@ -5,15 +5,19 @@ description: "During my time at Ingenuity Labs, I helped create a cell capable o
 summary: "Using robotics to help in the kitchen"
 tags: ["welcome", "new", "about", "first"]
 showDate: true
+featured_short_title: "Robot-Served Snow Cone Cell"
+overview_video: "Rpj9glUdb-M"
+card_highlights:
+  - "Helped build a robot cell that prepared and served snow cones automatically."
+  - "Designed the cell layout and a physical ordering interface for red or blue cones."
+  - "Connected user input to a ROS 2 sequence that served roughly 50 conference guests."
 ---
 
-{{<youtube Rpj9glUdb-M>}}
-
-Using a UR5e 6DOF manipulator, we used open-loop posiition control (i.e moving the manipulator through waypoints) to make snowcones -- this includes turning on the ice machine, placing the empty cup under the ice machine, waiting for the cone to be filled, then pumping w/ syrup and presenting to the customer. We made snow cones for about 50 people.
+Using a UR5e six-DOF manipulator, we used open-loop position control—moving the arm through predefined waypoints—to make snow cones. The sequence turns on the ice machine, positions an empty cup, waits for it to fill, dispenses syrup, and presents the finished cone to the customer. The cell served approximately 50 people.
 
 {{<youtube waMq-Tzq8Uc>}}
 
-Here are some photos of the cell I cadded in Solidworks for visualization/animation:
+I designed the cell in SolidWorks for visualization and animation:
 
 ![BackIso](photos/BackIso.png)
 Back side view
@@ -26,7 +30,7 @@ Front side view
 Isometric View
 
 ![OrderingUnit](photos/OrderingUnit.jpeg)
-Here is the ordering unit I made. You can ask for blue snow cones, red snow cones, and press "GO" to begin the cycle. There is a keyboard underneath, so pressing buttons on the interface corresponds to pressing keys on the keyboards. The keys pressed are read in a ROS2 script that are scanning for input. If the correct sequence is pressed (i.e "Red", then "Go" & the robot isn't busy preparing a snow cone), then the robot begins making a snow cone.
+I also designed the physical ordering unit. A user selects a red or blue snow cone and presses "GO" to begin the cycle. A keyboard beneath the interface maps each physical button to a keystroke, which a ROS 2 script monitors. If the user enters a valid sequence—for example, "Red" followed by "Go"—and the robot is available, the preparation cycle begins.
 
 
 ![PCView](photos/PCView.png)
