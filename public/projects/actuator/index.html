@@ -1,0 +1,1339 @@
+<!doctype html>
+<html class="light" lang="en-us">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3D-Printed Quasi-Direct Drive Actuator and Custom 3-Phase Inverter - Will Steedman</title>
+  <link rel="canonical" href="http://localhost:1313/projects/actuator/" />
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+  <link rel="icon" type="image/png" href="/images/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
+  <meta name="description" content="Driving brushless motors using a custom PCB" />
+  
+  
+    <meta name="robots" content="index, follow" />
+  
+  <meta property="og:url" content="http://localhost:1313/projects/actuator/" />
+  <meta property="og:site_name" content="Will Steedman">
+  <meta property="og:title" content="3D-Printed Quasi-Direct Drive Actuator and Custom 3-Phase Inverter">
+  <meta property="og:description" content="Driving brushless motors using a custom PCB">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="projects">
+    <meta property="article:published_time" content="2026-01-09T00:00:00+00:00" />
+    <meta property="article:modified_time" content="2026-01-09T00:00:00+00:00" />
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <meta property="og:image" content="http://localhost:1313/projects/actuator/Featured_hu_453294578efa7e4e.png" />
+  
+  <link rel="stylesheet" href="/css/main.min.da804895fe37a78a0e8574ca6f75a94cf70bf9c0fd76bce6f95075de06c27b70.css" />
+  
+  
+  <script src="/js/main.0eb0eb92728598293363fdc62b8d57f6e03d35d65a9c5ce4ec33504b4996b9c5.js" defer></script><link rel="stylesheet" href="/css/custom.css">
+<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+</head>
+
+  <body>
+    <header>
+  
+    <a class="btn btn-square" href="/projects/" title="All Projects">
+      <svg width="24" height="24" data-slot="icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path clip-rule="evenodd" fill-rule="evenodd" d="M11.03 3.97a.75.75 0 0 1 0 1.06l-6.22 6.22H21a.75.75 0 0 1 0 1.5H4.81l6.22 6.22a.75.75 0 1 1-1.06 1.06l-7.5-7.5a.75.75 0 0 1 0-1.06l7.5-7.5a.75.75 0 0 1 1.06 0Z"></path>
+      </svg>
+    </a>
+  
+  
+    <ul>
+      <li>
+        <button class="btn btn-square" id="menu-toggle" aria-expanded="false" type="button" title="Menu">
+          <svg class="icon-menu" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path clip-rule="evenodd" fill-rule="evenodd" d="M3 6.75A.75.75 0 0 1 3.75 6h16.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 6.75ZM3 12a.75.75 0 0 1 .75-.75h16.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 12Zm0 5.25a.75.75 0 0 1 .75-.75h16.5a.75.75 0 0 1 0 1.5H3.75a.75.75 0 0 1-.75-.75Z"></path>
+          </svg>
+          <svg class="icon-close hidden" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path clip-rule="evenodd" fill-rule="evenodd" d="M5.47 5.47a.75.75 0 0 1 1.06 0L12 10.94l5.47-5.47a.75.75 0 1 1 1.06 1.06L13.06 12l5.47 5.47a.75.75 0 1 1-1.06 1.06L12 13.06l-5.47 5.47a.75.75 0 0 1-1.06-1.06L10.94 12 5.47 6.53a.75.75 0 0 1 0-1.06Z"></path>
+          </svg>
+        </button>
+      </li>
+    </ul>
+  
+</header>
+
+  <menu class="hidden" id="menu">
+    
+      <li itemscope itemtype="http://www.schema.org/SiteNavigationElement">
+        <a aria-current="false" href="/" itemprop="url">
+          <span itemprop="name">Home</span>
+        </a>
+      </li>
+    
+      <li itemscope itemtype="http://www.schema.org/SiteNavigationElement">
+        <a aria-current="true" href="/projects/" itemprop="url">
+          <span itemprop="name">Projects</span>
+        </a>
+      </li>
+    
+      <li itemscope itemtype="http://www.schema.org/SiteNavigationElement">
+        <a aria-current="false" href="/skills/" itemprop="url">
+          <span itemprop="name">Skills</span>
+        </a>
+      </li>
+    
+      <li itemscope itemtype="http://www.schema.org/SiteNavigationElement">
+        <a aria-current="false" href="/resume.pdf" itemprop="url">
+          <span itemprop="name">Resume</span>
+        </a>
+      </li>
+    
+      <li itemscope itemtype="http://www.schema.org/SiteNavigationElement">
+        <a aria-current="false" href="https://github.com/steedas" itemprop="url">
+          <span itemprop="name">GitHub</span>
+        </a>
+      </li>
+    
+  </menu>
+
+
+
+    <main>
+      
+  
+  <hgroup>
+    <h1>3D-Printed Quasi-Direct Drive Actuator and Custom 3-Phase Inverter</h1>
+    
+      <p>Driving brushless motors using a custom PCB</p>
+    
+  </hgroup>
+
+
+
+  
+    
+    
+    
+      <section class="project-overview" aria-labelledby="project-overview-title">
+        
+          <div class="project-overview-media project-overview-video">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/fw3Frv8JM9E"
+              title="Custom 3D-Printed BLDC Actuator video overview"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen></iframe>
+          </div>
+        
+        <div class="project-overview-box">
+          <h2 id="project-overview-title">Project at a glance</h2>
+          <ul>
+            <li>Designed a four-layer STM32 inverter for three-phase BLDC motor control.</li><li>Integrated encoder feedback, current sensing, CAN, and regenerative overvoltage protection.</li><li>Built a modular 19:1 3D-printed cycloidal gearbox with measured torque up to 20Nm</li>
+          </ul>
+        </div>
+      </section>
+    
+  
+
+  
+    <section class="prose">
+      <p>I designed a custom ESC/inverter to better understand three-phase motors and their control. I also designed a modular cycloidal gearbox and housing so the actuator can be reused in future projects (stay tuned). I am on iteration #5 of the PCB and iteration #3 on the gearbox/actuator as of now.</p>
+<p><img src="images/LabelledBack.png" alt="done">
+ESC V0.5 - 4 layer board</p>
+<p><img src="images/IMG_4083.jpg" alt="package">
+Actuator v3 - 19:1 cycloid, PLA+ housing</p>
+<h3 id="whathow">What/How?</h3>
+<h3 id="electrical-design">Electrical Design</h3>
+<p>I designed the board in KiCad. It is a 4-layer board. It uses an STM32G4341 microcontroller to command a DRV8353S gate driver to control the three half-bridges. I used ISC027N10NM6 NMOS Transistors because of their low 2.7mOhm Rds (on), low gate charge capacitance (58nC Qg and 62nC Qrr), and 192A max Id. An onboard AS5048A encoder collects 14-bit rotor angle readings from the motor at  11.25 kHz, which is suitable for FOC which works smoother with larger encoder refresh rates. For external communication, I included an SN65HVD230DR CAN transceiver. The board also supports external UART communication as well.</p>
+<p><img src="images/LabelledFront.png" alt="front">
+<img src="images/LabelledBack.png" alt="back"></p>
+<p><img src="images/FirstRow.png" alt="first">
+AS5048A Encoder Circuit, SN65HVD CAN circuit (with optional terminating resistors), Power I/O, LED indicators</p>
+<p><img src="images/SecondRow.png" alt="second">
+MCU Connection and Gate Driver Circuit</p>
+<p><img src="images/ThirdRow.png" alt="third">
+60V max input to 3.3V output using LMR3802</p>
+<p><img src="images/CADDesign.png" alt="layers">
+Four layer architecture</p>
+<p>I am on my fifth version to date. I wanted to share what I have learned from the failed iterations so far:</p>
+<h3 id="version-34---buck-convertor-problems">Version 3/4 - Buck Convertor Problems</h3>
+<p><img src="images/V3-Real.png" alt="V3"></p>
+<p>In my third version I used the LMR36506R53 buck to step down 60V (max) to 3.3V to power all of the ICs. This buck overheated because I made a design misjudgement: MODE/SYNC tied to VCC → forced FPWM → continuous 2.2 MHz switching → circulating current + switching losses → tiny 2×2 mm regulator gets much hotter than expected.
+<img src="images/FailedBuck.png" alt="V3">
+MODE_SYNC tied to VCC asserts FPWM mode <a href="https://www.ti.com/lit/ds/symlink/lmr36506-q1.pdf?ts=1788623123252&amp;ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252FLMR36506-Q1">(see page 27 here)</a></p>
+<p>This meant it didnt operate as efficiently and lead to overheating:</p>
+<p><img src="images/overheat.png" alt="overheat">
+85 degrees Celsius with 24Vin!</p>
+<p>This version was usable for low modulation demos but I would get undervoltage lockout faults when using a more extreme duty cycle on the h-bridges. I replaced the LM36506R53 with a more heavy-duty 2A LMR38020 buck in V4 and this solved my 3.3V power issues.</p>
+<h3 id="version-2---layout-problems">Version 2 - Layout Problems</h3>
+<p><img src="images/V2.png" alt="V2"></p>
+<p>My second version fixed the missing components from version 1 but did not optimize the layout of the high frequency capacitors, which led to incredibly unsmooth commutation. Having high frequency (0.1uF, 1uF) capcitors near the high side MOSFET is critical to minimize the loop area (V+ -&gt; through H-bridge -&gt; V-). Reducing the loop area reduces unwanted electromagnetic interference which can cause the unstable motion as you can see below.</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/ICrJ6x7ssOU?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+		</div>
+
+<p>The layout reccomendations from TI for the DRV8353S circuit has ceramic capacitors placed incredibly close to the high side mosfet (light red planes).</p>
+<p><img src="images/TILayoutSuggestion.png" alt="TI"></p>
+<p>Comparing to my circuit above, the MOSFETS are staggered and the bypass capacitors are therefore very far from the low side MOSFET &ndash; this leads to a large induced loop and a lot of EMI. I was careful to copy this layout as best as possible in V3 onwards and it paid off.</p>
+<h3 id="version-1---missing-components">Version 1 - Missing Components</h3>
+<p><img src="images/V1-Real.png" alt="V1"></p>
+<p>My first version missed key components for the DRV8353S circuit. I was excited to get the board manufactured and didn&rsquo;t give it a look over &ndash; I forgot the 1uF decoupling DVDD capacitor (red arrow) and misplaced the VGLS 1uF decoupling capacitor with a resistor (blue arrow).</p>
+<p><img src="images/mistake.jpg" alt="mistake">
+Missing cap on the red arrow pin, and resistor in place of where a cap should be (blue arrow).</p>
+<p><strong>DVDD</strong> is the 5-V internal regulator output. Without the capacitor, the IC cannot regulate its voltage internally and the board wont function. <strong>VGLS</strong> is the 11V internal regulator output. Without the capacitor, the IC cannot generate the 11V that is used for turning on and off the transistors.</p>
+<p><img src="images/VGLS.jpg" alt="VGLS"></p>
+<p>I was able to tack some capacitors into place to get a demo going but I definitely learned a lot about checking my work with these mistakes.</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/4Z468AINDNo?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+		</div>
+
+<p>Overall &ndash; I made a lot of mistakes with this project. Each one has made me learn &ldquo;the hard way&rdquo; by burning money on components and has made me improve my design skills.</p>
+<p><img src="images/graveyard.jpg" alt="graveyard">
+Graveyard</p>
+<h3 id="mechanical-design">Mechanical Design</h3>
+<p>I designed the mechanical assembly in Onshape. It uses two cycloidal disks positioned 180 degrees out of phase to reduce vibration, with bearings at each rotating interface to reduce friction. All of the housing is 3D printed using PLA+, mainly for cost reasons.</p>
+<p><img src="images/Explosion.png" alt="exploded">
+Exploded view</p>
+<p><img src="images/section.png" alt="section">
+Section view</p>
+<p><img src="images/IMG_4083.jpg" alt="inhand">
+In hand</p>
+<p>The key dimensions are parameterized so the design can accommodate different motors, gear ratios, and output bolt patterns.
+<img src="images/generalized.png" alt="general"></p>
+<p>Tuning the tolerances required the most iteration because they directly affect efficiency and backlash.</p>
+<p><img src="images/IMG_4074.jpg" alt="first"></p>
+<p><img src="images/IMG_4075.jpg" alt="second">
+Inserting MJ5208 into the mid section housing</p>
+<p><img src="images/IMG_4076.jpg" alt="third">
+Pins and first eccentric hub installed</p>
+<p><img src="images/IMG_4077.jpg" alt="fourth">
+Bottom retaining hub installed</p>
+<p><img src="images/IMG_4079.jpg" alt="fifth">
+First cycloid installed</p>
+<p><img src="images/IMG_4080.jpg" alt="sixth">
+Second cycloid and eccentric shaft installed</p>
+<p><img src="images/IMG_4081.jpg" alt="seventh">
+Output hub installed</p>
+<p>Some older iterations:</p>
+<h3 id="version-2">Version 2</h3>
+<p><img src="images/V2CAD.png" alt="v2Cad"></p>
+<p>Version two featured thermal venting and strain relief for the external wiring and a slightly thicker profile</p>
+<h3 id="version-1">Version 1</h3>
+<p><img src="images/V1CAD.png" alt="v1Cad"></p>
+<p>Version one featured a pocketed mid section, a ~2cm cycloidal gearbox and large retaining bearings on both the top and bottom side of the gearboxes to manage axial loads.</p>
+<h3 id="controls">Controls</h3>
+<h3 id="6-step-commutation">6-Step Commutation</h3>
+<p><img src="images/SixStep.png" alt="6-step-diagram"></p>
+<p><div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/0OirFBX9P-M?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+		</div>
+
+6-Stage Commutation with varying target velocity</p>
+<h3 id="space-vector-pwm">Space Vector PWM</h3>
+<p><div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/cvpoDrAHh-k?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+		</div>
+
+Space Vector PWM Implemented</p>
+<h3 id="foc">FOC</h3>
+<p><div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/QQQ6x_gYWPg?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+		</div>
+
+Speed Control Test with 19:1 Cycloidal Gearbox</p>
+<h3></h3>
+
+    </section>
+  
+  
+    <section class="gallery">
+  <div id="gallery" style="visibility: hidden; height: 1px; overflow: hidden">
+    
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+    
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/Featured.png" data-pswp-src="/projects/actuator/Featured_hu_453294578efa7e4e.png" data-pswp-width="1600" data-pswp-height="960" data-pswp-target="featured.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 360">
+        <figure style="background-color: #e7e9e7; aspect-ratio: 600 / 360">
+          <img class="lazyload" width="600" height="360" data-src="/projects/actuator/Featured_hu_7a2e4fef6ee932b5.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/Featured.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/CADDesign.png" data-pswp-src="/projects/actuator/images/CADDesign_hu_c7bdebe49ff4e3d8.png" data-pswp-width="1600" data-pswp-height="960" data-pswp-target="images/caddesign.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 360">
+        <figure style="background-color: #3a4336; aspect-ratio: 600 / 360">
+          <img class="lazyload" width="600" height="360" data-src="/projects/actuator/images/CADDesign_hu_b6b4a468e4fadedc.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/CADDesign.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/Explosion.png" data-pswp-src="/projects/actuator/images/Explosion_hu_27d573f6afd271cb.png" data-pswp-width="1143" data-pswp-height="691" data-pswp-target="images/explosion.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 363">
+        <figure style="background-color: #f8f8f8; aspect-ratio: 600 / 363">
+          <img class="lazyload" width="600" height="363" data-src="/projects/actuator/images/Explosion_hu_7f942732eb1f6155.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/Explosion.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/FailedBuck.png" data-pswp-src="/projects/actuator/images/FailedBuck_hu_4df17267e417c66a.png" data-pswp-width="772" data-pswp-height="306" data-pswp-target="images/failedbuck.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 238">
+        <figure style="background-color: #fdfefd; aspect-ratio: 600 / 238">
+          <img class="lazyload" width="600" height="238" data-src="/projects/actuator/images/FailedBuck_hu_6478d7671784255c.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/FailedBuck.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/FirstRow.png" data-pswp-src="/projects/actuator/images/FirstRow_hu_966f85f5be49d8b0.png" data-pswp-width="1577" data-pswp-height="391" data-pswp-target="images/firstrow.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 149">
+        <figure style="background-color: #efede9; aspect-ratio: 600 / 149">
+          <img class="lazyload" width="600" height="149" data-src="/projects/actuator/images/FirstRow_hu_ddc7fd196b18759f.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/FirstRow.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/generalized.png" data-pswp-src="/projects/actuator/images/generalized_hu_c17365a2d9a445da.png" data-pswp-width="284" data-pswp-height="660" data-pswp-target="images/generalized.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 258 / 600">
+        <figure style="background-color: #fafafa; aspect-ratio: 258 / 600">
+          <img class="lazyload" width="258" height="600" data-src="/projects/actuator/images/generalized_hu_ef5dccc39dda66cb.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/generalized.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/graveyard.jpg" data-pswp-src="/projects/actuator/images/graveyard_hu_a39400707efd03e5.jpg" data-pswp-width="1600" data-pswp-height="1200" data-pswp-target="images/graveyard.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 450">
+        <figure style="background-color: #484734; aspect-ratio: 600 / 450">
+          <img class="lazyload" width="600" height="450" data-src="/projects/actuator/images/graveyard_hu_785cd00ab4286e81.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/graveyard.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/IMG_4074.jpg" data-pswp-src="/projects/actuator/images/IMG_4074_hu_b422ded3cff9ec1d.jpg" data-pswp-width="1600" data-pswp-height="1200" data-pswp-target="images/img_4074.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 450">
+        <figure style="background-color: #483324; aspect-ratio: 600 / 450">
+          <img class="lazyload" width="600" height="450" data-src="/projects/actuator/images/IMG_4074_hu_e64ad366d63db4e0.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/IMG_4074.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/IMG_4075.jpg" data-pswp-src="/projects/actuator/images/IMG_4075_hu_9465cbeda9e4d8e8.jpg" data-pswp-width="1600" data-pswp-height="1200" data-pswp-target="images/img_4075.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 450">
+        <figure style="background-color: #4d3627; aspect-ratio: 600 / 450">
+          <img class="lazyload" width="600" height="450" data-src="/projects/actuator/images/IMG_4075_hu_af0b39b658612f6a.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/IMG_4075.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/IMG_4076.jpg" data-pswp-src="/projects/actuator/images/IMG_4076_hu_4e398dede90fe46e.jpg" data-pswp-width="1600" data-pswp-height="1200" data-pswp-target="images/img_4076.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 450">
+        <figure style="background-color: #453427; aspect-ratio: 600 / 450">
+          <img class="lazyload" width="600" height="450" data-src="/projects/actuator/images/IMG_4076_hu_3ded4423c6722faf.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/IMG_4076.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/IMG_4077.jpg" data-pswp-src="/projects/actuator/images/IMG_4077_hu_b6e370b71c112fc0.jpg" data-pswp-width="1600" data-pswp-height="1200" data-pswp-target="images/img_4077.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 450">
+        <figure style="background-color: #4a372b; aspect-ratio: 600 / 450">
+          <img class="lazyload" width="600" height="450" data-src="/projects/actuator/images/IMG_4077_hu_c6cec99925ee8cf.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/IMG_4077.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/IMG_4079.jpg" data-pswp-src="/projects/actuator/images/IMG_4079_hu_e0a15a0833fc68bb.jpg" data-pswp-width="1600" data-pswp-height="1200" data-pswp-target="images/img_4079.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 450">
+        <figure style="background-color: #4c3526; aspect-ratio: 600 / 450">
+          <img class="lazyload" width="600" height="450" data-src="/projects/actuator/images/IMG_4079_hu_762dec5e99d6eec0.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/IMG_4079.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/IMG_4080.jpg" data-pswp-src="/projects/actuator/images/IMG_4080_hu_881d4a035af5b1f5.jpg" data-pswp-width="1600" data-pswp-height="1200" data-pswp-target="images/img_4080.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 450">
+        <figure style="background-color: #4e3c2e; aspect-ratio: 600 / 450">
+          <img class="lazyload" width="600" height="450" data-src="/projects/actuator/images/IMG_4080_hu_fb6600640586716d.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/IMG_4080.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/IMG_4081.jpg" data-pswp-src="/projects/actuator/images/IMG_4081_hu_ecbf9ca74fe100b8.jpg" data-pswp-width="1600" data-pswp-height="1200" data-pswp-target="images/img_4081.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 450">
+        <figure style="background-color: #4a3423; aspect-ratio: 600 / 450">
+          <img class="lazyload" width="600" height="450" data-src="/projects/actuator/images/IMG_4081_hu_95c38e105711f44e.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/IMG_4081.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/IMG_4083.jpg" data-pswp-src="/projects/actuator/images/IMG_4083_hu_36e301844f2f3a75.jpg" data-pswp-width="1600" data-pswp-height="1200" data-pswp-target="images/img_4083.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 450">
+        <figure style="background-color: #433a30; aspect-ratio: 600 / 450">
+          <img class="lazyload" width="600" height="450" data-src="/projects/actuator/images/IMG_4083_hu_67ffd003446d7191.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/IMG_4083.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/LabelledBack.png" data-pswp-src="/projects/actuator/images/LabelledBack_hu_6c2afbcf98837ef9.png" data-pswp-width="1448" data-pswp-height="1086" data-pswp-target="images/labelledback.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 450">
+        <figure style="background-color: #d69c59; aspect-ratio: 600 / 450">
+          <img class="lazyload" width="600" height="450" data-src="/projects/actuator/images/LabelledBack_hu_7c784354b0518e6b.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/LabelledBack.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/LabelledFront.png" data-pswp-src="/projects/actuator/images/LabelledFront_hu_b718a63e53b99a9f.png" data-pswp-width="1448" data-pswp-height="1086" data-pswp-target="images/labelledfront.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 450">
+        <figure style="background-color: #d39c61; aspect-ratio: 600 / 450">
+          <img class="lazyload" width="600" height="450" data-src="/projects/actuator/images/LabelledFront_hu_c52f4f84da76f770.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/LabelledFront.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/mistake.jpg" data-pswp-src="/projects/actuator/images/mistake_hu_2706a380c4027e9b.jpg" data-pswp-width="1280" data-pswp-height="902" data-pswp-target="images/mistake.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 423">
+        <figure style="background-color: #295b47; aspect-ratio: 600 / 423">
+          <img class="lazyload" width="600" height="423" data-src="/projects/actuator/images/mistake_hu_a708231a56615457.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/mistake.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/overheat.png" data-pswp-src="/projects/actuator/images/overheat_hu_6a2c23a4d31cfc01.png" data-pswp-width="733" data-pswp-height="541" data-pswp-target="images/overheat.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 443">
+        <figure style="background-color: #23273b; aspect-ratio: 600 / 443">
+          <img class="lazyload" width="600" height="443" data-src="/projects/actuator/images/overheat_hu_a1a024892aa6a654.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/overheat.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/SecondRow.png" data-pswp-src="/projects/actuator/images/SecondRow_hu_cbff570d7a3d748.png" data-pswp-width="1565" data-pswp-height="551" data-pswp-target="images/secondrow.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 211">
+        <figure style="background-color: #f1efe8; aspect-ratio: 600 / 211">
+          <img class="lazyload" width="600" height="211" data-src="/projects/actuator/images/SecondRow_hu_83ac8ce1ea6e02b4.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/SecondRow.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/section.png" data-pswp-src="/projects/actuator/images/section_hu_28fd2687160cd36.png" data-pswp-width="1131" data-pswp-height="800" data-pswp-target="images/section.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 424">
+        <figure style="background-color: #f6f7f6; aspect-ratio: 600 / 424">
+          <img class="lazyload" width="600" height="424" data-src="/projects/actuator/images/section_hu_eea07648f77f07f0.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/section.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/SixStep.png" data-pswp-src="/projects/actuator/images/SixStep_hu_14c80497498ec915.png" data-pswp-width="714" data-pswp-height="401" data-pswp-target="images/sixstep.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 337">
+        <figure style="background-color: #060606; aspect-ratio: 600 / 337">
+          <img class="lazyload" width="600" height="337" data-src="/projects/actuator/images/SixStep_hu_d6eb83fa94f22bbb.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/SixStep.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/ThirdRow.png" data-pswp-src="/projects/actuator/images/ThirdRow_hu_5fe7f500578fe4e2.png" data-pswp-width="1285" data-pswp-height="465" data-pswp-target="images/thirdrow.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 217">
+        <figure style="background-color: #f4f3ee; aspect-ratio: 600 / 217">
+          <img class="lazyload" width="600" height="217" data-src="/projects/actuator/images/ThirdRow_hu_e110ef360e1ad5e3.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/ThirdRow.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/TILayoutSuggestion.png" data-pswp-src="/projects/actuator/images/TILayoutSuggestion_hu_440a49ab9b9bcd2c.png" data-pswp-width="640" data-pswp-height="776" data-pswp-target="images/tilayoutsuggestion.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 495 / 600">
+        <figure style="background-color: #ddd6d7; aspect-ratio: 495 / 600">
+          <img class="lazyload" width="495" height="600" data-src="/projects/actuator/images/TILayoutSuggestion_hu_4d254f49c564d8af.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/TILayoutSuggestion.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/UnlabelledBack.png" data-pswp-src="/projects/actuator/images/UnlabelledBack_hu_1e8257d538df1415.png" data-pswp-width="1448" data-pswp-height="1086" data-pswp-target="images/unlabelledback.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 450">
+        <figure style="background-color: #d79c59; aspect-ratio: 600 / 450">
+          <img class="lazyload" width="600" height="450" data-src="/projects/actuator/images/UnlabelledBack_hu_7cc7d6764fbb00e9.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/UnlabelledBack.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/UnlabelledFront.png" data-pswp-src="/projects/actuator/images/UnlabelledFront_hu_d4c7ee7f61ce7df3.png" data-pswp-width="1448" data-pswp-height="1086" data-pswp-target="images/unlabelledfront.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 450">
+        <figure style="background-color: #d39c61; aspect-ratio: 600 / 450">
+          <img class="lazyload" width="600" height="450" data-src="/projects/actuator/images/UnlabelledFront_hu_6edb84e841e122ce.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/UnlabelledFront.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/V1-Real.png" data-pswp-src="/projects/actuator/images/V1-Real_hu_8cc270cb892ccc39.png" data-pswp-width="902" data-pswp-height="471" data-pswp-target="images/v1-real.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 313">
+        <figure style="background-color: #2e3f2e; aspect-ratio: 600 / 313">
+          <img class="lazyload" width="600" height="313" data-src="/projects/actuator/images/V1-Real_hu_11321a1bb3afe0d7.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/V1-Real.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/V1.png" data-pswp-src="/projects/actuator/images/V1_hu_f85d2f308aea56c.png" data-pswp-width="1031" data-pswp-height="559" data-pswp-target="images/v1.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 325">
+        <figure style="background-color: #e4e6e9; aspect-ratio: 600 / 325">
+          <img class="lazyload" width="600" height="325" data-src="/projects/actuator/images/V1_hu_c9531776d6130edc.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/V1.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/V1CAD.png" data-pswp-src="/projects/actuator/images/V1CAD_hu_6a39bdf9d5626370.png" data-pswp-width="1600" data-pswp-height="1003" data-pswp-target="images/v1cad.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 376">
+        <figure style="background-color: #f9fafa; aspect-ratio: 600 / 376">
+          <img class="lazyload" width="600" height="376" data-src="/projects/actuator/images/V1CAD_hu_36a077fe04559faf.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/V1CAD.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/V2.png" data-pswp-src="/projects/actuator/images/V2_hu_3de2481c0768cfee.png" data-pswp-width="750" data-pswp-height="723" data-pswp-target="images/v2.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 578">
+        <figure style="background-color: #286136; aspect-ratio: 600 / 578">
+          <img class="lazyload" width="600" height="578" data-src="/projects/actuator/images/V2_hu_f90d340fc160d751.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/V2.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/V2CAD.png" data-pswp-src="/projects/actuator/images/V2CAD_hu_16c1fec256a3a3a9.png" data-pswp-width="1600" data-pswp-height="1003" data-pswp-target="images/v2cad.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 376">
+        <figure style="background-color: #f9f9f9; aspect-ratio: 600 / 376">
+          <img class="lazyload" width="600" height="376" data-src="/projects/actuator/images/V2CAD_hu_ef2440a334e527cd.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/V2CAD.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/V3-Real.png" data-pswp-src="/projects/actuator/images/V3-Real_hu_30370a16ffbebe21.png" data-pswp-width="934" data-pswp-height="548" data-pswp-target="images/v3-real.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 352">
+        <figure style="background-color: #425044; aspect-ratio: 600 / 352">
+          <img class="lazyload" width="600" height="352" data-src="/projects/actuator/images/V3-Real_hu_829f54e5ebb5a2eb.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/V3-Real.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/V3.png" data-pswp-src="/projects/actuator/images/V3_hu_d55f36acf94f5a9.png" data-pswp-width="572" data-pswp-height="556" data-pswp-target="images/v3.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 572 / 556">
+        <figure style="background-color: #3e5748; aspect-ratio: 572 / 556">
+          <img class="lazyload" width="572" height="556" data-src="/projects/actuator/images/V3_hu_6acb3e72ddc56a77.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/V3.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/VGLS.jpg" data-pswp-src="/projects/actuator/images/VGLS_hu_64c99c98326ae935.jpg" data-pswp-width="730" data-pswp-height="747" data-pswp-target="images/vgls.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 586 / 600">
+        <figure style="background-color: #f7f7f7; aspect-ratio: 586 / 600">
+          <img class="lazyload" width="586" height="600" data-src="/projects/actuator/images/VGLS_hu_5c1bd48936250544.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/VGLS.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+  </div>
+</section>
+
+    
+
+  <hgroup style="margin-top: 8rem">
+    <h2>Related albums</h2>
+  </hgroup>
+  <section class="galleries">
+    
+      
+
+
+  <a class="card" href="http://localhost:1313/projects/3stagebuck/" title="Three-Stage Buck Converter">
+    <figure style="background-color: #acafc4">
+      <img class="lazyload"
+           width="600"
+           height="396"
+           data-src="/projects/3stagebuck/featured_hu_576acd970259aa6d.png"
+           alt="Three-Stage Buck Converter" />
+    </figure>
+    <div class="project-summary-box">
+      <h2>Three-Stage Buck Converter</h2>
+      
+        <ul class="project-highlight-list">
+          <li>Designed a three-stage board providing 12 V, 5 V, and 3.3 V power rails.</li><li>Validated the 10 W supply under load and measured output ripple with an oscilloscope.</li><li>Used the prototype to de-risk power delivery for a larger custom motor controller.</li>
+        </ul>
+      
+    </div>
+  </a>
+
+
+    
+      
+
+
+  <a class="card" href="http://localhost:1313/projects/greenielauncher/" title="Automated Dog Treat Launcher">
+    <figure style="background-color: #eaeaea">
+      <img class="lazyload"
+           width="600"
+           height="452"
+           data-src="/projects/greenielauncher/featured_hu_ec96fb7d1bff608d.jpg"
+           alt="Automated Dog Treat Launcher" />
+    </figure>
+    <div class="project-summary-box">
+      <h2>Automated Dog Treat Launcher</h2>
+      
+        <ul class="project-highlight-list">
+          <li>Built an automated treat dispenser with a lead-screw elevator and differential turret.</li><li>Integrated servos, sensors, custom PCB wiring, and jam detection.</li><li>Programmed an autonomous daily dispensing cycle with fault handling.</li>
+        </ul>
+      
+    </div>
+  </a>
+
+
+    
+      
+
+
+  <a class="card" href="http://localhost:1313/projects/openhouse/" title="Honda Cobot Assembly Demo">
+    <figure style="background-color: #e1e4e6">
+      <img class="lazyload"
+           width="600"
+           height="395"
+           data-src="/projects/openhouse/featured_hu_6ef286ad97f67501.png"
+           alt="Honda Cobot Assembly Demo" />
+    </figure>
+    <div class="project-summary-box">
+      <h2>Honda Cobot Assembly Demo</h2>
+      
+        <ul class="project-highlight-list">
+          <li>Helped create a UR10e cobot demo that assembled a 3D-printed Honda CR-V model.</li><li>Designed a magnetic rack-and-pinion end effector with Arduino-controlled tooling.</li><li>Achieved a 100% assembly success rate throughout the public demo day.</li>
+        </ul>
+      
+    </div>
+  </a>
+
+
+    
+  </section>
+
+
+  
+
+    </main>
+    <footer>
+  
+  <section class="social-icons">
+    
+    
+    
+    
+    
+    
+      <a target="_blank" rel="noopener" title="GitHub" href="https://github.com/steedas">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path>
+        </svg>
+      </a>
+    
+    
+    
+      <a target="_blank" rel="noopener" title="YouTube" href="https://www.youtube.com/@willsteedman133">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill-rule="evenodd" d="M19.812 5.418c.861.23 1.538.907 1.768 1.768C21.998 8.746 22 12 22 12s0 3.255-.418 4.814a2.504 2.504 0 0 1-1.768 1.768c-1.56.419-7.814.419-7.814.419s-6.255 0-7.814-.419a2.505 2.505 0 0 1-1.768-1.768C2 15.255 2 12 2 12s0-3.255.417-4.814a2.507 2.507 0 0 1 1.768-1.768C5.744 5 11.998 5 11.998 5s6.255 0 7.814.418ZM15.194 12 10 15V9l5.194 3Z" clip-rule="evenodd"></path>
+        </svg>
+      </a>
+    
+    
+    
+      <a title="E-Mail" href="mailto:steedmanwill@gmail.com">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M2.5 3A1.5 1.5 0 0 0 1 4.5v.793c.026.009.051.02.076.032L7.674 8.51c.206.1.446.1.652 0l6.598-3.185A.755.755 0 0 1 15 5.293V4.5A1.5 1.5 0 0 0 13.5 3h-11Z"></path>
+          <path d="M15 6.954 8.978 9.86a2.25 2.25 0 0 1-1.956 0L1 6.954V11.5A1.5 1.5 0 0 0 2.5 13h11a1.5 1.5 0 0 0 1.5-1.5V6.954Z"></path>
+        </svg>
+      </a>
+    
+    
+    
+    
+  </section>
+
+
+  <section>
+    
+    
+  </section>
+</footer>
+<script src="/js/gallery-toggle.js"></script>
+
+
+  </body>
+</html>

@@ -1,8 +1,605 @@
-<!doctype html><html class=light lang=en-us><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>VEX Robotics Worlds 2025: Managing Complexity in Mechanical Design - Will Steedman</title><link rel=canonical href=https://wksteed.net/projects/vexworlds2025/><link rel=icon type=image/svg+xml href=/images/favicon.svg><link rel=icon type=image/png href=/images/favicon.png><link rel=apple-touch-icon sizes=180x180 href=/images/apple-touch-icon.png><meta name=description content="Building complicated robots fast"><meta name=robots content="index, follow"><meta property="og:url" content="https://wksteed.net/projects/vexworlds2025/"><meta property="og:site_name" content="Will Steedman"><meta property="og:title" content="VEX Robotics Worlds 2025: Managing Complexity in Mechanical Design"><meta property="og:description" content="Building complicated robots fast"><meta property="og:locale" content="en_us"><meta property="og:type" content="article"><meta property="article:section" content="projects"><meta property="article:published_time" content="2025-05-23T00:00:00+00:00"><meta property="article:modified_time" content="2025-05-23T00:00:00+00:00"><meta property="og:image" content="https://wksteed.net/projects/vexworlds2025/featured_hu_ba676d0724baa50e.JPG"><link rel=stylesheet href=/css/main.min.861248aed8b86010c90d18384e6de9618fcfaa0e838ab0b28d026a2f39de5149.css><script src=/js/main.0eb0eb92728598293363fdc62b8d57f6e03d35d65a9c5ce4ec33504b4996b9c5.js defer></script><link rel=stylesheet href=/css/custom.css><link rel=icon type=image/png href=/favicon-96x96.png sizes=96x96><link rel=icon type=image/svg+xml href=/favicon.svg><link rel="shortcut icon" href=/favicon.ico><link rel=apple-touch-icon sizes=180x180 href=/apple-touch-icon.png><link rel=manifest href=/site.webmanifest></head><body><header><a class="btn btn-square" href=/projects/ title="All Projects"><svg width="24" height="24" data-slot="icon" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path clip-rule="evenodd" fill-rule="evenodd" d="M11.03 3.97a.75.75.0 010 1.06l-6.22 6.22H21a.75.75.0 010 1.5H4.81l6.22 6.22a.75.75.0 11-1.06 1.06l-7.5-7.5a.75.75.0 010-1.06l7.5-7.5a.75.75.0 011.06.0z"/></svg></a><ul><li><button class="btn btn-square" id=menu-toggle aria-expanded=false type=button title=Menu>
-<svg class="icon-menu" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path clip-rule="evenodd" fill-rule="evenodd" d="M3 6.75A.75.75.0 013.75 6h16.5a.75.75.0 010 1.5H3.75A.75.75.0 013 6.75zM3 12a.75.75.0 01.75-.75h16.5a.75.75.0 010 1.5H3.75A.75.75.0 013 12zm0 5.25a.75.75.0 01.75-.75h16.5a.75.75.0 010 1.5H3.75A.75.75.0 013 17.25z"/></svg>
-<svg class="icon-close hidden" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path clip-rule="evenodd" fill-rule="evenodd" d="M5.47 5.47a.75.75.0 011.06.0L12 10.94l5.47-5.47a.75.75.0 111.06 1.06L13.06 12l5.47 5.47a.75.75.0 11-1.06 1.06L12 13.06l-5.47 5.47a.75.75.0 01-1.06-1.06L10.94 12 5.47 6.53a.75.75.0 010-1.06z"/></svg></button></li></ul></header><menu class=hidden id=menu><li itemscope itemtype=http://www.schema.org/SiteNavigationElement><a aria-current=false href=/ itemprop=url><span itemprop=name>Home</span></a></li><li itemscope itemtype=http://www.schema.org/SiteNavigationElement><a aria-current=true href=/projects/ itemprop=url><span itemprop=name>Projects</span></a></li><li itemscope itemtype=http://www.schema.org/SiteNavigationElement><a aria-current=false href=/skills/ itemprop=url><span itemprop=name>Skills</span></a></li><li itemscope itemtype=http://www.schema.org/SiteNavigationElement><a aria-current=false href=/resume.pdf itemprop=url><span itemprop=name>Resume</span></a></li><li itemscope itemtype=http://www.schema.org/SiteNavigationElement><a aria-current=false href=https://github.com/steedas itemprop=url><span itemprop=name>GitHub</span></a></li></menu><main><hgroup><h1>VEX Robotics Worlds 2025: Managing Complexity in Mechanical Design</h1><p>Building complicated robots fast</p></hgroup><section class=project-overview aria-labelledby=project-overview-title><div class="project-overview-media project-overview-video"><iframe src=https://www.youtube-nocookie.com/embed/u0Kd9gK6MIQ title="VEX Robotics Hardware Leadership video overview" loading=lazy allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class=project-overview-box><h2 id=project-overview-title>Project at a glance</h2><ul><li>Directed mechanical development for two complex VEX U Worlds robots.</li><li>Delivered custom climbing, scoring, drivetrain, sensor, and CNC-machined subsystems.</li><li>Won 12 awards, the Worlds Build Award, and the AI Skills World Championship.</li></ul></div></section><section class=prose><p><img src=photos/Diagramof24.jpg alt=Mecha></p><p>This post covers the second half of my year directing mechanical design for the Queen&rsquo;s VEX Robotics Team. QVEX competes in a two-vs-two university robotics game that changes every year. The 2024–2025 game, High Stakes, challenged teams to score rings on stakes and climb a three-foot ladder. In eight months, we built <strong>four robots, won 12 awards at six tournaments across North America, developed unconventional mechanisms, and became the VEX AI Skills World Champions.</strong></p><h3 id=what-we-built>What We Built</h3><p>From February to May, we built two robots. One used a differential-swerve drivetrain with a power take-off (PTO) that redirected drivetrain power into a ladder-climbing mechanism. The other used a conventional tank drivetrain optimized for speed. Both collected rings from the floor and scored them on stakes. During the 30-second autonomous period, onboard LiDARs, IMUs, cameras, and custom sensor PCBs supported field localization. The Pits N&rsquo; Parts overview video above explains the robots in detail.</p><p>Here is the climbing robot reaching the top of the ladder for the first time. The PTO redirects drivetrain power into a cascading lift that raises and lowers the robot.</p><div style=position:relative;padding-bottom:56.25%;height:0;overflow:hidden><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading=eager referrerpolicy=strict-origin-when-cross-origin src="https://www.youtube.com/embed/yVdXrw7podE?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style=position:absolute;top:0;left:0;width:100%;height:100%;border:0 title="YouTube video"></iframe></div><p>It is customary to make a reveal video for your robots, so here is ours:</p><div style=position:relative;padding-bottom:56.25%;height:0;overflow:hidden><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading=eager referrerpolicy=strict-origin-when-cross-origin src="https://www.youtube.com/embed/gwJQ0-WaGBs?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style=position:absolute;top:0;left:0;width:100%;height:100%;border:0 title="YouTube video"></iframe></div><p>This World Championship match showcases both robots, although our alliance was disqualified for interfering with the opposing team&rsquo;s climb.</p><div style=position:relative;padding-bottom:56.25%;height:0;overflow:hidden><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading=eager referrerpolicy=strict-origin-when-cross-origin src="https://www.youtube.com/embed/G5b_peQi3Zk?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style=position:absolute;top:0;left:0;width:100%;height:100%;border:0 title="YouTube video"></iframe></div><p>Here is the 24-inch robot in CAD. We use Onshape for its version-control and collaboration features.</p><p><img src=photos/Diagramof24.jpg alt=Mecha></p><p>Managing the number of interacting subsystems required clear interface definitions and regular communication across the team.</p><p>We performed extensive subsystem and full-robot testing to improve reliability:</p><p><div style=position:relative;padding-bottom:56.25%;height:0;overflow:hidden><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading=eager referrerpolicy=strict-origin-when-cross-origin src="https://www.youtube.com/embed/Qzl7bENZBUk?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style=position:absolute;top:0;left:0;width:100%;height:100%;border:0 title="YouTube video"></iframe></div><em>HTD5M Belt Scoring Testing</em></p><p><div style=position:relative;padding-bottom:56.25%;height:0;overflow:hidden><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading=eager referrerpolicy=strict-origin-when-cross-origin src="https://www.youtube.com/embed/KSeBvh8tQlI?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style=position:absolute;top:0;left:0;width:100%;height:100%;border:0 title="YouTube video"></iframe></div><em>Cascade Lift Testing</em></p><p><div style=position:relative;padding-bottom:56.25%;height:0;overflow:hidden><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading=eager referrerpolicy=strict-origin-when-cross-origin src="https://www.youtube.com/embed/iHV70E8YGTM?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style=position:absolute;top:0;left:0;width:100%;height:100%;border:0 title="YouTube video"></iframe></div><em>Swerve Debugging</em></p><p><div style=position:relative;padding-bottom:56.25%;height:0;overflow:hidden><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading=eager referrerpolicy=strict-origin-when-cross-origin src="https://www.youtube.com/embed/3ybUwoIi1vw?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style=position:absolute;top:0;left:0;width:100%;height:100%;border:0 title="YouTube video"></iframe></div><em>Full Scoring Test</em></p><h3 id=how-we-made-it>How We Made It</h3><p>The VEX U rules restrict the available sensors, actuators, and materials. Teams must use VEX motors—small DC gearmotors with encoders—and most sensors must come from the VEX ecosystem, although devices such as LiDARs are permitted. Our robots combined 3D-printed PLA+ parts with CNC-machined polycarbonate and 6061 aluminum.</p><p>The team&rsquo;s first CNC router expanded our design capabilities and allowed us to produce high-strength parts quickly.</p><p><img src=photos/CNC.png alt=CNC>
-<em>CNC-machined polycarbonate frame parts. When properly braced, polycarbonate provides excellent strength and impact resistance where PLA is insufficient but aluminum is unnecessary.</em></p><p>We used 3D printing for complex geometry that still needed moderate strength. These double-jointed intake ramps are one example: the lower joint needed a cutout that interlocked with the upper ramp and would have been difficult to machine on our CNC router.</p><p><div style=position:relative;padding-bottom:56.25%;height:0;overflow:hidden><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading=eager referrerpolicy=strict-origin-when-cross-origin src="https://www.youtube.com/embed/9vgiFXOr3lA?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style=position:absolute;top:0;left:0;width:100%;height:100%;border:0 title="YouTube video"></iframe></div><em>The white PLA ramps combine complex geometry with enough strength to withstand impacts from the ladder.</em></p><p>These ladder hooks were initially machined from polycarbonate, but excessive deflection led us to switch to 6061 aluminum.</p><p><img src=photos/cropped-hooks2.png alt=Hooks></p><p>This season taught me how to generate G-code from 3D models, set work offsets and zero positions, manage chips with dust collection, and select appropriate feeds and speeds.</p><p><img src=photos/feedfail.png alt=Bad></p><h3 id=what-we-learned>What We Learned</h3><p>My three main takeaways were the importance of concept selection, material choice, and disciplined CAD practices.</p><p>Strong execution cannot rescue the wrong concept. We spent more time comparing ideas before committing to detailed design, using quick prototypes whenever we lacked enough information to make a confident decision.</p><p>Material selection also became a central part of the design process. Instead of defaulting to 3D printing, we selected PLA, polycarbonate, or aluminum based on geometry, strength, stiffness, mass, and cost. Bearings and idlers also helped control friction in heavily loaded mechanisms.</p><p>Early in the season, I often left sketches underdefined because rebuilding one seemed faster than constraining it properly. That approach failed as the assembly grew to hundreds of parts. Fully defining sketches and building stable references made later changes far more manageable.</p><h3 id=what-we-accomplished>What We Accomplished</h3><p>This year we won 12 awards in total, including being named the Canadian Skills Champions and the VEX AI World Skills Champions.</p><p><img src=photos/Awards.png alt=Award1></p><p>I am proud of the team&rsquo;s work designing and testing these robots. Among 100 teams, we received the World Championship Build Award for construction quality, durability, attention to detail, and reliability.</p><p><img src=photos/fullphoto.png alt=Award2>
-<em>Our qualification robots and their results</em></p><p><img src=photos/IMG_3081.jpg alt=Sun>
-<em>Sunrise in Kingston after late-night building</em></p></section><section class=gallery><div id=gallery style=visibility:hidden;height:1px;overflow:hidden><a class=gallery-item href=/projects/vexworlds2025/featured.JPG data-pswp-src=/projects/vexworlds2025/featured_hu_ba676d0724baa50e.JPG data-pswp-width=1600 data-pswp-height=1200 data-pswp-target=featured.jpg title itemscope itemtype=https://schema.org/ImageObject style=aspect-ratio:600/450><figure style=background-color:#bbb9b5;aspect-ratio:600/450><img class=lazyload width=600 height=450 data-src=/projects/vexworlds2025/featured_hu_1c915671065a709.JPG alt></figure><meta itemprop=contentUrl content="/projects/vexworlds2025/featured.JPG"><span itemprop=creator itemtype=https://schema.org/Person itemscope><meta itemprop=name content="Will Steedman"></span></a><a class=gallery-item href=/projects/vexworlds2025/photos/Awards.png data-pswp-src=/projects/vexworlds2025/photos/Awards_hu_20110e8324a3e2e3.png data-pswp-width=1600 data-pswp-height=1200 data-pswp-target=photos/awards.png title itemscope itemtype=https://schema.org/ImageObject style=aspect-ratio:600/450><figure style=background-color:#eae9e6;aspect-ratio:600/450><img class=lazyload width=600 height=450 data-src=/projects/vexworlds2025/photos/Awards_hu_aa38b02e99eafce1.png alt></figure><meta itemprop=contentUrl content="/projects/vexworlds2025/photos/Awards.png"><span itemprop=creator itemtype=https://schema.org/Person itemscope><meta itemprop=name content="Will Steedman"></span></a><a class=gallery-item href=/projects/vexworlds2025/photos/CNC.png data-pswp-src=/projects/vexworlds2025/photos/CNC_hu_924e427ad88f0774.png data-pswp-width=1600 data-pswp-height=900 data-pswp-target=photos/cnc.png title itemscope itemtype=https://schema.org/ImageObject style=aspect-ratio:600/338><figure style=background-color:#b2ad9f;aspect-ratio:600/338><img class=lazyload width=600 height=338 data-src=/projects/vexworlds2025/photos/CNC_hu_e13366de9e2985a5.png alt></figure><meta itemprop=contentUrl content="/projects/vexworlds2025/photos/CNC.png"><span itemprop=creator itemtype=https://schema.org/Person itemscope><meta itemprop=name content="Will Steedman"></span></a><a class=gallery-item href=/projects/vexworlds2025/photos/cropped-hooks2.png data-pswp-src=/projects/vexworlds2025/photos/cropped-hooks2_hu_1b4f43023bef925e.png data-pswp-width=811 data-pswp-height=704 data-pswp-target=photos/cropped-hooks2.png title itemscope itemtype=https://schema.org/ImageObject style=aspect-ratio:600/521><figure style=background-color:#4f504f;aspect-ratio:600/521><img class=lazyload width=600 height=521 data-src=/projects/vexworlds2025/photos/cropped-hooks2_hu_8ce20f91a9b5fc55.png alt></figure><meta itemprop=contentUrl content="/projects/vexworlds2025/photos/cropped-hooks2.png"><span itemprop=creator itemtype=https://schema.org/Person itemscope><meta itemprop=name content="Will Steedman"></span></a><a class=gallery-item href=/projects/vexworlds2025/photos/Diagramof24.jpg data-pswp-src=/projects/vexworlds2025/photos/Diagramof24_hu_6ca1666f7d99bd76.jpg data-pswp-width=1149 data-pswp-height=725 data-pswp-target=photos/diagramof24.jpg title itemscope itemtype=https://schema.org/ImageObject style=aspect-ratio:600/379><figure style=background-color:#f9faf9;aspect-ratio:600/379><img class=lazyload width=600 height=379 data-src=/projects/vexworlds2025/photos/Diagramof24_hu_ad1def54f2bfcf29.jpg alt></figure><meta itemprop=contentUrl content="/projects/vexworlds2025/photos/Diagramof24.jpg"><span itemprop=creator itemtype=https://schema.org/Person itemscope><meta itemprop=name content="Will Steedman"></span></a><a class=gallery-item href=/projects/vexworlds2025/photos/feedfail.png data-pswp-src=/projects/vexworlds2025/photos/feedfail_hu_2fd96eadf003bf3e.png data-pswp-width=1512 data-pswp-height=1145 data-pswp-target=photos/feedfail.png title itemscope itemtype=https://schema.org/ImageObject style=aspect-ratio:600/454><figure style=background-color:#b0a89d;aspect-ratio:600/454><img class=lazyload width=600 height=454 data-src=/projects/vexworlds2025/photos/feedfail_hu_d64706cb13ce7b58.png alt></figure><meta itemprop=contentUrl content="/projects/vexworlds2025/photos/feedfail.png"><span itemprop=creator itemtype=https://schema.org/Person itemscope><meta itemprop=name content="Will Steedman"></span></a><a class=gallery-item href=/projects/vexworlds2025/photos/fullphoto.png data-pswp-src=/projects/vexworlds2025/photos/fullphoto_hu_be7bd7824d506782.png data-pswp-width=846 data-pswp-height=549 data-pswp-target=photos/fullphoto.png title itemscope itemtype=https://schema.org/ImageObject style=aspect-ratio:600/389><figure style=background-color:#452f3d;aspect-ratio:600/389><img class=lazyload width=600 height=389 data-src=/projects/vexworlds2025/photos/fullphoto_hu_70fb76115886a374.png alt></figure><meta itemprop=contentUrl content="/projects/vexworlds2025/photos/fullphoto.png"><span itemprop=creator itemtype=https://schema.org/Person itemscope><meta itemprop=name content="Will Steedman"></span></a><a class=gallery-item href=/projects/vexworlds2025/photos/IMG_3081.jpg data-pswp-src=/projects/vexworlds2025/photos/IMG_3081_hu_7a8353e69a0f45a.jpg data-pswp-width=1600 data-pswp-height=1200 data-pswp-target=photos/img_3081.jpg title itemscope itemtype=https://schema.org/ImageObject style=aspect-ratio:600/450><figure style=background-color:#b192a1;aspect-ratio:600/450><img class=lazyload width=600 height=450 data-src=/projects/vexworlds2025/photos/IMG_3081_hu_e942c3edc6334df1.jpg alt></figure><meta itemprop=contentUrl content="/projects/vexworlds2025/photos/IMG_3081.jpg"><span itemprop=creator itemtype=https://schema.org/Person itemscope><meta itemprop=name content="Will Steedman"></span></a><a class=gallery-item href=/projects/vexworlds2025/photos/IMG_3084.jpg data-pswp-src=/projects/vexworlds2025/photos/IMG_3084_hu_20e9668e35261191.jpg data-pswp-width=1200 data-pswp-height=1600 data-pswp-target=photos/img_3084.jpg title itemscope itemtype=https://schema.org/ImageObject style=aspect-ratio:450/600><figure style=background-color:#434647;aspect-ratio:450/600><img class=lazyload width=450 height=600 data-src=/projects/vexworlds2025/photos/IMG_3084_hu_5a6180e59b787f04.jpg alt></figure><meta itemprop=contentUrl content="/projects/vexworlds2025/photos/IMG_3084.jpg"><span itemprop=creator itemtype=https://schema.org/Person itemscope><meta itemprop=name content="Will Steedman"></span></a></div></section><hgroup style=margin-top:8rem><h2>Related albums</h2></hgroup><section class=galleries><a class=card href=https://wksteed.net/projects/vexhsqual/ title="VEX Robotics Qualification Robots"><figure style=background-color:#3b3637><img class=lazyload width=600 height=450 data-src=/projects/vexhsqual/featured_hu_9799a4d3a9cfe746.jpg alt="VEX Robotics Qualification Robots"></figure><div class=project-summary-box><h2>VEX Robotics Qualification Robots</h2><ul class=project-highlight-list><li>Directed mechanical design for four VEX U competition robots.</li><li>Used adjustable, test-driven mechanisms to improve scoring consistency.</li><li>Reached third globally, earned eight awards, and set an unofficial autonomous-skills record.</li></ul></div></a><a class=card href=https://wksteed.net/projects/vrhandtracking/ title="VR Hand Tracking Characterization"><figure style=background-color:#504d49><img class=lazyload width=600 height=484 data-src=/projects/vrhandtracking/featured_hu_717d44c727f8ef65.png alt="VR Hand Tracking Characterization"></figure><div class=project-summary-box><h2>VR Hand Tracking Characterization</h2><ul class=project-highlight-list><li>Built repeatable VR hand-tracking experiments around a 7-DOF KUKA cobot.</li><li>Combined motion capture with a 3D-printed hand to establish sub-millimeter ground truth.</li><li>Compared Meta Quest headsets in research published at IEEE VR 2025.</li></ul></div></a><a class=card href=https://wksteed.net/projects/snowcone/ title="Robot-Served Snow Cone Cell"><figure style=background-color:#beb8aa><img class=lazyload width=600 height=550 data-src=/projects/snowcone/featured_hu_d36dcdaacb7429fe.png alt="Robot-Served Snow Cone Cell"></figure><div class=project-summary-box><h2>Robot-Served Snow Cone Cell</h2><ul class=project-highlight-list><li>Helped build a robot cell that prepared and served snow cones automatically.</li><li>Designed the cell layout and a physical ordering interface for red or blue cones.</li><li>Connected user input to a ROS 2 sequence that served roughly 50 conference guests.</li></ul></div></a></section></main><footer><section class=social-icons><a target=_blank rel=noopener title=GitHub href=https://github.com/steedas><svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483.0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951.0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65.0.0.84-.27 2.75 1.026A9.564 9.564.0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688.0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855.0 1.338-.012 2.419-.012 2.747.0.268.18.58.688.482A10.019 10.019.0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
-</a><a target=_blank rel=noopener title=YouTube href=https://www.youtube.com/@willsteedman133><svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19.812 5.418c.861.23 1.538.907 1.768 1.768C21.998 8.746 22 12 22 12s0 3.255-.418 4.814a2.504 2.504.0 01-1.768 1.768c-1.56.419-7.814.419-7.814.419s-6.255.0-7.814-.419a2.505 2.505.0 01-1.768-1.768C2 15.255 2 12 2 12s0-3.255.417-4.814a2.507 2.507.0 011.768-1.768C5.744 5 11.998 5 11.998 5s6.255.0 7.814.418zM15.194 12 10 15V9l5.194 3z" clip-rule="evenodd"/></svg>
-</a><a title=E-Mail href=mailto:steedmanwill@gmail.com><svg width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3A1.5 1.5.0 001 4.5v.793c.026.009.051.02.076.032L7.674 8.51c.206.1.446.1.652.0l6.598-3.185A.755.755.0 0115 5.293V4.5A1.5 1.5.0 0013.5 3h-11z"/><path d="M15 6.954 8.978 9.86a2.25 2.25.0 01-1.956.0L1 6.954V11.5A1.5 1.5.0 002.5 13h11a1.5 1.5.0 001.5-1.5V6.954z"/></svg></a></section><section></section></footer><script src=/js/gallery-toggle.js></script></body></html>
+<!doctype html>
+<html class="light" lang="en-us">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VEX Robotics Worlds 2025: Managing Complexity in Mechanical Design - Will Steedman</title>
+  <link rel="canonical" href="http://localhost:1313/projects/vexworlds2025/" />
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+  <link rel="icon" type="image/png" href="/images/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
+  <meta name="description" content="Building complicated robots fast" />
+  
+  
+    <meta name="robots" content="index, follow" />
+  
+  <meta property="og:url" content="http://localhost:1313/projects/vexworlds2025/" />
+  <meta property="og:site_name" content="Will Steedman">
+  <meta property="og:title" content="VEX Robotics Worlds 2025: Managing Complexity in Mechanical Design">
+  <meta property="og:description" content="Building complicated robots fast">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="projects">
+    <meta property="article:published_time" content="2025-05-23T00:00:00+00:00" />
+    <meta property="article:modified_time" content="2025-05-23T00:00:00+00:00" />
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <meta property="og:image" content="http://localhost:1313/projects/vexworlds2025/featured_hu_ba676d0724baa50e.JPG" />
+  
+  <link rel="stylesheet" href="/css/main.min.da804895fe37a78a0e8574ca6f75a94cf70bf9c0fd76bce6f95075de06c27b70.css" />
+  
+  
+  <script src="/js/main.0eb0eb92728598293363fdc62b8d57f6e03d35d65a9c5ce4ec33504b4996b9c5.js" defer></script><link rel="stylesheet" href="/css/custom.css">
+<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+</head>
+
+  <body>
+    <header>
+  
+    <a class="btn btn-square" href="/projects/" title="All Projects">
+      <svg width="24" height="24" data-slot="icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path clip-rule="evenodd" fill-rule="evenodd" d="M11.03 3.97a.75.75 0 0 1 0 1.06l-6.22 6.22H21a.75.75 0 0 1 0 1.5H4.81l6.22 6.22a.75.75 0 1 1-1.06 1.06l-7.5-7.5a.75.75 0 0 1 0-1.06l7.5-7.5a.75.75 0 0 1 1.06 0Z"></path>
+      </svg>
+    </a>
+  
+  
+    <ul>
+      <li>
+        <button class="btn btn-square" id="menu-toggle" aria-expanded="false" type="button" title="Menu">
+          <svg class="icon-menu" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path clip-rule="evenodd" fill-rule="evenodd" d="M3 6.75A.75.75 0 0 1 3.75 6h16.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 6.75ZM3 12a.75.75 0 0 1 .75-.75h16.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 12Zm0 5.25a.75.75 0 0 1 .75-.75h16.5a.75.75 0 0 1 0 1.5H3.75a.75.75 0 0 1-.75-.75Z"></path>
+          </svg>
+          <svg class="icon-close hidden" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path clip-rule="evenodd" fill-rule="evenodd" d="M5.47 5.47a.75.75 0 0 1 1.06 0L12 10.94l5.47-5.47a.75.75 0 1 1 1.06 1.06L13.06 12l5.47 5.47a.75.75 0 1 1-1.06 1.06L12 13.06l-5.47 5.47a.75.75 0 0 1-1.06-1.06L10.94 12 5.47 6.53a.75.75 0 0 1 0-1.06Z"></path>
+          </svg>
+        </button>
+      </li>
+    </ul>
+  
+</header>
+
+  <menu class="hidden" id="menu">
+    
+      <li itemscope itemtype="http://www.schema.org/SiteNavigationElement">
+        <a aria-current="false" href="/" itemprop="url">
+          <span itemprop="name">Home</span>
+        </a>
+      </li>
+    
+      <li itemscope itemtype="http://www.schema.org/SiteNavigationElement">
+        <a aria-current="true" href="/projects/" itemprop="url">
+          <span itemprop="name">Projects</span>
+        </a>
+      </li>
+    
+      <li itemscope itemtype="http://www.schema.org/SiteNavigationElement">
+        <a aria-current="false" href="/skills/" itemprop="url">
+          <span itemprop="name">Skills</span>
+        </a>
+      </li>
+    
+      <li itemscope itemtype="http://www.schema.org/SiteNavigationElement">
+        <a aria-current="false" href="/resume.pdf" itemprop="url">
+          <span itemprop="name">Resume</span>
+        </a>
+      </li>
+    
+      <li itemscope itemtype="http://www.schema.org/SiteNavigationElement">
+        <a aria-current="false" href="https://github.com/steedas" itemprop="url">
+          <span itemprop="name">GitHub</span>
+        </a>
+      </li>
+    
+  </menu>
+
+
+
+    <main>
+      
+  
+  <hgroup>
+    <h1>VEX Robotics Worlds 2025: Managing Complexity in Mechanical Design</h1>
+    
+      <p>Building complicated robots fast</p>
+    
+  </hgroup>
+
+
+
+  
+    
+    
+    
+      <section class="project-overview" aria-labelledby="project-overview-title">
+        
+          <div class="project-overview-media project-overview-video">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/u0Kd9gK6MIQ"
+              title="VEX Robotics Hardware Leadership video overview"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen></iframe>
+          </div>
+        
+        <div class="project-overview-box">
+          <h2 id="project-overview-title">Project at a glance</h2>
+          <ul>
+            <li>Directed mechanical development for two complex VEX U Worlds robots.</li><li>Delivered custom climbing, scoring, drivetrain, sensor, and CNC-machined subsystems.</li><li>Won 12 awards, the Worlds Build Award, and the AI Skills World Championship.</li>
+          </ul>
+        </div>
+      </section>
+    
+  
+
+  
+    <section class="prose">
+      <p><img src="photos/Diagramof24.jpg" alt="Mecha"></p>
+<p>This post covers the second half of my year directing mechanical design for the Queen&rsquo;s VEX Robotics Team. QVEX competes in a two-vs-two university robotics game that changes every year. The 2024–2025 game, High Stakes, challenged teams to score rings on stakes and climb a three-foot ladder. In eight months, we built <strong>four robots, won 12 awards at six tournaments across North America, developed unconventional mechanisms, and became the VEX AI Skills World Champions.</strong></p>
+<h3 id="what-we-built">What We Built</h3>
+<p>From February to May, we built two robots. One used a differential-swerve drivetrain with a power take-off (PTO) that redirected drivetrain power into a ladder-climbing mechanism. The other used a conventional tank drivetrain optimized for speed. Both collected rings from the floor and scored them on stakes. During the 30-second autonomous period, onboard LiDARs, IMUs, cameras, and custom sensor PCBs supported field localization. The Pits N&rsquo; Parts overview video above explains the robots in detail.</p>
+<p>Here is the climbing robot reaching the top of the ladder for the first time. The PTO redirects drivetrain power into a cascading lift that raises and lowers the robot.</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/yVdXrw7podE?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+		</div>
+
+<p>It is customary to make a reveal video for your robots, so here is ours:</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/gwJQ0-WaGBs?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+		</div>
+
+<p>This World Championship match showcases both robots, although our alliance was disqualified for interfering with the opposing team&rsquo;s climb.</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/G5b_peQi3Zk?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+		</div>
+
+<p>Here is the 24-inch robot in CAD. We use Onshape for its version-control and collaboration features.</p>
+<p><img src="photos/Diagramof24.jpg" alt="Mecha"></p>
+<p>Managing the number of interacting subsystems required clear interface definitions and regular communication across the team.</p>
+<p>We performed extensive subsystem and full-robot testing to improve reliability:</p>
+<p><div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/Qzl7bENZBUk?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+		</div>
+
+<em>HTD5M Belt Scoring Testing</em></p>
+<p><div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/KSeBvh8tQlI?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+		</div>
+
+<em>Cascade Lift Testing</em></p>
+<p><div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/iHV70E8YGTM?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+		</div>
+
+<em>Swerve Debugging</em></p>
+<p><div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/3ybUwoIi1vw?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+		</div>
+
+<em>Full Scoring Test</em></p>
+<h3 id="how-we-made-it">How We Made It</h3>
+<p>The VEX U rules restrict the available sensors, actuators, and materials. Teams must use VEX motors—small DC gearmotors with encoders—and most sensors must come from the VEX ecosystem, although devices such as LiDARs are permitted. Our robots combined 3D-printed PLA+ parts with CNC-machined polycarbonate and 6061 aluminum.</p>
+<p>The team&rsquo;s first CNC router expanded our design capabilities and allowed us to produce high-strength parts quickly.</p>
+<p><img src="photos/CNC.png" alt="CNC">
+<em>CNC-machined polycarbonate frame parts. When properly braced, polycarbonate provides excellent strength and impact resistance where PLA is insufficient but aluminum is unnecessary.</em></p>
+<p>We used 3D printing for complex geometry that still needed moderate strength. These double-jointed intake ramps are one example: the lower joint needed a cutout that interlocked with the upper ramp and would have been difficult to machine on our CNC router.</p>
+<p><div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/9vgiFXOr3lA?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+		</div>
+
+<em>The white PLA ramps combine complex geometry with enough strength to withstand impacts from the ladder.</em></p>
+<p>These ladder hooks were initially machined from polycarbonate, but excessive deflection led us to switch to 6061 aluminum.</p>
+<p><img src="photos/cropped-hooks2.png" alt="Hooks"></p>
+<p>This season taught me how to generate G-code from 3D models, set work offsets and zero positions, manage chips with dust collection, and select appropriate feeds and speeds.</p>
+<p><img src="photos/feedfail.png" alt="Bad"></p>
+<h3 id="what-we-learned">What We Learned</h3>
+<p>My three main takeaways were the importance of concept selection, material choice, and disciplined CAD practices.</p>
+<p>Strong execution cannot rescue the wrong concept. We spent more time comparing ideas before committing to detailed design, using quick prototypes whenever we lacked enough information to make a confident decision.</p>
+<p>Material selection also became a central part of the design process. Instead of defaulting to 3D printing, we selected PLA, polycarbonate, or aluminum based on geometry, strength, stiffness, mass, and cost. Bearings and idlers also helped control friction in heavily loaded mechanisms.</p>
+<p>Early in the season, I often left sketches underdefined because rebuilding one seemed faster than constraining it properly. That approach failed as the assembly grew to hundreds of parts. Fully defining sketches and building stable references made later changes far more manageable.</p>
+<h3 id="what-we-accomplished">What We Accomplished</h3>
+<p>This year we won 12 awards in total, including being named the Canadian Skills Champions and the VEX AI World Skills Champions.</p>
+<p><img src="photos/Awards.png" alt="Award1"></p>
+<p>I am proud of the team&rsquo;s work designing and testing these robots. Among 100 teams, we received the World Championship Build Award for construction quality, durability, attention to detail, and reliability.</p>
+<p><img src="photos/fullphoto.png" alt="Award2">
+<em>Our qualification robots and their results</em></p>
+<p><img src="photos/IMG_3081.jpg" alt="Sun">
+<em>Sunrise in Kingston after late-night building</em></p>
+
+    </section>
+  
+  
+    <section class="gallery">
+  <div id="gallery" style="visibility: hidden; height: 1px; overflow: hidden">
+    
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+    
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/vexworlds2025/featured.JPG" data-pswp-src="/projects/vexworlds2025/featured_hu_ba676d0724baa50e.JPG" data-pswp-width="1600" data-pswp-height="1200" data-pswp-target="featured.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 450">
+        <figure style="background-color: #bbb9b5; aspect-ratio: 600 / 450">
+          <img class="lazyload" width="600" height="450" data-src="/projects/vexworlds2025/featured_hu_1c915671065a709.JPG" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/vexworlds2025/featured.JPG" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/vexworlds2025/photos/Awards.png" data-pswp-src="/projects/vexworlds2025/photos/Awards_hu_20110e8324a3e2e3.png" data-pswp-width="1600" data-pswp-height="1200" data-pswp-target="photos/awards.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 450">
+        <figure style="background-color: #eae9e6; aspect-ratio: 600 / 450">
+          <img class="lazyload" width="600" height="450" data-src="/projects/vexworlds2025/photos/Awards_hu_aa38b02e99eafce1.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/vexworlds2025/photos/Awards.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/vexworlds2025/photos/CNC.png" data-pswp-src="/projects/vexworlds2025/photos/CNC_hu_924e427ad88f0774.png" data-pswp-width="1600" data-pswp-height="900" data-pswp-target="photos/cnc.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 338">
+        <figure style="background-color: #b2ad9f; aspect-ratio: 600 / 338">
+          <img class="lazyload" width="600" height="338" data-src="/projects/vexworlds2025/photos/CNC_hu_e13366de9e2985a5.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/vexworlds2025/photos/CNC.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/vexworlds2025/photos/cropped-hooks2.png" data-pswp-src="/projects/vexworlds2025/photos/cropped-hooks2_hu_1b4f43023bef925e.png" data-pswp-width="811" data-pswp-height="704" data-pswp-target="photos/cropped-hooks2.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 521">
+        <figure style="background-color: #4f504f; aspect-ratio: 600 / 521">
+          <img class="lazyload" width="600" height="521" data-src="/projects/vexworlds2025/photos/cropped-hooks2_hu_8ce20f91a9b5fc55.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/vexworlds2025/photos/cropped-hooks2.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/vexworlds2025/photos/Diagramof24.jpg" data-pswp-src="/projects/vexworlds2025/photos/Diagramof24_hu_6ca1666f7d99bd76.jpg" data-pswp-width="1149" data-pswp-height="725" data-pswp-target="photos/diagramof24.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 379">
+        <figure style="background-color: #f9faf9; aspect-ratio: 600 / 379">
+          <img class="lazyload" width="600" height="379" data-src="/projects/vexworlds2025/photos/Diagramof24_hu_ad1def54f2bfcf29.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/vexworlds2025/photos/Diagramof24.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/vexworlds2025/photos/feedfail.png" data-pswp-src="/projects/vexworlds2025/photos/feedfail_hu_2fd96eadf003bf3e.png" data-pswp-width="1512" data-pswp-height="1145" data-pswp-target="photos/feedfail.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 454">
+        <figure style="background-color: #b0a89d; aspect-ratio: 600 / 454">
+          <img class="lazyload" width="600" height="454" data-src="/projects/vexworlds2025/photos/feedfail_hu_d64706cb13ce7b58.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/vexworlds2025/photos/feedfail.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/vexworlds2025/photos/fullphoto.png" data-pswp-src="/projects/vexworlds2025/photos/fullphoto_hu_be7bd7824d506782.png" data-pswp-width="846" data-pswp-height="549" data-pswp-target="photos/fullphoto.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 389">
+        <figure style="background-color: #452f3d; aspect-ratio: 600 / 389">
+          <img class="lazyload" width="600" height="389" data-src="/projects/vexworlds2025/photos/fullphoto_hu_70fb76115886a374.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/vexworlds2025/photos/fullphoto.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/vexworlds2025/photos/IMG_3081.jpg" data-pswp-src="/projects/vexworlds2025/photos/IMG_3081_hu_7a8353e69a0f45a.jpg" data-pswp-width="1600" data-pswp-height="1200" data-pswp-target="photos/img_3081.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 450">
+        <figure style="background-color: #b192a1; aspect-ratio: 600 / 450">
+          <img class="lazyload" width="600" height="450" data-src="/projects/vexworlds2025/photos/IMG_3081_hu_e942c3edc6334df1.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/vexworlds2025/photos/IMG_3081.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/vexworlds2025/photos/IMG_3084.jpg" data-pswp-src="/projects/vexworlds2025/photos/IMG_3084_hu_20e9668e35261191.jpg" data-pswp-width="1200" data-pswp-height="1600" data-pswp-target="photos/img_3084.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 450 / 600">
+        <figure style="background-color: #434647; aspect-ratio: 450 / 600">
+          <img class="lazyload" width="450" height="600" data-src="/projects/vexworlds2025/photos/IMG_3084_hu_5a6180e59b787f04.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/vexworlds2025/photos/IMG_3084.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+  </div>
+</section>
+
+    
+
+  <hgroup style="margin-top: 8rem">
+    <h2>Related albums</h2>
+  </hgroup>
+  <section class="galleries">
+    
+      
+
+
+  <a class="card" href="http://localhost:1313/projects/vexhsqual/" title="VEX Robotics Qualification Robots">
+    <figure style="background-color: #3b3637">
+      <img class="lazyload"
+           width="600"
+           height="450"
+           data-src="/projects/vexhsqual/featured_hu_9799a4d3a9cfe746.jpg"
+           alt="VEX Robotics Qualification Robots" />
+    </figure>
+    <div class="project-summary-box">
+      <h2>VEX Robotics Qualification Robots</h2>
+      
+        <ul class="project-highlight-list">
+          <li>Directed mechanical design for four VEX U competition robots.</li><li>Used adjustable, test-driven mechanisms to improve scoring consistency.</li><li>Reached third globally, earned eight awards, and set an unofficial autonomous-skills record.</li>
+        </ul>
+      
+    </div>
+  </a>
+
+
+    
+      
+
+
+  <a class="card" href="http://localhost:1313/projects/vrhandtracking/" title="VR Hand Tracking Characterization">
+    <figure style="background-color: #504d49">
+      <img class="lazyload"
+           width="600"
+           height="484"
+           data-src="/projects/vrhandtracking/featured_hu_717d44c727f8ef65.png"
+           alt="VR Hand Tracking Characterization" />
+    </figure>
+    <div class="project-summary-box">
+      <h2>VR Hand Tracking Characterization</h2>
+      
+        <ul class="project-highlight-list">
+          <li>Built repeatable VR hand-tracking experiments around a 7-DOF KUKA cobot.</li><li>Combined motion capture with a 3D-printed hand to establish sub-millimeter ground truth.</li><li>Compared Meta Quest headsets in research published at IEEE VR 2025.</li>
+        </ul>
+      
+    </div>
+  </a>
+
+
+    
+      
+
+
+  <a class="card" href="http://localhost:1313/projects/snowcone/" title="Robot-Served Snow Cone Cell">
+    <figure style="background-color: #beb8aa">
+      <img class="lazyload"
+           width="600"
+           height="550"
+           data-src="/projects/snowcone/featured_hu_d36dcdaacb7429fe.png"
+           alt="Robot-Served Snow Cone Cell" />
+    </figure>
+    <div class="project-summary-box">
+      <h2>Robot-Served Snow Cone Cell</h2>
+      
+        <ul class="project-highlight-list">
+          <li>Helped build a robot cell that prepared and served snow cones automatically.</li><li>Designed the cell layout and a physical ordering interface for red or blue cones.</li><li>Connected user input to a ROS 2 sequence that served roughly 50 conference guests.</li>
+        </ul>
+      
+    </div>
+  </a>
+
+
+    
+  </section>
+
+
+  
+
+    </main>
+    <footer>
+  
+  <section class="social-icons">
+    
+    
+    
+    
+    
+    
+      <a target="_blank" rel="noopener" title="GitHub" href="https://github.com/steedas">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path>
+        </svg>
+      </a>
+    
+    
+    
+      <a target="_blank" rel="noopener" title="YouTube" href="https://www.youtube.com/@willsteedman133">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill-rule="evenodd" d="M19.812 5.418c.861.23 1.538.907 1.768 1.768C21.998 8.746 22 12 22 12s0 3.255-.418 4.814a2.504 2.504 0 0 1-1.768 1.768c-1.56.419-7.814.419-7.814.419s-6.255 0-7.814-.419a2.505 2.505 0 0 1-1.768-1.768C2 15.255 2 12 2 12s0-3.255.417-4.814a2.507 2.507 0 0 1 1.768-1.768C5.744 5 11.998 5 11.998 5s6.255 0 7.814.418ZM15.194 12 10 15V9l5.194 3Z" clip-rule="evenodd"></path>
+        </svg>
+      </a>
+    
+    
+    
+      <a title="E-Mail" href="mailto:steedmanwill@gmail.com">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M2.5 3A1.5 1.5 0 0 0 1 4.5v.793c.026.009.051.02.076.032L7.674 8.51c.206.1.446.1.652 0l6.598-3.185A.755.755 0 0 1 15 5.293V4.5A1.5 1.5 0 0 0 13.5 3h-11Z"></path>
+          <path d="M15 6.954 8.978 9.86a2.25 2.25 0 0 1-1.956 0L1 6.954V11.5A1.5 1.5 0 0 0 2.5 13h11a1.5 1.5 0 0 0 1.5-1.5V6.954Z"></path>
+        </svg>
+      </a>
+    
+    
+    
+    
+  </section>
+
+
+  <section>
+    
+    
+  </section>
+</footer>
+<script src="/js/gallery-toggle.js"></script>
+
+
+  </body>
+</html>
