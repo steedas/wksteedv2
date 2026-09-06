@@ -91,6 +91,14 @@
 
   
 
+  
+
+  
+
+  
+
+  
+
 
   <meta property="og:image" content="http://localhost:1313/projects/actuator/Featured_hu_453294578efa7e4e.png" />
   
@@ -186,7 +194,7 @@
         
           <div class="project-overview-media project-overview-video">
             <iframe
-              src="https://www.youtube-nocookie.com/embed/fw3Frv8JM9E"
+              src="https://www.youtube-nocookie.com/embed/MGKKQ7s9hGI"
               title="Custom 3D-Printed BLDC Actuator video overview"
               loading="lazy"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -196,7 +204,7 @@
         <div class="project-overview-box">
           <h2 id="project-overview-title">Project at a glance</h2>
           <ul>
-            <li>Designed a four-layer STM32 inverter for three-phase BLDC motor control.</li><li>Integrated encoder feedback, current sensing, CAN, and regenerative overvoltage protection.</li><li>Built a modular 19:1 3D-printed cycloidal gearbox with measured torque up to 20Nm</li>
+            <li>Designed a four-layer STM32 inverter for three-phase BLDC motor control</li><li>Integrated encoder feedback, current sensing, FOC and CAN w/ external commands</li><li>Built a modular 19:1 3D-printed cycloidal gearbox with measured torque up to 20Nm</li>
           </ul>
         </div>
       </section>
@@ -290,26 +298,161 @@ Output hub installed</p>
 <p><img src="images/V1CAD.png" alt="v1Cad"></p>
 <p>Version one featured a pocketed mid section, a ~2cm cycloidal gearbox and large retaining bearings on both the top and bottom side of the gearboxes to manage axial loads.</p>
 <h3 id="controls">Controls</h3>
+<p>A three-phase motor has three stator windings driven 120 electrical degrees apart. Their combined magnetic field rotates and pulls the permanent-magnet rotor with it. Electrical frequency sets speed, and reversing the phase order reverses direction.</p>
+<p><img src="images/BLDC-Motor.gif" alt="Three-phase BLDC motor working principle">
+The three stator coil groups energize in sequence, rotating the surrounding field; the central N/S permanent-magnet rotor turns to remain aligned with it.</p>
+<p>The inverter turns DC into those three phase voltages using three MOSFET half-bridges. I implemented six-step commutation, open-loop SVPWM, and encoder-based FOC.</p>
 <h3 id="6-step-commutation">6-Step Commutation</h3>
-<p><img src="images/SixStep.png" alt="6-step-diagram"></p>
+<p>Six-step commutation drives one phase high, one low, and leaves one floating. Advancing through six combinations moves the field by 60 degrees each time. Duty controls torque and step rate controls speed; the discrete jumps make it noisier and less smooth than SVPWM or FOC.</p>
+<p><a href="https://github.com/steedas/ESC-V0.5-Firmware/blob/main/Core/Src/main.c#L8759-L8779"><code>CommutateStep()</code></a> selects the phase combination:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">CommutateStep</span>(<span style="color:#66d9ef">uint8_t</span> step, <span style="color:#66d9ef">uint16_t</span> duty)
+</span></span><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">switch</span> (step <span style="color:#f92672">%</span> <span style="color:#ae81ff">6U</span>)
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">case</span> <span style="color:#ae81ff">0</span><span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">Commutate</span>(<span style="color:#ae81ff">1</span>, <span style="color:#ae81ff">2</span>, <span style="color:#ae81ff">3</span>, duty);
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">break</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">case</span> <span style="color:#ae81ff">1</span><span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">Commutate</span>(<span style="color:#ae81ff">1</span>, <span style="color:#ae81ff">3</span>, <span style="color:#ae81ff">2</span>, duty);
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">break</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">case</span> <span style="color:#ae81ff">2</span><span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">Commutate</span>(<span style="color:#ae81ff">2</span>, <span style="color:#ae81ff">3</span>, <span style="color:#ae81ff">1</span>, duty);
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">break</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">case</span> <span style="color:#ae81ff">3</span><span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">Commutate</span>(<span style="color:#ae81ff">2</span>, <span style="color:#ae81ff">1</span>, <span style="color:#ae81ff">3</span>, duty);
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">break</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">case</span> <span style="color:#ae81ff">4</span><span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">Commutate</span>(<span style="color:#ae81ff">3</span>, <span style="color:#ae81ff">1</span>, <span style="color:#ae81ff">2</span>, duty);
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">break</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">default</span><span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">Commutate</span>(<span style="color:#ae81ff">3</span>, <span style="color:#ae81ff">2</span>, <span style="color:#ae81ff">1</span>, duty);
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">break</span>;
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p><a href="https://github.com/steedas/ESC-V0.5-Firmware/blob/main/Core/Src/main.c#L2832-L2852"><code>Commutate()</code></a> briefly disables all phases to prevent shoot-through, applies the selected high/low/floating state, latches TIM1, re-enables PWM, and samples current from the low phase:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">Commutate</span>(<span style="color:#66d9ef">uint8_t</span> high, <span style="color:#66d9ef">uint8_t</span> low, <span style="color:#66d9ef">uint8_t</span> floating, <span style="color:#66d9ef">uint16_t</span> duty)
+</span></span><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">Motor_PWM_Off</span>();
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">/* Conservative break-before-make blanking for six-step debug paths. */</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">Phase_Disconnected</span>(<span style="color:#ae81ff">1</span>);
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">Phase_Disconnected</span>(<span style="color:#ae81ff">2</span>);
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">Phase_Disconnected</span>(<span style="color:#ae81ff">3</span>);
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">delay_us</span>(<span style="color:#ae81ff">1</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">Phase_High</span>(high, duty);
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">Phase_Low</span>(low);
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">Phase_Disconnected</span>(floating);
+</span></span><span style="display:flex;"><span>  TIM1<span style="color:#f92672">-&gt;</span>EGR <span style="color:#f92672">=</span> TIM_EGR_UG;
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">Motor_PWM_Enable</span>();
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">CurrentSense_SampleLowPhase</span>(low);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  prev_high <span style="color:#f92672">=</span> high;
+</span></span><span style="display:flex;"><span>  prev_low <span style="color:#f92672">=</span> low;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p><img src="images/SixStep.png" alt="6-step-diagram">
+Each vertical band is one commutation sector. The six PWM1H/L, PWM2H/L, and PWM3H/L traces show one phase driven high, another driven low, and the remaining phase disconnected before their roles rotate in the next sector.</p>
 <p><div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
 			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/0OirFBX9P-M?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
 		</div>
 
 6-Stage Commutation with varying target velocity</p>
 <h3 id="space-vector-pwm">Space Vector PWM</h3>
+<p>SVPWM represents the requested voltage as a vector inside the diagram&rsquo;s hexagon. Within each 60-degree sector, it blends the two nearest active vectors for times <code>t1</code> and <code>t2</code> and splits the unused time <code>t0</code>. Updating the vector at 20 kHz produces a smoother rotating field than six-step, but this implementation is still open-loop.</p>
+<p><code>CCR1</code>, <code>CCR2</code>, and <code>CCR3</code> are TIM1&rsquo;s capture/compare registers for motor phases A, B, and C. In center-aligned PWM mode, TIM1 counts from zero to <code>ARR</code> and back; each <code>CCR</code> value sets how long that channel is on during the cycle, so duty is approximately <code>CCR / ARR</code>. With <code>ARR = 2799</code>, compare values of 0, 1400, and 2799 represent approximately 0%, 50%, and 100% duty. The sector calculation gives the three channels different compare values to synthesize <code>Vref</code>, while <code>t0 / 2</code> centers the zero-vector time around the active pulses.</p>
+<p><a href="https://github.com/steedas/ESC-V0.5-Firmware/blob/main/Core/Src/main.c#L2552-L2600"><code>W_SVPWM_Update()</code></a> calculates the vector times and rotates the TIM1 compare pattern between sectors:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#66d9ef">if</span> (electrical_angle_rad <span style="color:#f92672">&lt;=</span> PI_F <span style="color:#f92672">/</span> <span style="color:#ae81ff">3.0f</span> <span style="color:#f92672">&amp;&amp;</span>
+</span></span><span style="display:flex;"><span>    electrical_angle_rad <span style="color:#f92672">&gt;=</span> <span style="color:#ae81ff">0.0f</span>)
+</span></span><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">float</span> t1_normalized <span style="color:#f92672">=</span> modulation_strength <span style="color:#f92672">*</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">SVPWM_LookupSin</span>(sine_lut, PI_F <span style="color:#f92672">/</span> <span style="color:#ae81ff">3.0f</span> <span style="color:#f92672">-</span> electrical_angle_rad);
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">float</span> t2_normalized <span style="color:#f92672">=</span> modulation_strength <span style="color:#f92672">*</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">SVPWM_LookupSin</span>(sine_lut, electrical_angle_rad);
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">float</span> t0_normalized <span style="color:#f92672">=</span> <span style="color:#ae81ff">1.0f</span> <span style="color:#f92672">-</span> t1_normalized <span style="color:#f92672">-</span> t2_normalized;
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">*</span>CCR1 <span style="color:#f92672">=</span> (t1_normalized <span style="color:#f92672">+</span> t2_normalized <span style="color:#f92672">+</span> t0_normalized <span style="color:#f92672">/</span> <span style="color:#ae81ff">2.0f</span>) <span style="color:#f92672">*</span>
+</span></span><span style="display:flex;"><span>      FOC_TIM1_PERIOD_TICKS;
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">*</span>CCR2 <span style="color:#f92672">=</span> (t2_normalized <span style="color:#f92672">+</span> t0_normalized <span style="color:#f92672">/</span> <span style="color:#ae81ff">2.0f</span>) <span style="color:#f92672">*</span>
+</span></span><span style="display:flex;"><span>      FOC_TIM1_PERIOD_TICKS;
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">*</span>CCR3 <span style="color:#f92672">=</span> (t0_normalized <span style="color:#f92672">/</span> <span style="color:#ae81ff">2.0f</span>) <span style="color:#f92672">*</span> FOC_TIM1_PERIOD_TICKS;
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">else</span> <span style="color:#66d9ef">if</span> (electrical_angle_rad <span style="color:#f92672">&lt;=</span> <span style="color:#ae81ff">2.0f</span> <span style="color:#f92672">*</span> PI_F <span style="color:#f92672">/</span> <span style="color:#ae81ff">3.0f</span> <span style="color:#f92672">&amp;&amp;</span>
+</span></span><span style="display:flex;"><span>         electrical_angle_rad <span style="color:#f92672">&gt;</span> PI_F <span style="color:#f92672">/</span> <span style="color:#ae81ff">3.0f</span>)
+</span></span><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">float</span> t1_normalized <span style="color:#f92672">=</span> modulation_strength <span style="color:#f92672">*</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">SVPWM_LookupSin</span>(sine_lut,
+</span></span><span style="display:flex;"><span>                      <span style="color:#ae81ff">2.0f</span> <span style="color:#f92672">*</span> PI_F <span style="color:#f92672">/</span> <span style="color:#ae81ff">3.0f</span> <span style="color:#f92672">-</span> electrical_angle_rad);
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">float</span> t2_normalized <span style="color:#f92672">=</span> modulation_strength <span style="color:#f92672">*</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">SVPWM_LookupSin</span>(sine_lut, electrical_angle_rad <span style="color:#f92672">-</span> PI_F <span style="color:#f92672">/</span> <span style="color:#ae81ff">3.0f</span>);
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">float</span> t0_normalized <span style="color:#f92672">=</span> <span style="color:#ae81ff">1.0f</span> <span style="color:#f92672">-</span> t1_normalized <span style="color:#f92672">-</span> t2_normalized;
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">*</span>CCR1 <span style="color:#f92672">=</span> (t1_normalized <span style="color:#f92672">+</span> t0_normalized <span style="color:#f92672">/</span> <span style="color:#ae81ff">2.0f</span>) <span style="color:#f92672">*</span>
+</span></span><span style="display:flex;"><span>      FOC_TIM1_PERIOD_TICKS;
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">*</span>CCR2 <span style="color:#f92672">=</span> (t1_normalized <span style="color:#f92672">+</span> t2_normalized <span style="color:#f92672">+</span> t0_normalized <span style="color:#f92672">/</span> <span style="color:#ae81ff">2.0f</span>) <span style="color:#f92672">*</span>
+</span></span><span style="display:flex;"><span>      FOC_TIM1_PERIOD_TICKS;
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">*</span>CCR3 <span style="color:#f92672">=</span> (t0_normalized <span style="color:#f92672">/</span> <span style="color:#ae81ff">2.0f</span>) <span style="color:#f92672">*</span> FOC_TIM1_PERIOD_TICKS;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>The calculated values are written directly to the three timer channels by <a href="https://github.com/steedas/ESC-V0.5-Firmware/blob/main/Core/Src/main.c#L2676-L2681"><code>W_Assert_SVPWM_()</code></a>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#a6e22e">__HAL_TIM_SET_COMPARE</span>(<span style="color:#f92672">&amp;</span>htim1, TIM_CHANNEL_1, CCR1);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">__HAL_TIM_SET_COMPARE</span>(<span style="color:#f92672">&amp;</span>htim1, TIM_CHANNEL_2, CCR2);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">__HAL_TIM_SET_COMPARE</span>(<span style="color:#f92672">&amp;</span>htim1, TIM_CHANNEL_3, CCR3);
+</span></span></code></pre></div><p><img src="images/Space-vector-PWM-diagram.png" alt="SVPWM">
+Here <code>Vref</code> lies in sector 1 between switching states S1 <code>(0,0,1)</code> and S2 <code>(0,1,1)</code>. SVPWM alternates between those neighbors for <code>t1</code> and <code>t2</code>, then uses S0 or S7 for <code>t0</code>; the same calculation rotates around all six sectors.</p>
 <p><div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
 			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/cvpoDrAHh-k?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
 		</div>
 
 Space Vector PWM Implemented</p>
 <h3 id="foc">FOC</h3>
+<p>FOC uses encoder angle and measured phase current to keep the stator field aligned with the rotor. Clarke/Park transforms separate current into flux-producing <code>Id</code> and torque-producing <code>Iq</code>. At 20 kHz, PI controllers drive <code>Id</code> toward zero and <code>Iq</code> toward the torque command; inverse Park and SVPWM turn the result back into phase duties.</p>
+<p>The core of <a href="https://github.com/steedas/ESC-V0.5-Firmware/blob/main/Core/Src/main.c#L4399-L4578"><code>FOC_CurrentLoopISR()</code></a> shows the full path from measured current to PWM:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span>i_alpha <span style="color:#f92672">=</span> (<span style="color:#66d9ef">float</span>)g_foc_current_polarity <span style="color:#f92672">*</span> currents<span style="color:#f92672">-&gt;</span>ia;
+</span></span><span style="display:flex;"><span>i_beta <span style="color:#f92672">=</span> (<span style="color:#66d9ef">float</span>)g_foc_current_polarity <span style="color:#f92672">*</span>
+</span></span><span style="display:flex;"><span>         (currents<span style="color:#f92672">-&gt;</span>ia <span style="color:#f92672">+</span> (<span style="color:#ae81ff">2.0f</span> <span style="color:#f92672">*</span> currents<span style="color:#f92672">-&gt;</span>ib)) <span style="color:#f92672">*</span> (<span style="color:#ae81ff">1.0f</span> <span style="color:#f92672">/</span> SQRT3_F);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>id <span style="color:#f92672">=</span> (i_alpha <span style="color:#f92672">*</span> cos_theta) <span style="color:#f92672">+</span> (i_beta <span style="color:#f92672">*</span> sin_theta);
+</span></span><span style="display:flex;"><span>iq <span style="color:#f92672">=</span> (<span style="color:#f92672">-</span>i_alpha <span style="color:#f92672">*</span> sin_theta) <span style="color:#f92672">+</span> (i_beta <span style="color:#f92672">*</span> cos_theta);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">/* Current filtering and protection checks omitted here. */</span>
+</span></span><span style="display:flex;"><span>id_error <span style="color:#f92672">=</span> g_foc_id_reference_a <span style="color:#f92672">-</span> id_feedback;
+</span></span><span style="display:flex;"><span>iq_error <span style="color:#f92672">=</span> g_foc_iq_reference_a <span style="color:#f92672">-</span> iq_feedback;
+</span></span><span style="display:flex;"><span>g_foc_id_integrator <span style="color:#f92672">=</span> <span style="color:#a6e22e">ClampFloat</span>(g_foc_id_integrator <span style="color:#f92672">+</span>
+</span></span><span style="display:flex;"><span>                                  (FOC_CURRENT_KI <span style="color:#f92672">*</span> FOC_CURRENT_LOOP_DT_S <span style="color:#f92672">*</span> id_error),
+</span></span><span style="display:flex;"><span>                                  <span style="color:#f92672">-</span>FOC_MAX_MODULATION, FOC_MAX_MODULATION);
+</span></span><span style="display:flex;"><span>g_foc_iq_integrator <span style="color:#f92672">=</span> <span style="color:#a6e22e">ClampFloat</span>(g_foc_iq_integrator <span style="color:#f92672">+</span>
+</span></span><span style="display:flex;"><span>                                  (FOC_CURRENT_KI <span style="color:#f92672">*</span> FOC_CURRENT_LOOP_DT_S <span style="color:#f92672">*</span> iq_error),
+</span></span><span style="display:flex;"><span>                                  <span style="color:#f92672">-</span>FOC_MAX_MODULATION, FOC_MAX_MODULATION);
+</span></span><span style="display:flex;"><span>vd_unsaturated <span style="color:#f92672">=</span> (FOC_CURRENT_KP <span style="color:#f92672">*</span> id_error) <span style="color:#f92672">+</span> g_foc_id_integrator;
+</span></span><span style="display:flex;"><span>vq_unsaturated <span style="color:#f92672">=</span> (FOC_CURRENT_KP <span style="color:#f92672">*</span> iq_error) <span style="color:#f92672">+</span> g_foc_iq_integrator;
+</span></span><span style="display:flex;"><span>vd <span style="color:#f92672">=</span> vd_unsaturated;
+</span></span><span style="display:flex;"><span>vq <span style="color:#f92672">=</span> vq_unsaturated;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>magnitude_squared <span style="color:#f92672">=</span> (vd <span style="color:#f92672">*</span> vd) <span style="color:#f92672">+</span> (vq <span style="color:#f92672">*</span> vq);
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> (magnitude_squared <span style="color:#f92672">&gt;</span> (FOC_MAX_MODULATION <span style="color:#f92672">*</span> FOC_MAX_MODULATION))
+</span></span><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  magnitude <span style="color:#f92672">=</span> <span style="color:#a6e22e">sqrtf</span>(magnitude_squared);
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">float</span> scale <span style="color:#f92672">=</span> FOC_MAX_MODULATION <span style="color:#f92672">/</span> magnitude;
+</span></span><span style="display:flex;"><span>  vd <span style="color:#f92672">*=</span> scale;
+</span></span><span style="display:flex;"><span>  vq <span style="color:#f92672">*=</span> scale;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  g_foc_id_integrator <span style="color:#f92672">=</span> <span style="color:#a6e22e">ClampFloat</span>(
+</span></span><span style="display:flex;"><span>      g_foc_id_integrator <span style="color:#f92672">+</span> (vd <span style="color:#f92672">-</span> vd_unsaturated),
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">-</span>FOC_MAX_MODULATION, FOC_MAX_MODULATION);
+</span></span><span style="display:flex;"><span>  g_foc_iq_integrator <span style="color:#f92672">=</span> <span style="color:#a6e22e">ClampFloat</span>(
+</span></span><span style="display:flex;"><span>      g_foc_iq_integrator <span style="color:#f92672">+</span> (vq <span style="color:#f92672">-</span> vq_unsaturated),
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">-</span>FOC_MAX_MODULATION, FOC_MAX_MODULATION);
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">float</span> v_alpha;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">float</span> v_beta;
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">Inverse_Park_Transform</span>(vd, vq, sin_theta, cos_theta, <span style="color:#f92672">&amp;</span>v_alpha, <span style="color:#f92672">&amp;</span>v_beta);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">Set_AlphaBeta_SVPWM</span>(v_alpha, v_beta);
+</span></span></code></pre></div><p><img src="images/foc2_b.png" alt="FOC">
+The feedback path in the diagram matches the firmware flow: measured phase currents pass through Clarke and Park to become <code>Id</code> and <code>Iq</code>, the two current controllers produce <code>Vd</code> and <code>Vq</code>, and the inverse transforms plus the BLDC driver return those commands to three phase voltages using the measured rotor angle.</p>
 <p><div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
 			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/QQQ6x_gYWPg?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
 		</div>
 
 Speed Control Test with 19:1 Cycloidal Gearbox</p>
-<h3></h3>
 
     </section>
   
@@ -331,19 +474,6 @@ Speed Control Test with 19:1 Cycloidal Gearbox</p>
       
       
       
-        
-        
-      
-      
-      
-      
-    
-      
-      
-      
-        
-        
-      
       
       
       
@@ -473,6 +603,53 @@ Speed Control Test with 19:1 Cycloidal Gearbox</p>
       
         
         
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
       
       
       
@@ -680,6 +857,22 @@ Speed Control Test with 19:1 Cycloidal Gearbox</p>
       
       
       
+      <a class="gallery-item" href="/projects/actuator/images/BLDC-Motor.gif" data-pswp-src="/projects/actuator/images/BLDC-Motor_hu_c536acf8a99a3530.gif" data-pswp-width="420" data-pswp-height="380" data-pswp-target="images/bldc-motor.gif" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 420 / 380">
+        <figure style="background-color: #020101; aspect-ratio: 420 / 380">
+          <img class="lazyload" width="420" height="380" data-src="/projects/actuator/images/BLDC-Motor_hu_80c63fd21d9fc415.gif" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/BLDC-Motor.gif" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
       <a class="gallery-item" href="/projects/actuator/images/CADDesign.png" data-pswp-src="/projects/actuator/images/CADDesign_hu_c7bdebe49ff4e3d8.png" data-pswp-width="1600" data-pswp-height="960" data-pswp-target="images/caddesign.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 360">
         <figure style="background-color: #3a4336; aspect-ratio: 600 / 360">
           <img class="lazyload" width="600" height="360" data-src="/projects/actuator/images/CADDesign_hu_b6b4a468e4fadedc.png" alt="" />
@@ -733,6 +926,22 @@ Speed Control Test with 19:1 Cycloidal Gearbox</p>
           <img class="lazyload" width="600" height="149" data-src="/projects/actuator/images/FirstRow_hu_ddc7fd196b18759f.png" alt="" />
         </figure>
         <meta itemprop="contentUrl" content="/projects/actuator/images/FirstRow.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/foc2_b.png" data-pswp-src="/projects/actuator/images/foc2_b_hu_8838b5131aace9c7.png" data-pswp-width="1600" data-pswp-height="879" data-pswp-target="images/foc2_b.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 330">
+        <figure style="background-color: #fcfcfc; aspect-ratio: 600 / 330">
+          <img class="lazyload" width="600" height="330" data-src="/projects/actuator/images/foc2_b_hu_beb66920bdfd9924.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/foc2_b.png" />
         
           <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
             <meta itemprop="name" content="Will Steedman" />
@@ -1005,6 +1214,38 @@ Speed Control Test with 19:1 Cycloidal Gearbox</p>
           <img class="lazyload" width="600" height="337" data-src="/projects/actuator/images/SixStep_hu_d6eb83fa94f22bbb.png" alt="" />
         </figure>
         <meta itemprop="contentUrl" content="/projects/actuator/images/SixStep.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/Space_Vector_Modulation.gif" data-pswp-src="/projects/actuator/images/Space_Vector_Modulation_hu_57c7dc7aa34e255e.gif" data-pswp-width="769" data-pswp-height="581" data-pswp-target="images/space_vector_modulation.gif" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 453">
+        <figure style="background-color: #fefefe; aspect-ratio: 600 / 453">
+          <img class="lazyload" width="600" height="453" data-src="/projects/actuator/images/Space_Vector_Modulation_hu_9b47c3339f6fb60e.gif" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/Space_Vector_Modulation.gif" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/actuator/images/Space-vector-PWM-diagram.png" data-pswp-src="/projects/actuator/images/Space-vector-PWM-diagram_hu_cbebc589b077a65b.png" data-pswp-width="774" data-pswp-height="530" data-pswp-target="images/space-vector-pwm-diagram.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 411">
+        <figure style="background-color: #fdfdfd; aspect-ratio: 600 / 411">
+          <img class="lazyload" width="600" height="411" data-src="/projects/actuator/images/Space-vector-PWM-diagram_hu_497bd29cb4e70bff.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/actuator/images/Space-vector-PWM-diagram.png" />
         
           <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
             <meta itemprop="name" content="Will Steedman" />
