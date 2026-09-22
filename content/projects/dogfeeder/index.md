@@ -6,6 +6,7 @@ summary: "A networked mechatronic system for securely storing, portioning, and s
 tags: ["welcome", "new", "about", "first"]
 showDate: true
 featured_short_title: "Autonomous Pet Feeder"
+overview_video: "VY-LT0eLHvc"
 card_highlights:
   - "Built an Arduino-controlled feeder with a stepper-driven auger and servo-driven bowl carriage."
   - "Integrated ultrasonic, infrared, camera, and limit-switch sensing with a responsive state machine and web UI."
