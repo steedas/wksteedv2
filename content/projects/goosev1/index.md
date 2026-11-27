@@ -12,6 +12,8 @@ card_highlights:
   - "Built a four-degree-of-freedom, 3D-printed robot arm with a half-meter workspace."
   - "Integrated the mechanics, stepper electronics, limit switches, and custom wiring."
   - "Implemented homing and basic kinematics for a 2 kg payload prototype."
+
+homepage_featured_image: "arm.gif"
 ---
 
 ![CADIso](photos/CADIso.png)

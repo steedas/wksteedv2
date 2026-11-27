@@ -2,13 +2,7 @@
 {{ $title := .Params.featured_short_title | default .Title }}
 {{ with $gallery }}
   <a class="card" href="{{ .page.Permalink }}" title="{{ $title }}">
-    <figure style="background-color: {{ .color }}">
-      <img class="lazyload"
-           width="{{ .thumbnail.Width }}"
-           height="{{ .thumbnail.Height }}"
-           data-src="{{ .thumbnail.RelPermalink }}"
-           alt="{{ $title }}" />
-    </figure>
+    {{ partial "project-card-cover.html" (dict "gallery" . "title" $title) }}
     <div class="project-summary-box">
       <h2>{{ $title }}</h2>
       {{ with .page.Params.card_highlights }}

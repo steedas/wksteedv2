@@ -1,0 +1,23 @@
+{{ $gallery := .gallery }}
+{{ $cover := $gallery.featured }}
+{{ $thumbnail := $gallery.thumbnail }}
+{{ $page := $gallery.page }}
+{{ with $page.Params.homepage_featured_image }}
+  {{ with ($page.Resources.ByType "image").GetMatch . }}
+    {{ $cover = . }}
+    {{ if ne .MediaType.SubType "gif" }}
+      {{ $thumbnail = .Filter (slice images.AutoOrient (images.Process "fit 600x600")) }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+<figure style="background-color: {{ $gallery.color }}">
+  {{ if eq $cover.MediaType.SubType "gif" }}
+    {{ $still := $cover.Fit "600x600 png" }}
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="{{ $still.RelPermalink }}" />
+      <img src="{{ $cover.RelPermalink }}" width="{{ $cover.Width }}" height="{{ $cover.Height }}" loading="lazy" alt="{{ .title }}" />
+    </picture>
+  {{ else }}
+    <img class="lazyload" width="{{ $thumbnail.Width }}" height="{{ $thumbnail.Height }}" data-src="{{ $thumbnail.RelPermalink }}" alt="{{ .title }}" />
+  {{ end }}
+</figure>

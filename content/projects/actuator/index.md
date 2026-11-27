@@ -14,6 +14,7 @@ card_highlights:
   - "Designed a four-layer STM32 inverter for three-phase BLDC motor control"
   - "Integrated encoder feedback, current sensing, FOC and CAN w/ external commands"
   - "Built a modular 19:1 3D-printed cycloidal gearbox with measured torque up to 20Nm"
+homepage_featured_image: "homepage.gif"
 ---
 
 I designed a custom ESC/inverter to better understand three-phase motors and their control. I also designed a modular cycloidal gearbox and housing so the actuator can be reused in future projects (stay tuned). I am on iteration #5 of the PCB and iteration #3 on the gearbox/actuator as of now. 

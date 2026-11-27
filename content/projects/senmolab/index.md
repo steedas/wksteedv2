@@ -15,6 +15,7 @@ card_highlights:
   - "Improved a Kinova robot system for repeatable handwriting and rehabilitation trials."
   - "Diagnosed motion jitter and replaced the inverse-kinematics approach."
   - "Processed writing trajectories and redesigned the marker end effector."
+homepage_featured_image: "drawing.gif"
 ---
 
 I worked part-time at the [Sensorimotor Exploration Lab](https://neuromech.notion.site/Sensorimotor-Exploration-Lab-487a7fd544e8452195702c07fffce5ff) during my junior year. The lab gave me the opportunity to program a [Kinova Gen 3 Ultralightweight Arm](https://www.kinovarobotics.com/product/gen3-robots) to write words. The system supported a research experiment that compared four methods of learning new words: viewing a static word, watching it being written, viewing and then writing it, and being physically guided through the motion by a robot. The follow-up test showed the best memory performance when participants viewed and then wrote the word. Robot-guided writing placed second, followed by watching the word being written and viewing it statically. These results suggest that physically performing a writing motion can improve learning.

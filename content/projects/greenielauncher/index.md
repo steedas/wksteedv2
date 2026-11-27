@@ -15,6 +15,7 @@ card_highlights:
   - "Built an automated treat dispenser with a lead-screw elevator and differential turret."
   - "Integrated servos, sensors, custom PCB wiring, and jam detection."
   - "Programmed an autonomous daily dispensing cycle with fault handling."
+homepage_featured_image: "grifflaunch.gif"
 ---
 
 ![Total](images/isov2.png)

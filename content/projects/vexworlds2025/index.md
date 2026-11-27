@@ -15,6 +15,7 @@ card_highlights:
   - "Directed mechanical development for two complex VEX U Worlds robots."
   - "Delivered custom climbing, scoring, drivetrain, sensor, and CNC-machined subsystems."
   - "Won 12 awards, the Worlds Build Award, and the AI Skills World Championship."
+homepage_featured_image: "t3climb.gif"
 ---
 
 ![Mecha](photos/Diagramof24.jpg)

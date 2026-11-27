@@ -15,6 +15,7 @@ card_highlights:
   - "Built repeatable VR hand-tracking experiments around a 7-DOF KUKA cobot."
   - "Combined motion capture with a 3D-printed hand to establish sub-millimeter ground truth."
   - "Compared Meta Quest headsets in research published at IEEE VR 2025."
+homepage_featured_image: "kuka.gif"
 ---
 
 I interned at Ingenuity Labs at Queen's University in the summer of 2024 under the supervision of Dr. Matt Pan (MITHRIL), working with PhD candidate Eric Godden on human-robot interaction and virtual reality. We evaluated the hand-tracking accuracy of commercially available headsets using a seven-DOF KUKA LBR iiwa R7 and an open-source, anthropomorphic 3D-printed hand. We tested the Meta Quest Pro and Quest 3 by moving the arm through repeatable trajectories. Our work contributed to a paper published at IEEE VR 2025 in France, [available here](https://ieeexplore.ieee.org/document/10916819/figures#figures).
