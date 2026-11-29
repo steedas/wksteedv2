@@ -6,17 +6,13 @@
   {{ with ($page.Resources.ByType "image").GetMatch . }}
     {{ $cover = . }}
     {{ if ne .MediaType.SubType "gif" }}
-      {{ $thumbnail = .Filter (slice images.AutoOrient (images.Process "fit 600x600")) }}
+      {{ $thumbnail = partial "process-image.html" (dict "image" . "spec" "fit 600x600") }}
     {{ end }}
   {{ end }}
 {{ end }}
 <figure style="background-color: {{ $gallery.color }}">
   {{ if eq $cover.MediaType.SubType "gif" }}
-    {{ $still := $cover.Fit "600x600 png" }}
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="{{ $still.RelPermalink }}" />
-      <img src="{{ $cover.RelPermalink }}" width="{{ $cover.Width }}" height="{{ $cover.Height }}" loading="lazy" alt="{{ .title }}" />
-    </picture>
+    <img src="{{ $cover.RelPermalink }}" width="{{ $cover.Width }}" height="{{ $cover.Height }}" loading="lazy" alt="{{ .title }}" />
   {{ else }}
     <img class="lazyload" width="{{ $thumbnail.Width }}" height="{{ $thumbnail.Height }}" data-src="{{ $thumbnail.RelPermalink }}" alt="{{ .title }}" />
   {{ end }}

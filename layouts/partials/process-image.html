@@ -1,0 +1,6 @@
+{{/* Preserve the original GIF for cards, galleries, and metadata. */}}
+{{ $image := .image }}
+{{ if ne $image.MediaType.SubType "gif" }}
+  {{ $image = $image.Filter (slice images.AutoOrient (images.Process .spec)) }}
+{{ end }}
+{{ return $image }}

@@ -20,7 +20,7 @@
       {{ $img := "" }}
       {{ with $project }}{{ $img = .Resources.GetMatch $item.image }}{{ end }}
       {{ $thumb := "" }}
-      {{ with $img }}{{ $thumb = .Filter (slice images.AutoOrient (images.Process "fill 760x480 center")) }}{{ end }}
+      {{ with $img }}{{ $thumb = partial "process-image.html" (dict "image" . "spec" "fill 760x480 center") }}{{ end }}
       <article class="skill-card">
         {{ with $thumb }}
           <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $item.skill }}" />

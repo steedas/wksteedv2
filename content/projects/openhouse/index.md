@@ -16,6 +16,7 @@ card_highlights:
   - "Helped create a UR10e cobot demo that assembled a 3D-printed Honda CR-V model."
   - "Designed a magnetic rack-and-pinion end effector with Arduino-controlled tooling."
   - "Achieved a 100% assembly success rate throughout the public demo day."
+homepage_featured_image: "crv.gif"
 ---
 
 Door Install

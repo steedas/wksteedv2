@@ -10,6 +10,7 @@ card_highlights:
   - "Directed mechanical design for four VEX U competition robots."
   - "Used adjustable, test-driven mechanisms to improve scoring consistency."
   - "Reached third globally, earned eight awards, and set an unofficial autonomous-skills record."
+homepage_featured_image: "vex.gif"
 ---
 
 ![Drawing](photos/drawing.png)

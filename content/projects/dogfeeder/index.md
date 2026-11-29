@@ -11,6 +11,7 @@ card_highlights:
   - "Built an Arduino-controlled feeder with a stepper-driven auger and servo-driven bowl carriage."
   - "Integrated ultrasonic, infrared, camera, and limit-switch sensing with a responsive state machine and web UI."
   - "Calibrated repeatable three-second servings and offloaded camera-based pet identification to a Flask server."
+homepage_featured_image: "petfeeder.gif"
 ---
 
 A project with Ethan Varkul and Sabrina Button for MREN 318.
