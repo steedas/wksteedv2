@@ -1,0 +1,496 @@
+<!doctype html>
+<html class="light" lang="en-us">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quadrotor VTOL Drone - Will Steedman</title>
+  <link rel="canonical" href="http://localhost:1313/projects/vtol/" />
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+  <link rel="icon" type="image/png" href="/images/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
+  <meta name="description" content="For drowning rescues" />
+  
+  
+    <meta name="robots" content="index, follow" />
+  
+  <meta property="og:url" content="http://localhost:1313/projects/vtol/" />
+  <meta property="og:site_name" content="Will Steedman">
+  <meta property="og:title" content="Quadrotor VTOL Drone">
+  <meta property="og:description" content="For drowning rescues">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="projects">
+    <meta property="article:published_time" content="2026-11-09T00:00:00+00:00" />
+    <meta property="article:modified_time" content="2026-11-09T00:00:00+00:00" />
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <meta property="og:image" content="http://localhost:1313/projects/vtol/featured_hu_257ba6b1c24482a5.png" />
+  
+  <link rel="stylesheet" href="/css/main.min.da804895fe37a78a0e8574ca6f75a94cf70bf9c0fd76bce6f95075de06c27b70.css" />
+  
+  
+  <script src="/js/main.0eb0eb92728598293363fdc62b8d57f6e03d35d65a9c5ce4ec33504b4996b9c5.js" defer></script><link rel="stylesheet" href="/css/custom.css">
+<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+</head>
+
+  <body>
+    <header>
+  
+    <a class="btn btn-square" href="/projects/" title="All Projects">
+      <svg width="24" height="24" data-slot="icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path clip-rule="evenodd" fill-rule="evenodd" d="M11.03 3.97a.75.75 0 0 1 0 1.06l-6.22 6.22H21a.75.75 0 0 1 0 1.5H4.81l6.22 6.22a.75.75 0 1 1-1.06 1.06l-7.5-7.5a.75.75 0 0 1 0-1.06l7.5-7.5a.75.75 0 0 1 1.06 0Z"></path>
+      </svg>
+    </a>
+  
+  
+    <ul>
+      <li>
+        <button class="btn btn-square" id="menu-toggle" aria-expanded="false" type="button" title="Menu">
+          <svg class="icon-menu" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path clip-rule="evenodd" fill-rule="evenodd" d="M3 6.75A.75.75 0 0 1 3.75 6h16.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 6.75ZM3 12a.75.75 0 0 1 .75-.75h16.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 12Zm0 5.25a.75.75 0 0 1 .75-.75h16.5a.75.75 0 0 1 0 1.5H3.75a.75.75 0 0 1-.75-.75Z"></path>
+          </svg>
+          <svg class="icon-close hidden" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path clip-rule="evenodd" fill-rule="evenodd" d="M5.47 5.47a.75.75 0 0 1 1.06 0L12 10.94l5.47-5.47a.75.75 0 1 1 1.06 1.06L13.06 12l5.47 5.47a.75.75 0 1 1-1.06 1.06L12 13.06l-5.47 5.47a.75.75 0 0 1-1.06-1.06L10.94 12 5.47 6.53a.75.75 0 0 1 0-1.06Z"></path>
+          </svg>
+        </button>
+      </li>
+    </ul>
+  
+</header>
+
+  <menu class="hidden" id="menu">
+    
+      <li itemscope itemtype="http://www.schema.org/SiteNavigationElement">
+        <a aria-current="false" href="/" itemprop="url">
+          <span itemprop="name">Home</span>
+        </a>
+      </li>
+    
+      <li itemscope itemtype="http://www.schema.org/SiteNavigationElement">
+        <a aria-current="true" href="/projects/" itemprop="url">
+          <span itemprop="name">Projects</span>
+        </a>
+      </li>
+    
+      <li itemscope itemtype="http://www.schema.org/SiteNavigationElement">
+        <a aria-current="false" href="/skills/" itemprop="url">
+          <span itemprop="name">Skills</span>
+        </a>
+      </li>
+    
+      <li itemscope itemtype="http://www.schema.org/SiteNavigationElement">
+        <a aria-current="false" href="/resume.pdf" itemprop="url">
+          <span itemprop="name">Resume</span>
+        </a>
+      </li>
+    
+      <li itemscope itemtype="http://www.schema.org/SiteNavigationElement">
+        <a aria-current="false" href="https://github.com/steedas" itemprop="url">
+          <span itemprop="name">GitHub</span>
+        </a>
+      </li>
+    
+  </menu>
+
+
+
+    <main>
+      
+  
+  <hgroup>
+    <h1>Quadrotor VTOL Drone</h1>
+    
+      <p>For drowning rescues</p>
+    
+  </hgroup>
+
+
+
+  
+    
+    
+    
+      <section class="project-overview" aria-labelledby="project-overview-title">
+        
+          <div class="project-overview-media project-overview-video">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/MGKKQ7s9hGI"
+              title="VTOL Drone for Drowning Rescues video overview"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen></iframe>
+          </div>
+        
+        <div class="project-overview-box">
+          <h2 id="project-overview-title">Project at a glance</h2>
+          <ul>
+            <li>Drowning rescues in open-water environments are time-critical and expose lifeguards to hazardous conditions</li><li>We aim to reduce mean time to flotation and reduce urgency for lifeguards to enter the water for drowning rescues</li>
+          </ul>
+        </div>
+      </section>
+    
+  
+
+  
+    <section class="prose">
+      <p><em>This project is ongoing</em></p>
+<p>Apart of my final year project at Queen&rsquo;s me and my teammates Ethan, Michael and Patrick and building a drone to deploy an inflatable life preserver for drowning victims.</p>
+<p><img src="featured.png" alt="done">
+Unfinished CAD &ndash; targeting early 2027 completion</p>
+<h3 id="whathow">What/How?</h3>
+<h3 id="electrical-design">Electrical Design</h3>
+<p>I am responsible for the electronics and controls archtecture design. This is what I landed on:</p>
+<p><img src="images/architecture.png" alt="architecture">
+5 ESCs for propulsion, 15kgcm servos for control surfaces, a Pixhawk 6C mini for contols (Ardupilot) and a Raspberry Pi 5 for running 5Ghz telemetry back to the ground.</p>
+<p>I designed an enclosure for everthing so all the electrical components could be treated as a point mass for the CoG calculations.</p>
+<p><img src="images/modulev2.png" alt="modcad"></p>
+<p><img src="images/modulev2real.png" alt="modreal"></p>
+<h3 id="electrical-validation">Electrical Validation</h3>
+<p>So far we have done some work to validate our propulsion systems against the manufacturer provided torque speed curves, and test our data links while we don&rsquo;t have the full plane yet to test:</p>
+<p>We validated the torque speed curves here:</p>
+<p><img src="images/propulsion.png" alt="propulsion"></p>
+<p>And have done some work to validate the 2.4GHz (controls) and 5GHz (telemetry) links</p>
+<p><img src="images/telemetry.png" alt="telemetry"></p>
+<p>Stay tuned</p>
+
+    </section>
+  
+  
+    <section class="gallery">
+  <div id="gallery" style="visibility: hidden; height: 1px; overflow: hidden">
+    
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+    
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/vtol/featured.png" data-pswp-src="/projects/vtol/featured_hu_257ba6b1c24482a5.png" data-pswp-width="1187" data-pswp-height="755" data-pswp-target="featured.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 382">
+        <figure style="background-color: #f7f7f7; aspect-ratio: 600 / 382">
+          <img class="lazyload" width="600" height="382" data-src="/projects/vtol/featured_hu_937370672ae08811.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/vtol/featured.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/vtol/images/architecture.png" data-pswp-src="/projects/vtol/images/architecture_hu_3c1a13f859c265ab.png" data-pswp-width="1348" data-pswp-height="1092" data-pswp-target="images/architecture.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 486">
+        <figure style="background-color: #f2f3f1; aspect-ratio: 600 / 486">
+          <img class="lazyload" width="600" height="486" data-src="/projects/vtol/images/architecture_hu_f75635598306c73e.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/vtol/images/architecture.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/vtol/images/modulev2.png" data-pswp-src="/projects/vtol/images/modulev2_hu_fc5d61f62a489a56.png" data-pswp-width="1125" data-pswp-height="652" data-pswp-target="images/modulev2.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 348">
+        <figure style="background-color: #fafbfb; aspect-ratio: 600 / 348">
+          <img class="lazyload" width="600" height="348" data-src="/projects/vtol/images/modulev2_hu_2ad4cda1aa135ca2.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/vtol/images/modulev2.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/vtol/images/modulev2real.png" data-pswp-src="/projects/vtol/images/modulev2real_hu_2362fe03acfefa8b.png" data-pswp-width="645" data-pswp-height="484" data-pswp-target="images/modulev2real.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 450">
+        <figure style="background-color: #bfaf98; aspect-ratio: 600 / 450">
+          <img class="lazyload" width="600" height="450" data-src="/projects/vtol/images/modulev2real_hu_6c37e92b6f5d2f33.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/vtol/images/modulev2real.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/vtol/images/propulsion.png" data-pswp-src="/projects/vtol/images/propulsion_hu_c4b58c274f010653.png" data-pswp-width="1216" data-pswp-height="662" data-pswp-target="images/propulsion.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 327">
+        <figure style="background-color: #fafafc; aspect-ratio: 600 / 327">
+          <img class="lazyload" width="600" height="327" data-src="/projects/vtol/images/propulsion_hu_7d69824d0e59821f.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/vtol/images/propulsion.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/vtol/images/telemetry.png" data-pswp-src="/projects/vtol/images/telemetry_hu_4604a2d514fbac9e.png" data-pswp-width="1210" data-pswp-height="627" data-pswp-target="images/telemetry.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 311">
+        <figure style="background-color: #f0f0ef; aspect-ratio: 600 / 311">
+          <img class="lazyload" width="600" height="311" data-src="/projects/vtol/images/telemetry_hu_b50c6f75556cb6a7.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/vtol/images/telemetry.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+  </div>
+</section>
+
+    
+
+  <hgroup style="margin-top: 8rem">
+    <h2>Related albums</h2>
+  </hgroup>
+  <section class="galleries">
+    
+      
+
+
+  <a class="card" href="http://localhost:1313/projects/actuator/" title="Custom 3D-Printed BLDC Actuator">
+    
+
+
+
+
+  
+    
+    
+  
+
+<figure style="background-color: #e7e9e7">
+  
+    <img src="/projects/actuator/homepage.gif" width="1448" height="1086" loading="lazy" alt="Custom 3D-Printed BLDC Actuator" />
+  
+</figure>
+
+    <div class="project-summary-box">
+      <h2>Custom 3D-Printed BLDC Actuator</h2>
+      
+        <ul class="project-highlight-list">
+          <li>Designed a four-layer STM32 inverter for three-phase BLDC motor control</li><li>Integrated encoder feedback, current sensing, FOC and CAN w/ external commands</li><li>Built a modular 19:1 3D-printed cycloidal gearbox with measured torque up to 20Nm</li>
+        </ul>
+      
+    </div>
+  </a>
+
+
+    
+      
+
+
+  <a class="card" href="http://localhost:1313/projects/greenielauncher/" title="Automated Dog Treat Launcher">
+    
+
+
+
+
+  
+    
+    
+  
+
+<figure style="background-color: #eaeaea">
+  
+    <img src="/projects/greenielauncher/grifflaunch.gif" width="800" height="450" loading="lazy" alt="Automated Dog Treat Launcher" />
+  
+</figure>
+
+    <div class="project-summary-box">
+      <h2>Automated Dog Treat Launcher</h2>
+      
+        <ul class="project-highlight-list">
+          <li>Built an automated treat dispenser with a lead-screw elevator and differential turret.</li><li>Integrated servos, sensors, custom PCB wiring, and jam detection.</li><li>Programmed an autonomous daily dispensing cycle with fault handling.</li>
+        </ul>
+      
+    </div>
+  </a>
+
+
+    
+      
+
+
+  <a class="card" href="http://localhost:1313/projects/openhouse/" title="Honda Cobot Assembly Demo">
+    
+
+
+
+
+  
+    
+    
+  
+
+<figure style="background-color: #e1e4e6">
+  
+    <img src="/projects/openhouse/crv.gif" width="800" height="450" loading="lazy" alt="Honda Cobot Assembly Demo" />
+  
+</figure>
+
+    <div class="project-summary-box">
+      <h2>Honda Cobot Assembly Demo</h2>
+      
+        <ul class="project-highlight-list">
+          <li>Helped create a UR10e cobot demo that assembled a 3D-printed Honda CR-V model.</li><li>Designed a magnetic rack-and-pinion end effector with Arduino-controlled tooling.</li><li>Achieved a 100% assembly success rate throughout the public demo day.</li>
+        </ul>
+      
+    </div>
+  </a>
+
+
+    
+  </section>
+
+
+  
+
+    </main>
+    <footer>
+  
+  <section class="social-icons">
+    
+    
+    
+    
+    
+    
+      <a target="_blank" rel="noopener" title="GitHub" href="https://github.com/steedas">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path>
+        </svg>
+      </a>
+    
+    
+    
+      <a target="_blank" rel="noopener" title="YouTube" href="https://www.youtube.com/@willsteedman133">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill-rule="evenodd" d="M19.812 5.418c.861.23 1.538.907 1.768 1.768C21.998 8.746 22 12 22 12s0 3.255-.418 4.814a2.504 2.504 0 0 1-1.768 1.768c-1.56.419-7.814.419-7.814.419s-6.255 0-7.814-.419a2.505 2.505 0 0 1-1.768-1.768C2 15.255 2 12 2 12s0-3.255.417-4.814a2.507 2.507 0 0 1 1.768-1.768C5.744 5 11.998 5 11.998 5s6.255 0 7.814.418ZM15.194 12 10 15V9l5.194 3Z" clip-rule="evenodd"></path>
+        </svg>
+      </a>
+    
+    
+    
+      <a title="E-Mail" href="mailto:steedmanwill@gmail.com">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M2.5 3A1.5 1.5 0 0 0 1 4.5v.793c.026.009.051.02.076.032L7.674 8.51c.206.1.446.1.652 0l6.598-3.185A.755.755 0 0 1 15 5.293V4.5A1.5 1.5 0 0 0 13.5 3h-11Z"></path>
+          <path d="M15 6.954 8.978 9.86a2.25 2.25 0 0 1-1.956 0L1 6.954V11.5A1.5 1.5 0 0 0 2.5 13h11a1.5 1.5 0 0 0 1.5-1.5V6.954Z"></path>
+        </svg>
+      </a>
+    
+    
+    
+    
+  </section>
+
+
+  <section>
+    
+    
+  </section>
+</footer>
+<script src="/js/gallery-toggle.js"></script>
+
+
+  </body>
+</html>
