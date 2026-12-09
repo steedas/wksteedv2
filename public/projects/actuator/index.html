@@ -104,7 +104,7 @@
 
   <meta property="og:image" content="http://localhost:1313/projects/actuator/Featured_hu_a9e32ef6d9a754c1.png" />
   
-  <link rel="stylesheet" href="/css/main.min.da804895fe37a78a0e8574ca6f75a94cf70bf9c0fd76bce6f95075de06c27b70.css" />
+  <link rel="stylesheet" href="/css/main.min.5348f35a5505bf8797de9c050dd8510c80c5f6674db6fa92e866d9772d484bff.css" />
   
   
   <script src="/js/main.0eb0eb92728598293363fdc62b8d57f6e03d35d65a9c5ce4ec33504b4996b9c5.js" defer></script><link rel="stylesheet" href="/css/custom.css">
@@ -216,92 +216,92 @@
   
     <section class="prose">
       <p>I designed a custom ESC/inverter to better understand three-phase motors and their control. I also designed a modular cycloidal gearbox and housing so the actuator can be reused in future projects (stay tuned). I am on iteration #5 of the PCB and iteration #3 on the gearbox/actuator as of now.</p>
-<p><img src="images/LabelledBack.png" alt="done">
+<p><img src="/projects/actuator/images/LabelledBack.png" alt="done">
 ESC V0.5 - 4 layer board</p>
-<p><img src="images/IMG_4083.jpg" alt="package">
+<p><img src="/projects/actuator/images/IMG_4083.jpg" alt="package">
 Actuator v3 - 19:1 cycloid, PLA+ housing</p>
 <h3 id="whathow">What/How?</h3>
 <h3 id="electrical-design">Electrical Design</h3>
 <p>I designed the board in KiCad. It is a 4-layer board. It uses an STM32G4341 microcontroller to command a DRV8353S gate driver to control the three half-bridges. I used ISC027N10NM6 NMOS Transistors because of their low 2.7mOhm Rds (on), low gate charge capacitance (58nC Qg and 62nC Qrr), and 192A max Id. An onboard AS5048A encoder collects 14-bit rotor angle readings from the motor at  11.25 kHz, which is suitable for FOC which works smoother with larger encoder refresh rates. For external communication, I included an SN65HVD230DR CAN transceiver. The board also supports external UART communication as well.</p>
-<p><img src="images/LabelledFront.png" alt="front">
-<img src="images/LabelledBack.png" alt="back"></p>
-<p><img src="images/FirstRow.png" alt="first">
+<p><img src="/projects/actuator/images/LabelledFront.png" alt="front">
+<img src="/projects/actuator/images/LabelledBack.png" alt="back"></p>
+<p><img src="/projects/actuator/images/FirstRow.png" alt="first">
 AS5048A Encoder Circuit, SN65HVD CAN circuit (with optional terminating resistors), Power I/O, LED indicators</p>
-<p><img src="images/SecondRow.png" alt="second">
+<p><img src="/projects/actuator/images/SecondRow.png" alt="second">
 MCU Connection and Gate Driver Circuit</p>
-<p><img src="images/ThirdRow.png" alt="third">
+<p><img src="/projects/actuator/images/ThirdRow.png" alt="third">
 60V max input to 3.3V output using LMR3802</p>
-<p><img src="images/CADDesign.png" alt="layers">
+<p><img src="/projects/actuator/images/CADDesign.png" alt="layers">
 Four layer architecture</p>
 <p>I am on my fifth version to date. I wanted to share what I have learned from the failed iterations so far:</p>
 <h3 id="version-34---buck-convertor-problems">Version 3/4 - Buck Convertor Problems</h3>
-<p><img src="images/V3-Real.png" alt="V3"></p>
+<p><img src="/projects/actuator/images/V3-Real.png" alt="V3"></p>
 <p>In my third version I used the LMR36506R53 buck to step down 60V (max) to 3.3V to power all of the ICs. This buck overheated because I made a design misjudgement: MODE/SYNC tied to VCC → forced FPWM → continuous 2.2 MHz switching → circulating current + switching losses → tiny 2×2 mm regulator gets much hotter than expected.
-<img src="images/FailedBuck.png" alt="V3">
+<img src="/projects/actuator/images/FailedBuck.png" alt="V3">
 MODE_SYNC tied to VCC asserts FPWM mode <a href="https://www.ti.com/lit/ds/symlink/lmr36506-q1.pdf?ts=1788623123252&amp;ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252FLMR36506-Q1">(see page 27 here)</a></p>
 <p>This meant it didnt operate as efficiently and lead to overheating:</p>
-<p><img src="images/overheat.png" alt="overheat">
+<p><img src="/projects/actuator/images/overheat.png" alt="overheat">
 85 degrees Celsius with 24Vin!</p>
 <p>This version was usable for low modulation demos but I would get undervoltage lockout faults when using a more extreme duty cycle on the h-bridges. I replaced the LM36506R53 with a more heavy-duty 2A LMR38020 buck in V4 and this solved my 3.3V power issues.</p>
 <h3 id="version-2---layout-problems">Version 2 - Layout Problems</h3>
-<p><img src="images/V2.png" alt="V2"></p>
+<p><img src="/projects/actuator/images/V2.png" alt="V2"></p>
 <p>My second version fixed the missing components from version 1 but did not optimize the layout of the high frequency capacitors, which led to incredibly unsmooth commutation. Having high frequency (0.1uF, 1uF) capcitors near the high side MOSFET is critical to minimize the loop area (V+ -&gt; through H-bridge -&gt; V-). Reducing the loop area reduces unwanted electromagnetic interference which can cause the unstable motion as you can see below.</p>
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
 			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/ICrJ6x7ssOU?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
 		</div>
 
 <p>The layout reccomendations from TI for the DRV8353S circuit has ceramic capacitors placed incredibly close to the high side mosfet (light red planes).</p>
-<p><img src="images/TILayoutSuggestion.png" alt="TI"></p>
+<p><img src="/projects/actuator/images/TILayoutSuggestion.png" alt="TI"></p>
 <p>Comparing to my circuit above, the MOSFETS are staggered and the bypass capacitors are therefore very far from the low side MOSFET &ndash; this leads to a large induced loop and a lot of EMI. I was careful to copy this layout as best as possible in V3 onwards and it paid off.</p>
 <h3 id="version-1---missing-components">Version 1 - Missing Components</h3>
-<p><img src="images/V1-Real.png" alt="V1"></p>
+<p><img src="/projects/actuator/images/V1-Real.png" alt="V1"></p>
 <p>My first version missed key components for the DRV8353S circuit. I was excited to get the board manufactured and didn&rsquo;t give it a look over &ndash; I forgot the 1uF decoupling DVDD capacitor (red arrow) and misplaced the VGLS 1uF decoupling capacitor with a resistor (blue arrow).</p>
-<p><img src="images/mistake.jpg" alt="mistake">
+<p><img src="/projects/actuator/images/mistake.jpg" alt="mistake">
 Missing cap on the red arrow pin, and resistor in place of where a cap should be (blue arrow).</p>
 <p><strong>DVDD</strong> is the 5-V internal regulator output. Without the capacitor, the IC cannot regulate its voltage internally and the board wont function. <strong>VGLS</strong> is the 11V internal regulator output. Without the capacitor, the IC cannot generate the 11V that is used for turning on and off the transistors.</p>
-<p><img src="images/VGLS.jpg" alt="VGLS"></p>
+<p><img src="/projects/actuator/images/VGLS.jpg" alt="VGLS"></p>
 <p>I was able to tack some capacitors into place to get a demo going but I definitely learned a lot about checking my work with these mistakes.</p>
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
 			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/4Z468AINDNo?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
 		</div>
 
 <p>Overall &ndash; I made a lot of mistakes with this project. Each one has made me learn &ldquo;the hard way&rdquo; by burning money on components and has made me improve my design skills.</p>
-<p><img src="images/graveyard.jpg" alt="graveyard">
+<p><img src="/projects/actuator/images/graveyard.jpg" alt="graveyard">
 Graveyard</p>
 <h3 id="mechanical-design">Mechanical Design</h3>
 <p>I designed the mechanical assembly in Onshape. It uses two cycloidal disks positioned 180 degrees out of phase to reduce vibration, with bearings at each rotating interface to reduce friction. All of the housing is 3D printed using PLA+, mainly for cost reasons.</p>
-<p><img src="images/Explosion.png" alt="exploded">
+<p><img src="/projects/actuator/images/Explosion.png" alt="exploded">
 Exploded view</p>
-<p><img src="images/section.png" alt="section">
+<p><img src="/projects/actuator/images/section.png" alt="section">
 Section view</p>
-<p><img src="images/IMG_4083.jpg" alt="inhand">
+<p><img src="/projects/actuator/images/IMG_4083.jpg" alt="inhand">
 In hand</p>
 <p>The key dimensions are parameterized so the design can accommodate different motors, gear ratios, and output bolt patterns.
-<img src="images/generalized.png" alt="general"></p>
+<img src="/projects/actuator/images/generalized.png" alt="general"></p>
 <p>Tuning the tolerances required the most iteration because they directly affect efficiency and backlash.</p>
-<p><img src="images/IMG_4074.jpg" alt="first"></p>
-<p><img src="images/IMG_4075.jpg" alt="second">
+<p><img src="/projects/actuator/images/IMG_4074.jpg" alt="first"></p>
+<p><img src="/projects/actuator/images/IMG_4075.jpg" alt="second">
 Inserting MJ5208 into the mid section housing</p>
-<p><img src="images/IMG_4076.jpg" alt="third">
+<p><img src="/projects/actuator/images/IMG_4076.jpg" alt="third">
 Pins and first eccentric hub installed</p>
-<p><img src="images/IMG_4077.jpg" alt="fourth">
+<p><img src="/projects/actuator/images/IMG_4077.jpg" alt="fourth">
 Bottom retaining hub installed</p>
-<p><img src="images/IMG_4079.jpg" alt="fifth">
+<p><img src="/projects/actuator/images/IMG_4079.jpg" alt="fifth">
 First cycloid installed</p>
-<p><img src="images/IMG_4080.jpg" alt="sixth">
+<p><img src="/projects/actuator/images/IMG_4080.jpg" alt="sixth">
 Second cycloid and eccentric shaft installed</p>
-<p><img src="images/IMG_4081.jpg" alt="seventh">
+<p><img src="/projects/actuator/images/IMG_4081.jpg" alt="seventh">
 Output hub installed</p>
 <p>Some older iterations:</p>
 <h3 id="version-2">Version 2</h3>
-<p><img src="images/V2CAD.png" alt="v2Cad"></p>
+<p><img src="/projects/actuator/images/V2CAD.png" alt="v2Cad"></p>
 <p>Version two featured thermal venting and strain relief for the external wiring and a slightly thicker profile</p>
 <h3 id="version-1">Version 1</h3>
-<p><img src="images/V1CAD.png" alt="v1Cad"></p>
+<p><img src="/projects/actuator/images/V1CAD.png" alt="v1Cad"></p>
 <p>Version one featured a pocketed mid section, a ~2cm cycloidal gearbox and large retaining bearings on both the top and bottom side of the gearboxes to manage axial loads.</p>
 <h3 id="controls">Controls</h3>
 <p>A three-phase motor has three stator windings driven 120 electrical degrees apart. Their combined magnetic field rotates and pulls the permanent-magnet rotor with it. Electrical frequency sets speed, and reversing the phase order reverses direction.</p>
-<p><img src="images/BLDC-Motor.gif" alt="Three-phase BLDC motor working principle">
+<p><img src="/projects/actuator/images/BLDC-Motor.gif" alt="Three-phase BLDC motor working principle">
 The three stator coil groups energize in sequence, rotating the surrounding field; the central N/S permanent-magnet rotor turns to remain aligned with it.</p>
 <p>The inverter turns DC into those three phase voltages using three MOSFET half-bridges. I implemented six-step commutation, open-loop SVPWM, and encoder-based FOC.</p>
 <h3 id="6-step-commutation">6-Step Commutation</h3>
@@ -353,7 +353,7 @@ The three stator coil groups energize in sequence, rotating the surrounding fiel
 </span></span><span style="display:flex;"><span>  prev_high <span style="color:#f92672">=</span> high;
 </span></span><span style="display:flex;"><span>  prev_low <span style="color:#f92672">=</span> low;
 </span></span><span style="display:flex;"><span>}
-</span></span></code></pre></div><p><img src="images/SixStep.png" alt="6-step-diagram">
+</span></span></code></pre></div><p><img src="/projects/actuator/images/SixStep.png" alt="6-step-diagram">
 Each vertical band is one commutation sector. The six PWM1H/L, PWM2H/L, and PWM3H/L traces show one phase driven high, another driven low, and the remaining phase disconnected before their roles rotate in the next sector.</p>
 <p><div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
 			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/0OirFBX9P-M?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
@@ -397,7 +397,7 @@ Each vertical band is one commutation sector. The six PWM1H/L, PWM2H/L, and PWM3
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#a6e22e">__HAL_TIM_SET_COMPARE</span>(<span style="color:#f92672">&amp;</span>htim1, TIM_CHANNEL_1, CCR1);
 </span></span><span style="display:flex;"><span><span style="color:#a6e22e">__HAL_TIM_SET_COMPARE</span>(<span style="color:#f92672">&amp;</span>htim1, TIM_CHANNEL_2, CCR2);
 </span></span><span style="display:flex;"><span><span style="color:#a6e22e">__HAL_TIM_SET_COMPARE</span>(<span style="color:#f92672">&amp;</span>htim1, TIM_CHANNEL_3, CCR3);
-</span></span></code></pre></div><p><img src="images/Space-vector-PWM-diagram.png" alt="SVPWM">
+</span></span></code></pre></div><p><img src="/projects/actuator/images/Space-vector-PWM-diagram.png" alt="SVPWM">
 Here <code>Vref</code> lies in sector 1 between switching states S1 <code>(0,0,1)</code> and S2 <code>(0,1,1)</code>. SVPWM alternates between those neighbors for <code>t1</code> and <code>t2</code>, then uses S0 or S7 for <code>t0</code>; the same calculation rotates around all six sectors.</p>
 <p><div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
 			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/cvpoDrAHh-k?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
@@ -448,7 +448,7 @@ Space Vector PWM Implemented</p>
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">float</span> v_beta;
 </span></span><span style="display:flex;"><span><span style="color:#a6e22e">Inverse_Park_Transform</span>(vd, vq, sin_theta, cos_theta, <span style="color:#f92672">&amp;</span>v_alpha, <span style="color:#f92672">&amp;</span>v_beta);
 </span></span><span style="display:flex;"><span><span style="color:#a6e22e">Set_AlphaBeta_SVPWM</span>(v_alpha, v_beta);
-</span></span></code></pre></div><p><img src="images/foc2_b.png" alt="FOC">
+</span></span></code></pre></div><p><img src="/projects/actuator/images/foc2_b.png" alt="FOC">
 The feedback path in the diagram matches the firmware flow: measured phase currents pass through Clarke and Park to become <code>Id</code> and <code>Iq</code>, the two current controllers produce <code>Vd</code> and <code>Vq</code>, and the inverse transforms plus the BLDC driver return those commands to three phase voltages using the measured rotor angle.</p>
 <p><div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
 			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/QQQ6x_gYWPg?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>

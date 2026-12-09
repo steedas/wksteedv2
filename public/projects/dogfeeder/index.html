@@ -42,7 +42,7 @@
 
   <meta property="og:image" content="http://localhost:1313/projects/dogfeeder/featured_hu_c3bca53c1ec5ba47.JPG" />
   
-  <link rel="stylesheet" href="/css/main.min.da804895fe37a78a0e8574ca6f75a94cf70bf9c0fd76bce6f95075de06c27b70.css" />
+  <link rel="stylesheet" href="/css/main.min.5348f35a5505bf8797de9c050dd8510c80c5f6674db6fa92e866d9772d484bff.css" />
   
   
   <script src="/js/main.0eb0eb92728598293363fdc62b8d57f6e03d35d65a9c5ce4ec33504b4996b9c5.js" defer></script><link rel="stylesheet" href="/css/custom.css">
@@ -154,7 +154,7 @@
   
     <section class="prose">
       <p>A project with Ethan Varkul and Sabrina Button for MREN 318.</p>
-<p><img src="photos/FinalCrossSection.jpg" alt="Cross-section of the automatic dog feeder showing the hopper, screw dispenser, electronics, and bowl carriage">
+<p><img src="/projects/dogfeeder/photos/FinalCrossSection.jpg" alt="Cross-section of the automatic dog feeder showing the hopper, screw dispenser, electronics, and bowl carriage">
 <em>Cross-section of the final design</em></p>
 <p>For our MREN 318 final project, we made an automatic pet feeder. The feeder stores food, dispenses a selected number of portions and then physically moves the bowl out to the pet. We also made a website that lets you change the meal settings and control the feeder from your phone or computer.</p>
 <h3 id="why">Why?</h3>
@@ -162,17 +162,17 @@
 <p>We also wanted the feeder to work for either a dog or a cat. The user selects the pet on the website, and the feeder uses a camera to check that the right kind of animal is in front of it before serving the food.</p>
 <h3 id="what">What?</h3>
 <p>There are two main mechanical systems: the dispensing system and the serving system. The dispensing system uses a stepper motor and a helical screw to move kibble out of an airtight hopper. The serving system uses a servo, belt and two linear rails to move the bowl in and out of the feeder.</p>
-<p><img src="photos/MechSelectMren318.jpg" alt="System diagram identifying the helical-screw dispenser, sensors, bowl load cell, and belt-driven serving mechanism"></p>
+<p><img src="/projects/dogfeeder/photos/MechSelectMren318.jpg" alt="System diagram identifying the helical-screw dispenser, sensors, bowl load cell, and belt-driven serving mechanism"></p>
 <p>The electronics are controlled by an Arduino Uno R4. We used an ultrasonic sensor to tell when something was standing in front of the feeder, an IR sensor to estimate how much food was left in the hopper, an ArduCAM to take a picture of the pet and limit switches to tell when the bowl reached either end of its travel.</p>
 <p>Everything besides the hopper and linear rails was mostly 3D-printed. The estimated cost of the whole feeder was about <strong>$195 CAD</strong>.</p>
 <h3 id="how">How?</h3>
 <h3 id="mechanical-design">Mechanical Design</h3>
 <p>We chose a horizontal helical screw to dispense the food. Since the screw pushes the kibble sideways instead of lifting it, it doesn&rsquo;t need a huge amount of torque. Changing the stepper speed also changes the food flow rate, and the motor can be reversed if the screw ever jams.</p>
 <p>We did some free-body diagrams to make sure our motors were powerful and fast enough. The screw needed about <strong>0.074 N·m at 477.5 RPM</strong>, while the bowl system needed only <strong>0.0037 N·m at 47.7 RPM</strong>. Both of the motors we selected were safely above these requirements.</p>
-<p><img src="photos/FBD.png" alt="Free-body diagrams and calculated speed and torque requirements for the two mechanisms">
+<p><img src="/projects/dogfeeder/photos/FBD.png" alt="Free-body diagrams and calculated speed and torque requirements for the two mechanisms">
 <em>Motor sizing calculations</em></p>
 <p>The bowl moves along two linear rails using a GT2 belt. We used an HS-422 servo because knowing the bowl position was important; we didn&rsquo;t want the carriage to drive itself into the ends of the machine. The servo only rotates 180 degrees, so we also made a small gear-up stage to get enough belt travel.</p>
-<p><img src="photos/CH.JPG" alt="Rendered automatic dog feeder with its protective enclosure and bowl in the serving position">
+<p><img src="/projects/dogfeeder/photos/CH.JPG" alt="Rendered automatic dog feeder with its protective enclosure and bowl in the serving position">
 <em>The bowl in its serving position</em></p>
 <h3 id="portion-control">Portion Control</h3>
 <p>Our first idea was to put a load cell under the bowl and use PID control to slow down the screw as the food approached the target weight. Unfortunately, the reading became really noisy while food was falling into the bowl. We couldn&rsquo;t get anywhere close to the one-gram accuracy advertised by the manufacturer.</p>
@@ -186,7 +186,7 @@
 <h3 id="cleaning-and-safety">Cleaning and Safety</h3>
 <p>We covered the linear rails, gears and electronics so the pet couldn&rsquo;t touch any of the moving or electrical parts. The bowl also stays hidden while food is being dispensed, which prevents the pet from getting in the way or stealing extra food.</p>
 <p>We made the parts that touch food easy to remove. The hopper, screw and bowl all detach from the machine, and the sensor mounts can be removed from the hopper for cleaning.</p>
-<p><img src="photos/EasyToCleanAndMaintain2.jpg" alt="Exploded views of the detachable screw, hopper, and bowl">
+<p><img src="/projects/dogfeeder/photos/EasyToCleanAndMaintain2.jpg" alt="Exploded views of the detachable screw, hopper, and bowl">
 <em>Detachable parts for cleaning and maintenance</em></p>
 <h3 id="problems-and-takeaways">Problems and Takeaways</h3>
 <p>The biggest mechanical problem was the GT2 belt slipping on the bowl system. Since the servo only rotates 180 degrees, we couldn&rsquo;t just run it into a limit switch and re-home it like a continuous-rotation motor. Every time the belt slipped, the servo&rsquo;s idea of where the bowl was became slightly more wrong. Eventually, the bowl wouldn&rsquo;t come all the way out or would crash into the back wall.</p>

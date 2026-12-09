@@ -66,7 +66,7 @@
 
   <meta property="og:image" content="http://localhost:1313/projects/greenielauncher/featured_hu_6d4b2e0ada30d43d.jpg" />
   
-  <link rel="stylesheet" href="/css/main.min.da804895fe37a78a0e8574ca6f75a94cf70bf9c0fd76bce6f95075de06c27b70.css" />
+  <link rel="stylesheet" href="/css/main.min.5348f35a5505bf8797de9c050dd8510c80c5f6674db6fa92e866d9772d484bff.css" />
   
   
   <script src="/js/main.0eb0eb92728598293363fdc62b8d57f6e03d35d65a9c5ce4ec33504b4996b9c5.js" defer></script><link rel="stylesheet" href="/css/custom.css">
@@ -177,7 +177,7 @@
 
   
     <section class="prose">
-      <p><img src="images/isov2.png" alt="Total"></p>
+      <p><img src="/projects/greenielauncher/images/isov2.png" alt="Total"></p>
 <p>My family&rsquo;s dog Griff gets a lot of treats at home. Our rule has always been one treat per day, but we sometimes miscommunicate about who fed him and he ends up getting several. Now he is getting fat! To solve this problem, I designed an automated launcher for his favourite treat, a Greenie, that limits him to one per day. My family no longer gives him treats directly; Griff requests one himself by pressing a button. The overview video above shows the complete cycle.</p>
 <h3 id="what-it-does">What It Does</h3>
 <p>On startup, the machine calibrates the treat elevator against a limit switch at the bottom of its travel. The stepper-motor encoder then tracks the elevator position. It moves upward until a Greenie breaks the beam sensor at the top, confirming that a treat is ready to dispense.</p>
@@ -202,26 +202,26 @@
 
 <h3 id="mechanical-design">Mechanical Design</h3>
 <p>I designed the mechanical system in Onshape. It has two main subsystems: the elevator and the differential-turret catapult.</p>
-<p><img src="images/isov2.png" alt="Total"></p>
+<p><img src="/projects/greenielauncher/images/isov2.png" alt="Total"></p>
 <p>The elevator stores enough Greenies for nine cycles. A closed-loop stepper motor drives a lead screw through a 3:1 gear stage. A platform constrained by two linear guide rails travels along the screw. A limit switch establishes the lower position, a beam sensor detects a treat at the top, and two servo arms push the Greenie into the catapult. The airtight enclosure keeps the treats fresh.</p>
-<p><img src="images/elevatorsys.png" alt="Elsysiso"></p>
-<p><img src="images/elevator2.png" alt="Elsys2"></p>
+<p><img src="/projects/greenielauncher/images/elevatorsys.png" alt="Elsysiso"></p>
+<p><img src="/projects/greenielauncher/images/elevator2.png" alt="Elsys2"></p>
 <p>The turret uses a differential-swerve-style mechanism. When the two input motors rotate in the same direction, the entire planetary gearbox turns. When they rotate in opposite directions, the coupling bevel gear changes the catapult angle. I selected this approach instead of mounting another motor on the turret because it was a more interesting mechanical challenge.</p>
-<p><img src="images/turretisov2.png" alt="Turret1"></p>
+<p><img src="/projects/greenielauncher/images/turretisov2.png" alt="Turret1"></p>
 <p>The blue arrow shows the torque path when the motors rotate in opposite directions.</p>
-<p><img src="images/turret.png" alt="Turret2"></p>
+<p><img src="/projects/greenielauncher/images/turret.png" alt="Turret2"></p>
 <p>When the motors are spinning in opposite directions:</p>
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
 			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/LhbVTZMAxRo?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
 		</div>
 
 <p>View of the gearbox:</p>
-<p><img src="images/turretiso2.png" alt="Turret3"></p>
+<p><img src="/projects/greenielauncher/images/turretiso2.png" alt="Turret3"></p>
 <h3 id="electrical-design">Electrical Design</h3>
 <p>I designed a small breakout board in KiCad to simplify the power wiring. Surface-mount terminal blocks let me secure each wire lead with a screw connection. Two A4988 drivers control the NEMA 14 turret motors, while a Toshiba TB67S128FTG drives the NEMA 17 elevator motor.</p>
-<p><img src="images/PCB.png" alt="PCB1"></p>
+<p><img src="/projects/greenielauncher/images/PCB.png" alt="PCB1"></p>
 <p>The schematic prioritizes function over presentation, but it provided the required connections.</p>
-<p><img src="images/Schematic.png" alt="PCB2"></p>
+<p><img src="/projects/greenielauncher/images/Schematic.png" alt="PCB2"></p>
 <p>Here is a first test I did:</p>
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
 			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/5mwuqQCdTC8?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
@@ -240,17 +240,17 @@
 
 <p>I then designed the elevator around the known catapult dimensions, reducing the risk of unexpected interference during integration.</p>
 <p>Once the elevator design was complete, I assembled the system from the elevator back toward the turret.</p>
-<p><img src="images/IMG_3319.jpg" alt="Start"></p>
+<p><img src="/projects/greenielauncher/images/IMG_3319.jpg" alt="Start"></p>
 <p>Elevator built and PCB mounted:</p>
-<p><img src="images/IMG_3327.jpg" alt="ElevPCB"></p>
+<p><img src="/projects/greenielauncher/images/IMG_3327.jpg" alt="ElevPCB"></p>
 <p>Front polycarbonate installed:</p>
-<p><img src="images/IMG_3330.jpg" alt="ElevPoly"></p>
+<p><img src="/projects/greenielauncher/images/IMG_3330.jpg" alt="ElevPoly"></p>
 <p>Turret frame started:</p>
-<p><img src="images/IMG_3334.jpg" alt="TurretFrame"></p>
+<p><img src="/projects/greenielauncher/images/IMG_3334.jpg" alt="TurretFrame"></p>
 <p>Bearings for Turret and Belts Installed:</p>
-<p><img src="images/IMG_3339.jpg" alt="Bearings"></p>
+<p><img src="/projects/greenielauncher/images/IMG_3339.jpg" alt="Bearings"></p>
 <p>Test fit for catapult:</p>
-<p><img src="images/IMG_3365.jpg" alt="Catapult Test Fit"></p>
+<p><img src="/projects/greenielauncher/images/IMG_3365.jpg" alt="Catapult Test Fit"></p>
 <p>Once everything was assembled, I tested the largest torsion springs and achieved approximately 20 ft of Greenie travel:</p>
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
 			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/l9aKkRV8KyM?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
@@ -265,15 +265,15 @@
 </span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">break</span>;
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p>In C++, <code>!</code> and <code>&amp;&amp;</code> have higher precedence than <code>||</code>, so <code>!blockFeed</code> applied only to <code>oneCycleBypass</code>. Adding parentheses around the three bypass conditions made the intended behaviour explicit.</p>
-<p><img src="images/blockfeedbug.png" alt="Blockfeed"></p>
+<p><img src="/projects/greenielauncher/images/blockfeedbug.png" alt="Blockfeed"></p>
 <h3 id="problem-2-how-do-you-deal-with-bent-greenies">Problem 2: How do you deal with bent Greenies?</h3>
 <p>Bent Greenies caused frequent jams because their effective height exceeded the elevator clearance and they caught on an internal lip. Chamfering the ledge prevented many of these jams. I also made a sizing template and load only treats that fit within it.</p>
 <p>Greenies would get stuck on the lip in the green box:</p>
-<p><img src="images/stuck.png" alt="stuck"></p>
-<p><img src="images/bent.png" alt="bent"></p>
+<p><img src="/projects/greenielauncher/images/stuck.png" alt="stuck"></p>
+<p><img src="/projects/greenielauncher/images/bent.png" alt="bent"></p>
 <h3 id="conclusion">Conclusion</h3>
 <p>This project required substantial iteration across mechanical design, electronics, and embedded software. Resolving the major failure modes—especially jams, sensor states, and control logic—turned it into a reliable autonomous cycle and provided a strong full-system design experience.</p>
-<p><img src="images/GLGPT.png" alt="Catapult Test Fit"></p>
+<p><img src="/projects/greenielauncher/images/GLGPT.png" alt="Catapult Test Fit"></p>
 
     </section>
   

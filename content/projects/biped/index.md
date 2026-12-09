@@ -51,6 +51,22 @@ I chose a Raspberry Pi 5 as the MCU for cost and similar open-source projects an
 
 ![back](images/back.png)
 
+
+CAN2 to SPI and IMU
+![s1](images/schematic1.png)
+
+
+CAN1 to SPI and step down from 48Vmax to 5.1V (6A) and 3.1V (0.5A)
+![s2](images/schematic2.png)
+
+
+Connections to 40pins of MCU
+![s3](images/schematic3.png)
+
+
+Connectors for external sensors(mostly JST-2.54)
+![s4](images/schematic4.png)
+
 ### Board 2: Power Management Board
 
 This board is still in progress, but it should be able to handle the inrush current for charging the capacitors and also assert an emergency shutdown if overcurrent is sensed. I like [Josh Pieper's design](https://mjbots.com/products/mjbots-power-dist-r4-5b) and am planning to use the NMOS saturation region approach like he did:

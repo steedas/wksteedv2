@@ -55,7 +55,7 @@ I developed skills in full-system mechanical design in SolidWorks, modular and p
 
   <meta property="og:image" content="http://localhost:1313/projects/goosev1/featured_hu_5b915099bf8c66.JPG" />
   
-  <link rel="stylesheet" href="/css/main.min.da804895fe37a78a0e8574ca6f75a94cf70bf9c0fd76bce6f95075de06c27b70.css" />
+  <link rel="stylesheet" href="/css/main.min.5348f35a5505bf8797de9c050dd8510c80c5f6674db6fa92e866d9772d484bff.css" />
   
   
   <script src="/js/main.0eb0eb92728598293363fdc62b8d57f6e03d35d65a9c5ce4ec33504b4996b9c5.js" defer></script><link rel="stylesheet" href="/css/custom.css">
@@ -164,7 +164,7 @@ I developed skills in full-system mechanical design in SolidWorks, modular and p
 
   
     <section class="prose">
-      <p><img src="photos/CADIso.png" alt="CADIso">
+      <p><img src="/projects/goosev1/photos/CADIso.png" alt="CADIso">
 <em>Final CAD for Goose V1</em></p>
 <p>I always have a messy desk. To fix it, I designed, assembled, and programmed an open-source, <strong>four-degree-of-freedom</strong>, <strong>half-meter-workspace</strong>, <strong>2 kg-payload, 3D-printed</strong> robot arm that can pick up objects and wipe countertops.</p>
 <h2 id="experience-learning--skills">Experience, Learning &amp; Skills</h2>
@@ -196,26 +196,26 @@ I developed skills in full-system mechanical design in SolidWorks, modular and p
 <h3 id="technical-details">Technical Details</h3>
 <h3 id="mechanical">Mechanical</h3>
 <p>The mechanical design took approximately six months and 15 iterations to refine. Belt drives allowed me to reposition heavy motors to better balance the linkage loads.</p>
-<p><img src="photos/BeltSlide.png" alt="BeltSlide"></p>
+<p><img src="/projects/goosev1/photos/BeltSlide.png" alt="BeltSlide"></p>
 <p>Because I selected lower-cost open-loop stepper motors, I needed another way to establish each linkage position relative to its end stop. I used limit switches for homing.</p>
-<p><img src="photos/LimitSwitches.png" alt="LimitSwitches"></p>
+<p><img src="/projects/goosev1/photos/LimitSwitches.png" alt="LimitSwitches"></p>
 <p>I selected a linear-rail, rack-and-pinion gripper inspired by <a href="https://www.anninrobotics.com/post/new-servo-gripper-for-the-ar4">Chris Annin&rsquo;s design</a>. The servo provides basic tactile feedback by detecting the onset of a stall, although a dedicated force sensor on the finger would be more responsive.</p>
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
 			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/fDsLJ5_tpG0?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
 		</div>
 
 <p>For scale, here is Goose V1 beside several industrial KUKA robots and a person.</p>
-<p><img src="photos/SizeComparison.png" alt="SizeComp"></p>
+<p><img src="/projects/goosev1/photos/SizeComparison.png" alt="SizeComp"></p>
 <h3 id="electrical">Electrical</h3>
 <p>The mechanical sensor and actuator choices determined the electronics architecture. Two 36 V, 480 W power supplies connected in parallel power four stepper motors—three NEMA 23 motors and one NEMA 17—and their drivers. The combined rating is comparable to some microwaves or small ovens.</p>
-<p><img src="photos/Electrical.jpg" alt="ElecOverview"></p>
+<p><img src="/projects/goosev1/photos/Electrical.jpg" alt="ElecOverview"></p>
 <p>Stepper-motor drivers translate pulse signals from the Teensy 4.1 into the controlled phase currents required by the motors. They also protect the control electronics and strongly influence motion quality and reliability.</p>
-<p><img src="photos/sinewave.png" alt="SineWave">
+<p><img src="/projects/goosev1/photos/sinewave.png" alt="SineWave">
 <em>The microcontroller supplies square-wave step pulses (top), while the driver regulates the motor phases as stepped sinusoids. Increasing the microstep resolution produces smoother motion at the cost of incremental torque.</em></p>
 <p>After several <a href="https://www.pololu.com/product/1182">A4988 drivers</a> failed, I replaced them with more robust StepperOnline <a href="https://www.omc-stepperonline.com/en-ca/digital-stepper-driver-1-8-5-6a-20-50vdc-for-nema-23-24-34-stepper-motor-dm556t">DM556T</a> and <a href="https://www.omc-stepperonline.com/en-ca/digital-stepper-driver-1-0-4-2a-20-50vdc-for-nema-17-23-24-stepper-motor-dm542t">DM542T</a> drivers that met the voltage and current requirements. I enclosed the electronics for compactness and protection, although the cable management still has room for improvement.</p>
-<p><img src="photos/ElectronicsBOX.jpg" alt="Enclosure"></p>
+<p><img src="/projects/goosev1/photos/ElectronicsBOX.jpg" alt="Enclosure"></p>
 <p>The final electronics upgrade was replacing an older Arduino ATmega board with a Teensy 4.1. Its 600 MHz clock and 1,024 KB of SRAM provided much more computing headroom for smoother kinematics.</p>
-<p><img src="photos/TeensyVSArduinoMega.jpg" alt="Teensy"></p>
+<p><img src="/projects/goosev1/photos/TeensyVSArduinoMega.jpg" alt="Teensy"></p>
 <p><em>The Teensy 4.1 performs 330.57 times better than a standard Arduino Mega when tested on a CoreMark CPU Benchmark</em></p>
 <h3 id="software">Software</h3>
 <p>I started by developing a homing algorithm that moves each linkage toward its limit switch until contact establishes a known reference position.</p>
@@ -224,11 +224,11 @@ I developed skills in full-system mechanical design in SolidWorks, modular and p
 		</div>
 
 <p>I simplified the mathematical model to reduce computation. First, I controlled only the end-effector position, not its orientation. Second, I approximated the three-link robot as an open-chain, two-link mechanism, leaving two variables to solve instead of three.</p>
-<p><img src="photos/KinematicModel.png" alt="KinModel"></p>
+<p><img src="/projects/goosev1/photos/KinematicModel.png" alt="KinModel"></p>
 <p>Using this model, FKin became trivial because it was simply a matter of plugging in Theta1 and Theta2 into the two nonlinear equations in the diagram.</p>
 <p>For inverse kinematics, I expressed Theta1 in terms of Theta2 and searched the possible values for the solution with the lowest error.</p>
 <p>The model is computationally inefficient and geometrically approximate, but it was sufficient for this prototype. The remaining linkage-angle errors likely came from imperfect belt geometry, belt slip, and stepper-position loss under load. A future revision would use a more rigorous manipulator model and closed-loop joint feedback.</p>
-<p><img src="photos/Error.jpg" alt="Error"></p>
+<p><img src="/projects/goosev1/photos/Error.jpg" alt="Error"></p>
 <p>I learned a lot from this project! I have been reading <a href="https://books.google.ca/books/about/Robot_Modeling_and_Control.html?id=cPhvxwEACAAJ&amp;redir_esc=y">Robot Modelling and Control by Spong</a> and hope to apply the ideas in a future project.</p>
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
 			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/ScoGvFjFqGs?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>

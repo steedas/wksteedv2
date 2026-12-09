@@ -33,10 +33,18 @@
 
   
 
+  
+
+  
+
+  
+
+  
+
 
   <meta property="og:image" content="http://localhost:1313/projects/biped/featured_hu_4a28733172233aac.png" />
   
-  <link rel="stylesheet" href="/css/main.min.da804895fe37a78a0e8574ca6f75a94cf70bf9c0fd76bce6f95075de06c27b70.css" />
+  <link rel="stylesheet" href="/css/main.min.5348f35a5505bf8797de9c050dd8510c80c5f6674db6fa92e866d9772d484bff.css" />
   
   
   <script src="/js/main.0eb0eb92728598293363fdc62b8d57f6e03d35d65a9c5ce4ec33504b4996b9c5.js" defer></script><link rel="stylesheet" href="/css/custom.css">
@@ -165,17 +173,25 @@
 <li>Can self-dock and charge</li>
 <li>Some sort of LLM talking/reasoning</li>
 </ul>
-<p><img src="images/stairs.png" alt="stairs">
+<p><img src="/projects/biped/images/stairs.png" alt="stairs">
 The kinematics must allow for stair climbing!</p>
 <h3 id="whathow">What/How?</h3>
 <h3 id="electrical-design">Electrical Design</h3>
 <h3 id="board-1-mcu-pi-hat">Board 1: MCU Pi Hat</h3>
 <p>I chose a Raspberry Pi 5 as the MCU for cost and similar open-source projects and built a Pi hat to support the power stage (5.1V at 6A), the 2x CAN-FD to SPI conversion (Pi&rsquo;s don&rsquo;t natively have CAN transceivers) for the actuators, an IMU for orientation estimation and pin headers/connector for an ELRS receiver, TOF sensors, auxiliary GPIOs for when I forget something, and a connector for the RPLidar C1. The board is four layers with a dedicated ground and mixed power/signal plane.</p>
-<p><img src="images/front.png" alt="front"></p>
-<p><img src="images/back.png" alt="back"></p>
+<p><img src="/projects/biped/images/front.png" alt="front"></p>
+<p><img src="/projects/biped/images/back.png" alt="back"></p>
+<p>CAN2 to SPI and IMU
+<img src="/projects/biped/images/schematic1.png" alt="s1"></p>
+<p>CAN1 to SPI and step down from 48Vmax to 5.1V (6A) and 3.1V (0.5A)
+<img src="/projects/biped/images/schematic2.png" alt="s2"></p>
+<p>Connections to 40pins of MCU
+<img src="/projects/biped/images/schematic3.png" alt="s3"></p>
+<p>Connectors for external sensors(mostly JST-2.54)
+<img src="/projects/biped/images/schematic4.png" alt="s4"></p>
 <h3 id="board-2-power-management-board">Board 2: Power Management Board</h3>
 <p>This board is still in progress, but it should be able to handle the inrush current for charging the capacitors and also assert an emergency shutdown if overcurrent is sensed. I like <a href="https://mjbots.com/products/mjbots-power-dist-r4-5b">Josh Pieper&rsquo;s design</a> and am planning to use the NMOS saturation region approach like he did:</p>
-<p><img src="images/powerdist.png" alt="pd"></p>
+<p><img src="/projects/biped/images/powerdist.png" alt="pd"></p>
 
     </section>
   
@@ -183,6 +199,46 @@ The kinematics must allow for stair climbing!</p>
     <section class="gallery">
   <div id="gallery" style="visibility: hidden; height: 1px; overflow: hidden">
     
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
     
       
       
@@ -293,6 +349,70 @@ The kinematics must allow for stair climbing!</p>
           <img class="lazyload" width="600" height="441" data-src="/projects/biped/images/powerdist_hu_fcb62be62d7b8dde.png" alt="" />
         </figure>
         <meta itemprop="contentUrl" content="/projects/biped/images/powerdist.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/biped/images/schematic1.png" data-pswp-src="/projects/biped/images/schematic1_hu_dd02329aea4aeb63.png" data-pswp-width="1475" data-pswp-height="726" data-pswp-target="images/schematic1.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 295">
+        <figure style="background-color: #f8f5ee; aspect-ratio: 600 / 295">
+          <img class="lazyload" width="600" height="295" data-src="/projects/biped/images/schematic1_hu_251e96754e82dc4b.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/biped/images/schematic1.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/biped/images/schematic2.png" data-pswp-src="/projects/biped/images/schematic2_hu_cee22d1cda633877.png" data-pswp-width="1402" data-pswp-height="795" data-pswp-target="images/schematic2.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 340">
+        <figure style="background-color: #f8f5ee; aspect-ratio: 600 / 340">
+          <img class="lazyload" width="600" height="340" data-src="/projects/biped/images/schematic2_hu_743e7c592a5be3e7.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/biped/images/schematic2.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/biped/images/schematic3.png" data-pswp-src="/projects/biped/images/schematic3_hu_572587f4bc64856e.png" data-pswp-width="637" data-pswp-height="515" data-pswp-target="images/schematic3.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 485">
+        <figure style="background-color: #fbf9ec; aspect-ratio: 600 / 485">
+          <img class="lazyload" width="600" height="485" data-src="/projects/biped/images/schematic3_hu_3d860f1f6267d4d9.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/biped/images/schematic3.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/biped/images/schematic4.png" data-pswp-src="/projects/biped/images/schematic4_hu_eea081a5abc91c72.png" data-pswp-width="682" data-pswp-height="697" data-pswp-target="images/schematic4.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 587 / 600">
+        <figure style="background-color: #fbf9ec; aspect-ratio: 587 / 600">
+          <img class="lazyload" width="587" height="600" data-src="/projects/biped/images/schematic4_hu_ed0e583c5302f0aa.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/biped/images/schematic4.png" />
         
           <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
             <meta itemprop="name" content="Will Steedman" />

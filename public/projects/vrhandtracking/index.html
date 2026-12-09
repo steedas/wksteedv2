@@ -40,7 +40,7 @@
 
   <meta property="og:image" content="http://localhost:1313/projects/vrhandtracking/featured_hu_6fa9efcaa829b0ff.png" />
   
-  <link rel="stylesheet" href="/css/main.min.da804895fe37a78a0e8574ca6f75a94cf70bf9c0fd76bce6f95075de06c27b70.css" />
+  <link rel="stylesheet" href="/css/main.min.5348f35a5505bf8797de9c050dd8510c80c5f6674db6fa92e866d9772d484bff.css" />
   
   
   <script src="/js/main.0eb0eb92728598293363fdc62b8d57f6e03d35d65a9c5ce4ec33504b4996b9c5.js" defer></script><link rel="stylesheet" href="/css/custom.css">
@@ -152,15 +152,15 @@
   
     <section class="prose">
       <p>I interned at Ingenuity Labs at Queen&rsquo;s University in the summer of 2024 under the supervision of Dr. Matt Pan (MITHRIL), working with PhD candidate Eric Godden on human-robot interaction and virtual reality. We evaluated the hand-tracking accuracy of commercially available headsets using a seven-DOF KUKA LBR iiwa R7 and an open-source, anthropomorphic 3D-printed hand. We tested the Meta Quest Pro and Quest 3 by moving the arm through repeatable trajectories. Our work contributed to a paper published at IEEE VR 2025 in France, <a href="https://ieeexplore.ieee.org/document/10916819/figures#figures">available here</a>.</p>
-<p><img src="photos/F1.jpg" alt="F1"></p>
+<p><img src="/projects/vrhandtracking/photos/F1.jpg" alt="F1"></p>
 <p>Our ground-truth system used multiple motion-capture cameras to track reflective markers with sub-millimetre accuracy. We embedded markers in the 3D-printed hand and added another set to the VR headset. Knowing both poses allowed us to calculate the hand position relative to the headset in the motion-capture frame. We compared that transformation with the headset&rsquo;s internal estimate to measure hand-tracking error.
-<img src="photos/F2.jpg" alt="F2"></p>
+<img src="/projects/vrhandtracking/photos/F2.jpg" alt="F2"></p>
 <p>We tested hand tracking at many positions throughout the workspace. The robot repeated the same trajectory for each headset, eliminating variation between trials and reducing uncertainty in the test conditions.</p>
-<p><img src="photos/F3.jpg" alt="F3"></p>
+<p><img src="/projects/vrhandtracking/photos/F3.jpg" alt="F3"></p>
 <p>The Quest Pro produced slightly better hand-tracking performance. In the heat map below, blue cells indicate lower Euclidean error and red cells indicate higher error across the test volume. The paper provides a more complete interpretation of these results.</p>
-<p><img src="photos/F4.jpg" alt="F4"></p>
+<p><img src="/projects/vrhandtracking/photos/F4.jpg" alt="F4"></p>
 <p>The results also indicate that Meta uses predictive algorithms to estimate where the hand is moving. The plot on the right shows initial lag at the start of a motion, followed by the estimate catching up as the headset gathers more trajectory data.</p>
-<p><img src="photos/F5.jpg" alt="F5"></p>
+<p><img src="/projects/vrhandtracking/photos/F5.jpg" alt="F5"></p>
 
     </section>
   

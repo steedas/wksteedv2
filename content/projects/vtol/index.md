@@ -4,7 +4,7 @@ date: 2026-11-09
 description: "For drowning rescues"
 tags: ["welcome", "new", "about", "first"]
 featured_short_title: "VTOL Drone for Drowning Rescues"
-overview_video: "MGKKQ7s9hGI"
+overview_video: "0wixnPKACqc"
 featured_summary: "Ground-up design and build of "
 featured_result: "1.4m wingspan, 7kg, payload-deployable, telemetry capable"
 featured_tags: ["KiCad", "STM32", "BLDC", "CAN", "Power Electronics", "Onshape"]

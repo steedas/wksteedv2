@@ -8,7 +8,17 @@
     <language>en-us</language>
     <managingEditor>steedmanwill@gmail.com (Will Steedman)</managingEditor>
     <webMaster>steedmanwill@gmail.com (Will Steedman)</webMaster>
-    <lastBuildDate>Mon, 09 Nov 2026 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:1313/tags/welcome/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:1313/tags/welcome/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Working Towards a Bipedal Robot</title>
+      <link>http://localhost:1313/projects/biped/</link>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
+      <guid>http://localhost:1313/projects/biped/</guid>
+        <media:content url="http://localhost:1313/projects/biped/featured_hu_485b4b42b9af0f78.png" type="image/jpeg"/>
+        <description>
+          &lt;img src=&quot;http://localhost:1313/projects/biped/featured_hu_485b4b42b9af0f78.png&quot; /&gt;
+          &lt;p&gt;Home surveillance and companionship robot&lt;/p&gt;
+        </description></item>
     <item>
       <title>Quadrotor VTOL Drone</title>
       <link>http://localhost:1313/projects/vtol/</link>
@@ -18,16 +28,6 @@
         <description>
           &lt;img src=&quot;http://localhost:1313/projects/vtol/featured_hu_11d68a7ed8fd123a.png&quot; /&gt;
           &lt;p&gt;For drowning rescues&lt;/p&gt;
-        </description></item>
-    <item>
-      <title>Working towards a Biped</title>
-      <link>http://localhost:1313/projects/biped/</link>
-      <pubDate>Mon, 09 Nov 2026 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
-      <guid>http://localhost:1313/projects/biped/</guid>
-        <media:content url="http://localhost:1313/projects/biped/featured_hu_485b4b42b9af0f78.png" type="image/jpeg"/>
-        <description>
-          &lt;img src=&quot;http://localhost:1313/projects/biped/featured_hu_485b4b42b9af0f78.png&quot; /&gt;
-          &lt;p&gt;Home surveillance and companionship&lt;/p&gt;
         </description></item>
     <item>
       <title>3D-Printed Quasi-Direct Drive Actuator and Custom 3-Phase Inverter</title>
