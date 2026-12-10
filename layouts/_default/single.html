@@ -17,12 +17,29 @@
           </div>
         {{ else }}
           {{ with $gallery }}
+            {{ $overview := partial "process-image.html" (dict "image" .featured "spec" "fit 1600x1600") }}
+            {{ $sources := slice }}
+            {{ if ne .featured.MediaType.SubType "gif" }}
+              {{ $small := partial "process-image.html" (dict "image" .featured "spec" "fit 768x768") }}
+              {{ $large := partial "process-image.html" (dict "image" .featured "spec" "fit 3200x3200 q90") }}
+              {{ if lt $small.Width $overview.Width }}
+                {{ $sources = $sources | append (printf "%s %dw" $small.RelPermalink $small.Width) }}
+              {{ end }}
+              {{ $sources = $sources | append (printf "%s %dw" $overview.RelPermalink $overview.Width) }}
+              {{ if gt $large.Width $overview.Width }}
+                {{ $sources = $sources | append (printf "%s %dw" $large.RelPermalink $large.Width) }}
+              {{ end }}
+            {{ end }}
             <figure class="project-overview-media" style="background-color: {{ .color }}">
               <img
                 class="lazyload"
-                width="{{ .thumbnail.Width }}"
-                height="{{ .thumbnail.Height }}"
-                data-src="{{ .thumbnail.RelPermalink }}"
+                width="{{ $overview.Width }}"
+                height="{{ $overview.Height }}"
+                data-src="{{ $overview.RelPermalink }}"
+                {{ if gt (len $sources) 1 }}
+                  data-srcset="{{ delimit $sources ", " }}"
+                  sizes="(min-width: 816px) 768px, calc(100vw - 3rem)"
+                {{ end }}
                 alt="{{ .page.Title }} final project overview" />
             </figure>
           {{ end }}

@@ -41,8 +41,18 @@
 
   
 
+  
 
-  <meta property="og:image" content="http://localhost:1313/projects/biped/featured_hu_4a28733172233aac.png" />
+  
+
+  
+
+  
+
+  
+
+
+  <meta property="og:image" content="http://localhost:1313/projects/biped/featured_hu_7314fa97d07f1492.jpg" />
   
   <link rel="stylesheet" href="/css/main.min.5348f35a5505bf8797de9c050dd8510c80c5f6674db6fa92e866d9772d484bff.css" />
   
@@ -135,12 +145,29 @@
       <section class="project-overview" aria-labelledby="project-overview-title">
         
           
-            <figure class="project-overview-media" style="background-color: #e9eae8">
+            
+            
+            
+              
+              
+              
+                
+              
+              
+              
+                
+              
+            
+            <figure class="project-overview-media" style="background-color: #474c41">
               <img
                 class="lazyload"
-                width="600"
-                height="528"
-                data-src="/projects/biped/featured_hu_ba5028dafaf1c035.png"
+                width="1600"
+                height="1272"
+                data-src="/projects/biped/featured_hu_7314fa97d07f1492.jpg"
+                
+                  data-srcset="/projects/biped/featured_hu_495f6c10d78ab012.jpg 768w, /projects/biped/featured_hu_7314fa97d07f1492.jpg 1600w, /projects/biped/featured_hu_1c73f4574e535488.jpg 3200w"
+                  sizes="(min-width: 816px) 768px, calc(100vw - 3rem)"
+                
                 alt="Working Towards a Bipedal Robot final project overview" />
             </figure>
           
@@ -179,8 +206,12 @@ The kinematics must allow for stair climbing!</p>
 <h3 id="electrical-design">Electrical Design</h3>
 <h3 id="board-1-mcu-pi-hat">Board 1: MCU Pi Hat</h3>
 <p>I chose a Raspberry Pi 5 as the MCU for cost and similar open-source projects and built a Pi hat to support the power stage (5.1V at 6A), the 2x CAN-FD to SPI conversion (Pi&rsquo;s don&rsquo;t natively have CAN transceivers) for the actuators, an IMU for orientation estimation and pin headers/connector for an ELRS receiver, TOF sensors, auxiliary GPIOs for when I forget something, and a connector for the RPLidar C1. The board is four layers with a dedicated ground and mixed power/signal plane.</p>
-<p><img src="/projects/biped/images/front.png" alt="front"></p>
-<p><img src="/projects/biped/images/back.png" alt="back"></p>
+<p>Fabrication!
+<img src="/projects/biped/featured.jpg" alt="fab"></p>
+<p>Front
+<img src="/projects/biped/images/front.png" alt="front"></p>
+<p>Back
+<img src="/projects/biped/images/back.png" alt="back"></p>
 <p>CAN2 to SPI and IMU
 <img src="/projects/biped/images/schematic1.png" alt="s1"></p>
 <p>CAN1 to SPI and step down from 48Vmax to 5.1V (6A) and 3.1V (0.5A)
@@ -189,6 +220,16 @@ The kinematics must allow for stair climbing!</p>
 <img src="/projects/biped/images/schematic3.png" alt="s3"></p>
 <p>Connectors for external sensors(mostly JST-2.54)
 <img src="/projects/biped/images/schematic4.png" alt="s4"></p>
+<h3 id="bring-up">Bring Up</h3>
+<p>I don&rsquo;t have the Pi yet so all i can validate is the power circuit. So far both the 5.1V and 3.3V rails are working, the ICs are within spec temp and the current draw is within expectation:</p>
+<p>5.1V rail
+<img src="/projects/biped/images/5v.jpg" alt="5v"></p>
+<p>3.3V rail
+<img src="/projects/biped/images/3v3.jpg" alt="3v3"></p>
+<p>IR temps
+<img src="/projects/biped/images/temp.jpg" alt="temp"></p>
+<p>Current draw (27mA at 24V for 1x buck, 2x CAN transceiver, 2x CAN to SPI, 1x IMU, 3 LEDs)
+<img src="/projects/biped/images/load.jpg" alt="current"></p>
 <h3 id="board-2-power-management-board">Board 2: Power Management Board</h3>
 <p>This board is still in progress, but it should be able to handle the inrush current for charging the capacitors and also assert an emergency shutdown if overcurrent is sensed. I like <a href="https://mjbots.com/products/mjbots-power-dist-r4-5b">Josh Pieper&rsquo;s design</a> and am planning to use the NMOS saturation region approach like he did:</p>
 <p><img src="/projects/biped/images/powerdist.png" alt="pd"></p>
@@ -290,17 +331,99 @@ The kinematics must allow for stair climbing!</p>
       
       
     
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
+    
+      
+      
+      
+        
+        
+      
+      
+      
+      
     
     
+    
       
       
       
       
-      <a class="gallery-item" href="/projects/biped/featured.png" data-pswp-src="/projects/biped/featured_hu_4a28733172233aac.png" data-pswp-width="897" data-pswp-height="790" data-pswp-target="featured.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 528">
-        <figure style="background-color: #e9eae8; aspect-ratio: 600 / 528">
-          <img class="lazyload" width="600" height="528" data-src="/projects/biped/featured_hu_ba5028dafaf1c035.png" alt="" />
+      <a class="gallery-item" href="/projects/biped/featured.jpg" data-pswp-src="/projects/biped/featured_hu_7314fa97d07f1492.jpg" data-pswp-width="1600" data-pswp-height="1272" data-pswp-target="featured.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 477">
+        <figure style="background-color: #474c41; aspect-ratio: 600 / 477">
+          <img class="lazyload" width="600" height="477" data-src="/projects/biped/featured_hu_e6e771abbf1991e.jpg" alt="" />
         </figure>
-        <meta itemprop="contentUrl" content="/projects/biped/featured.png" />
+        <meta itemprop="contentUrl" content="/projects/biped/featured.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/biped/images/3v3.jpg" data-pswp-src="/projects/biped/images/3v3_hu_2d10bc7a86bed044.jpg" data-pswp-width="640" data-pswp-height="462" data-pswp-target="images/3v3.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 433">
+        <figure style="background-color: #3d2d22; aspect-ratio: 600 / 433">
+          <img class="lazyload" width="600" height="433" data-src="/projects/biped/images/3v3_hu_951ca2fff7ff0747.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/biped/images/3v3.jpg" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/biped/images/5v.jpg" data-pswp-src="/projects/biped/images/5v_hu_856ff5d9cd9052ba.jpg" data-pswp-width="640" data-pswp-height="442" data-pswp-target="images/5v.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 414">
+        <figure style="background-color: #382923; aspect-ratio: 600 / 414">
+          <img class="lazyload" width="600" height="414" data-src="/projects/biped/images/5v_hu_a901561a1f36324e.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/biped/images/5v.jpg" />
         
           <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
             <meta itemprop="name" content="Will Steedman" />
@@ -328,11 +451,43 @@ The kinematics must allow for stair climbing!</p>
       
       
       
+      <a class="gallery-item" href="/projects/biped/images/cad.png" data-pswp-src="/projects/biped/images/cad_hu_4a28733172233aac.png" data-pswp-width="897" data-pswp-height="790" data-pswp-target="images/cad.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 528">
+        <figure style="background-color: #e9eae8; aspect-ratio: 600 / 528">
+          <img class="lazyload" width="600" height="528" data-src="/projects/biped/images/cad_hu_ba5028dafaf1c035.png" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/biped/images/cad.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
       <a class="gallery-item" href="/projects/biped/images/front.png" data-pswp-src="/projects/biped/images/front_hu_deaccb4431c6ea94.png" data-pswp-width="1092" data-pswp-height="750" data-pswp-target="images/front.png" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 412">
         <figure style="background-color: #27773a; aspect-ratio: 600 / 412">
           <img class="lazyload" width="600" height="412" data-src="/projects/biped/images/front_hu_cf4869a5f9da6db6.png" alt="" />
         </figure>
         <meta itemprop="contentUrl" content="/projects/biped/images/front.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/biped/images/load.jpg" data-pswp-src="/projects/biped/images/load_hu_e43db3c7376ed8f9.jpg" data-pswp-width="640" data-pswp-height="480" data-pswp-target="images/load.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 450">
+        <figure style="background-color: #2e2d32; aspect-ratio: 600 / 450">
+          <img class="lazyload" width="600" height="450" data-src="/projects/biped/images/load_hu_a9a98b9422abdee3.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/biped/images/load.jpg" />
         
           <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
             <meta itemprop="name" content="Will Steedman" />
@@ -429,6 +584,22 @@ The kinematics must allow for stair climbing!</p>
           <img class="lazyload" width="600" height="397" data-src="/projects/biped/images/stairs_hu_885c5385a8613096.png" alt="" />
         </figure>
         <meta itemprop="contentUrl" content="/projects/biped/images/stairs.png" />
+        
+          <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
+            <meta itemprop="name" content="Will Steedman" />
+          </span>
+        
+      </a>
+    
+      
+      
+      
+      
+      <a class="gallery-item" href="/projects/biped/images/temp.jpg" data-pswp-src="/projects/biped/images/temp_hu_9ffaaaa1bf4af42b.jpg" data-pswp-width="480" data-pswp-height="640" data-pswp-target="images/temp.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 450 / 600">
+        <figure style="background-color: #2e2933; aspect-ratio: 450 / 600">
+          <img class="lazyload" width="450" height="600" data-src="/projects/biped/images/temp_hu_502f8ff34eab41e2.jpg" alt="" />
+        </figure>
+        <meta itemprop="contentUrl" content="/projects/biped/images/temp.jpg" />
         
           <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
             <meta itemprop="name" content="Will Steedman" />

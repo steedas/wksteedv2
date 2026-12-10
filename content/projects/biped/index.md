@@ -47,8 +47,13 @@ The kinematics must allow for stair climbing!
 
 I chose a Raspberry Pi 5 as the MCU for cost and similar open-source projects and built a Pi hat to support the power stage (5.1V at 6A), the 2x CAN-FD to SPI conversion (Pi's don't natively have CAN transceivers) for the actuators, an IMU for orientation estimation and pin headers/connector for an ELRS receiver, TOF sensors, auxiliary GPIOs for when I forget something, and a connector for the RPLidar C1. The board is four layers with a dedicated ground and mixed power/signal plane.
 
+Fabrication!
+![fab](featured.jpg)
+
+Front
 ![front](images/front.png)
 
+Back
 ![back](images/back.png)
 
 
@@ -66,6 +71,24 @@ Connections to 40pins of MCU
 
 Connectors for external sensors(mostly JST-2.54)
 ![s4](images/schematic4.png)
+
+### Bring Up
+
+I don't have the Pi yet so all i can validate is the power circuit. So far both the 5.1V and 3.3V rails are working, the ICs are within spec temp and the current draw is within expectation:
+
+5.1V rail
+![5v](images/5v.jpg)
+
+3.3V rail
+![3v3](images/3v3.jpg)
+
+IR temps
+![temp](images/temp.jpg)
+
+Current draw (27mA at 24V for 1x buck, 2x CAN transceiver, 2x CAN to SPI, 1x IMU, 3 LEDs)
+![current](images/load.jpg)
+
+
 
 ### Board 2: Power Management Board
 
