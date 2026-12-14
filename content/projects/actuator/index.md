@@ -17,10 +17,14 @@ card_highlights:
 homepage_featured_image: "homepage.gif"
 ---
 
-I designed a custom ESC/inverter to better understand three-phase motors and their control. I also designed a modular cycloidal gearbox and housing so the actuator can be reused in future projects (stay tuned). I am on iteration #5 of the PCB and iteration #3 on the gearbox/actuator as of now. 
+I designed a custom ESC/inverter to better understand three-phase motors and their control. I also designed a modular cycloidal gearbox and housing so the actuator can be reused in future projects (stay tuned). I am on iteration #7 (complete) of the PCB and iteration #4 (complete) on the gearbox/actuator as of now. 
 
-![done](images/LabelledBack.png)
-ESC V0.5 - 4 layer board
+![done](images/IMG_4354.jpg)
+Back side: 3x H-bridge, Encoder, Gate Driver, MCU, 3x Current Sense, CAN-FD Transceiver
+![done](images/IMG_4355.jpg)
+Front: 48V->3.3V Buck, Decoupling Capacitors, Solder Pads, Status LEDs, 3.3V Enable, JST Connectors, CAN-FD Termination
+
+ESC V7 Mass Production - 4 layer board
 
 ![package](images/IMG_4083.jpg)
 Actuator v3 - 19:1 cycloid, PLA+ housing 

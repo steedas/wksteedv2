@@ -34,9 +34,9 @@
       <link>http://localhost:1313/projects/actuator/</link>
       <pubDate>Fri, 09 Jan 2026 00:00:00 +0000</pubDate><author>steedmanwill@gmail.com (Will Steedman)</author>
       <guid>http://localhost:1313/projects/actuator/</guid>
-        <media:content url="http://localhost:1313/projects/actuator/Featured_hu_b3c2871db4d3fae0.png" type="image/jpeg"/>
+        <media:content url="http://localhost:1313/projects/actuator/homepage.gif" type="image/gif"/>
         <description>
-          &lt;img src=&quot;http://localhost:1313/projects/actuator/Featured_hu_b3c2871db4d3fae0.png&quot; /&gt;
+          &lt;img src=&quot;http://localhost:1313/projects/actuator/homepage.gif&quot; /&gt;
           &lt;p&gt;Driving brushless motors using a custom PCB&lt;/p&gt;
         </description></item>
     <item>
